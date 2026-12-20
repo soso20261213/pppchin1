@@ -1279,6 +1279,55 @@ details.mp-layer-detail>p.note~p.note{display:block!important}
 body::after{content:"分析依據：嫻嫻派先看名字本身（五格尾數格局＋拆字生肖姓名學），再看與命主關係（拆格生剋＋81靈數＋生肖合沖）；天格只列出不參與、三才不算。僅供參考，人合不合還是看實際相處；重要決定請聽專業人士意見。";display:block;color:#666;font-size:.85em;line-height:1.65;margin-top:18px}
 body.export-printing::after,body:has(>#export-doc)::after,body:has(#export-back:not([hidden]))::after{content:none}
 }
+/* ===== 星座論述卡片化（比照嫻嫻算算暖色調與膠囊標籤） ===== */
+.xz-hero{background:linear-gradient(135deg,#fffaf2 0%,#f8ecda 100%);border:1px solid #e2c9a6;border-radius:14px;padding:16px 18px;margin:10px 0 14px}
+.xz-hero-top{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:8px;margin-bottom:8px}
+.xz-hero-title{font-size:1.15em;font-weight:700;color:#4a321a;margin:0}
+.xz-hero-meta{font-size:.86em;color:#6e563d}
+.xz-trio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:10px 0}
+@media(max-width:680px){.xz-trio{grid-template-columns:1fr}}
+.xz-pillar{background:#fff;border:1px solid #e6d5be;border-radius:12px;padding:12px 14px;display:flex;flex-direction:column;gap:4px}
+.xz-pillar.sun{border-top:4px solid #c97a1f}
+.xz-pillar.moon{border-top:4px solid #4e6b9c}
+.xz-pillar.asc{border-top:4px solid #2e6b4f}
+.xz-pillar-role{font-size:.8em;font-weight:700;letter-spacing:.03em;color:#7a6045}
+.xz-pillar-sign{font-size:1.28em;font-weight:800;color:#2f2113;display:flex;align-items:center;gap:6px}
+.xz-pillar-deg{font-size:.82em;color:#7a6652}
+.xz-pillar-kw{font-size:.85em;color:#4f3c29;margin-top:2px}
+.xz-badges{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.xz-badge{display:inline-flex;align-items:center;gap:4px;padding:3px 9px;border-radius:999px;font-size:.8em;font-weight:600;border:1px solid transparent}
+.xz-badge.el-火{background:#fff0ea;color:#a83c1c;border-color:#f0c4b3}
+.xz-badge.el-土{background:#f5efe4;color:#6c4f24;border-color:#dcc9aa}
+.xz-badge.el-風{background:#edf6fb;color:#225f82;border-color:#b8d9eb}
+.xz-badge.el-水{background:#eef1fb;color:#2f428a;border-color:#c2caed}
+.xz-badge.mode{background:#f7f3ed;color:#5a4633;border-color:#dfd3c3}
+.xz-badge.ruler{background:#faf5e8;color:#725517;border-color:#e4d3a4}
+.xz-dist{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:12px 0}
+@media(max-width:680px){.xz-dist{grid-template-columns:1fr}}
+.xz-dist-box{background:#fffcf7;border:1px solid #eadbc6;border-radius:10px;padding:10px 12px}
+.xz-dist-box h4{margin:0 0 6px;font-size:.9em;color:#5c4228}
+.xz-dist-row{display:flex;align-items:center;gap:8px;font-size:.84em;margin:4px 0}
+.xz-dist-lab{width:2.6em;font-weight:700;color:#4a321a}
+.xz-dist-track{flex:1;height:8px;background:#efe4d4;border-radius:999px;overflow:hidden}
+.xz-dist-fill{height:100%;border-radius:999px}
+.xz-dist-val{width:3.2em;text-align:right;color:#6f5942}
+.xz-grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:10px 0}
+@media(max-width:680px){.xz-grid2{grid-template-columns:1fr}}
+.xz-sec-card{background:#fff;border:1px solid #e6d7c3;border-radius:12px;padding:12px 14px;margin:10px 0}
+.xz-sec-card h3{margin:0 0 6px;font-size:1em;color:#4a321a}
+.xz-sec-card p{margin:5px 0;line-height:1.72;color:#33261a}
+.xz-sub{margin:0 0 6px;font-size:.94em;font-weight:700}
+.xz-sub.plus{color:#236345}
+.xz-sub.minus{color:#9a4419}
+.xz-kv{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.xz-kv span{background:#faf4ea;border:1px solid #e4d4be;border-radius:8px;padding:4px 10px;font-size:.84em;color:#4f3a25}
+.xz-pair-card{background:linear-gradient(180deg,#fcfaf5 0%,#f7efe2 100%);border:1px solid #dcc3a1;border-radius:12px;padding:14px 16px;margin:14px 0}
+.xz-pair-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px}
+.xz-pair-head h3{margin:0;font-size:1.02em;color:#4a321a}
+.xz-pair-score{font-size:1.05em;font-weight:800;color:#8f5616;background:#fff;border:1px solid #e2c8a3;border-radius:999px;padding:2px 12px}
+.xz-pair-row{background:#fff;border:1px solid #e7d9c5;border-radius:10px;padding:9px 12px;margin:7px 0}
+.xz-pair-row b{color:#3c2a18}
+.xz-pair-row p{margin:3px 0 0;font-size:.93em;line-height:1.65;color:#3b2c1e}
 </style>
 <style>
 /* 密碼門兩把鑰匙：家人密碼六套共用記住鍵、分享密碼只記本套；未解鎖擋住內容、已解鎖不閃現密碼門 */
@@ -1372,6 +1421,7 @@ if(!document.documentElement.classList.contains("gate-open"))input.focus();
 <button data-tab="bazi">八字排盤</button>
 <button data-tab="hepan">雙人合盤</button>
 <button data-tab="ziwei">紫微斗數</button>
+<button data-tab="xingzuo">星座論述</button>
 <button data-tab="name">姓名分析</button>
 </nav>
 
@@ -1395,6 +1445,11 @@ if(!document.documentElement.classList.contains("gate-open"))input.focus();
 <section class="panel" id="panel-ziwei">
 <div class="card"><h2>紫微斗數排盤</h2><div id="form-zw"></div></div>
 <div id="out-zw"></div>
+</section>
+
+<section class="panel" id="panel-xingzuo">
+<div class="card"><h2>星座論述（太陽・月亮・上升）</h2><div id="form-xz"></div></div>
+<div id="out-xz"></div>
 </section>
 
 <section class="panel" id="panel-name">
@@ -1763,21 +1818,21 @@ function resolveBirth(inp){
     lunar=solarToLunar(sy,sm,sd);
   }
   var tz=TZ_LIST[inp.tzIndex||0],offset=tz[1];
+  var lonUsed=(inp.lon===null||inp.lon===undefined||isNaN(inp.lon))?tz[2]:inp.lon;
   var hh=inp.unknownTime?12:inp.hh,mm=inp.unknownTime?0:inp.mm;
   var wallMs=Date.UTC(sy,sm-1,sd,hh,mm);
   var utcMs=wallMs-offset*3600e3;
   var corrMin=0,corrNote="";
   if(inp.trueSolar&&!inp.unknownTime){
-    var lon=(inp.lon===null||inp.lon===undefined||isNaN(inp.lon))?tz[2]:inp.lon;
     var eot=equationOfTime(sy,sm,sd);
-    corrMin=(lon-offset*15)*4+eot;
-    corrNote="真太陽時校正 "+(corrMin>=0?"+":"")+corrMin.toFixed(0)+" 分鐘（經度 "+lon+"°，均時差 "+eot.toFixed(0)+" 分鐘）";
+    corrMin=(lonUsed-offset*15)*4+eot;
+    corrNote="真太陽時校正 "+(corrMin>=0?"+":"")+corrMin.toFixed(0)+" 分鐘（經度 "+lonUsed+"°，均時差 "+eot.toFixed(0)+" 分鐘）";
   }
   var effUtc=utcMs+corrMin*60000;
   var effWall=new Date(wallMs+corrMin*60000);
   return {name:inp.name||"",gender:inp.gender||"",unknownTime:!!inp.unknownTime,lunarNewYear:!!inp.lunarNewYear,
-    solar:{y:sy,m:sm,d:sd},lunar:lunar,hh:hh,mm:mm,offset:offset,tzName:tz[0],
-    wallText:fmtWall(sy,sm,sd,hh,mm),corrMin:corrMin,corrNote:corrNote,
+    solar:{y:sy,m:sm,d:sd},lunar:lunar,hh:hh,mm:mm,offset:offset,tzIndex:inp.tzIndex||0,tzName:tz[0],lon:lonUsed,
+    utcMs:utcMs,wallText:fmtWall(sy,sm,sd,hh,mm),corrMin:corrMin,corrNote:corrNote,
     effUtc:effUtc,effWall:effWall,
     effWallText:fmtWall(effWall.getUTCFullYear(),effWall.getUTCMonth()+1,effWall.getUTCDate(),effWall.getUTCHours(),effWall.getUTCMinutes())};
 }
@@ -4678,8 +4733,8 @@ function wireForm(p){
 /* ============ 生辰延用：八字／合盤第一人／紫微／姓名分析共用同一組 ============ */
 /* 勾選「延用同一組生辰」的盤互相同步（國曆/農曆、年月日時分、性別；姓名不延用）；
    取消勾選的盤可手動修改、不影響其他盤，重新勾選同步回來。合盤第二人獨立。 */
-var SHARE_TABS={bz:"八字排盤",hpa:"雙人合盤第一個人",zw:"紫微斗數",nm:"姓名分析"};
-var TAB_SHARE={bazi:"bz",hepan:"hpa",ziwei:"zw",name:"nm"};
+var SHARE_TABS={bz:"八字排盤",hpa:"雙人合盤第一個人",zw:"紫微斗數",xz:"星座論述",nm:"姓名分析"};
+var TAB_SHARE={bazi:"bz",hepan:"hpa",ziwei:"zw",xingzuo:"xz",name:"nm"};
 var sharedBirth=null; /* {cal,leap,y,m,d,hh,mm,unknownTime,gender,src} */
 var shareOptOut={}; /* 明確選了「單項修正」的盤；沒選的盤預設參與同步，但沒生辰時勾選框不勾 */
 function shareOn(p){var el=$(p+"-share");return !!(el&&el.checked);}
@@ -5237,6 +5292,7 @@ function clearSlotInput(target,opts){
   var err=$(target+"-err");if(err)err.textContent="";
   if(target==="bz")$("out-bz").innerHTML="";
   if(target==="zw")$("out-zw").innerHTML="";
+  if(target==="xz")$("out-xz").innerHTML="";
   if(target==="hpa"||target==="hpb"){$("out-hp").innerHTML="";$("hp-err").textContent="";}
   clearSlotBase(target);shareNotes();draftSave();
   if(!opts.silent){
@@ -5300,7 +5356,7 @@ function loadExample(target){
       renderHepan({});
       var hm=$("hp-auto-msg");
       if(hm)hm.textContent="範例資料（陳小明／林大文），沒有存進已算紀錄；按清除本頁可清掉。";
-    }else if(target==="bz"||target==="zw"){
+    }else if(target==="bz"||target==="zw"||target==="xz"){
       fillForm(target,{name:"陳小明",gender:"女",cal:"solar",y:1990,m:5,d:12,leap:false,
         hh:10,mm:30,unknownTime:false,tzIndex:0,trueSolar:false,lon:null,lunarNewYear:false});
       shareCapture(target);
@@ -5357,7 +5413,7 @@ function personReadyToRun(p,person){
   return true;
 }
 function applyPerson(target,person){
-  if(target==="bz"||target==="zw"){
+  if(target==="bz"||target==="zw"||target==="xz"){
     applyPersonToForm(target,person);
     if(personReadyToRun(target,person))
       $("form-"+target).dispatchEvent(new Event("submit",{cancelable:true}));
@@ -5394,14 +5450,14 @@ function applyPersonToName(person){
     sharedBirth={cal:person.cal,leap:person.leap,y:person.y,m:person.m,d:person.d,
       hh:person.hh,mm:person.mm,unknownTime:person.unknownTime,
       gender:person.gender,lunarNewYear:!!person.lunarNewYear,src:"nm"};
-    ["bz","hpa","zw"].forEach(function(q){
+    ["bz","hpa","zw","xz"].forEach(function(q){
       if(!shareOptOut[q])shareWrite(q,sharedBirth);});
     shareNotes();
   }else if(!shareOptOut.nm){
     /* 沒生辰的命主：延用的舊生辰一起清掉，不跟新名字混 */
     sharedBirth={cal:"solar",leap:false,y:null,m:null,d:null,hh:null,mm:0,
       unknownTime:false,gender:person.gender||"",lunarNewYear:!!person.lunarNewYear,src:"nm"};
-    ["bz","hpa","zw"].forEach(function(q){
+    ["bz","hpa","zw","xz"].forEach(function(q){
       if(!shareOptOut[q])shareWrite(q,sharedBirth);});
     shareNotes();
   }
@@ -5435,6 +5491,7 @@ function applyPersonToMp(person){
 function goPerson(person,dest){
   if(dest==="bazi"){switchTab("bazi");applyPerson("bz",person);}
   else if(dest==="ziwei"){switchTab("ziwei");applyPerson("zw",person);}
+  else if(dest==="xingzuo"){switchTab("xingzuo");applyPerson("xz",person);}
   else if(dest==="name"){switchTab("name");applyPerson("nm",person);}
   else if(dest==="hepanA"){switchTab("hepan");applyPerson("hpa",person);}
   else if(dest==="hepanB"){switchTab("hepan");applyPerson("hpb",person);}
@@ -5515,6 +5572,7 @@ function renderPeople(){
       +'<div class="flexbtns people-go" style="margin:0"><span class="note">直接排：</span>'
       +'<button class="btn2" type="button" data-people-go="bazi" data-id="'+esc(p.id)+'">八字</button>'
       +'<button class="btn2" type="button" data-people-go="ziwei" data-id="'+esc(p.id)+'">紫微</button>'
+      +'<button class="btn2" type="button" data-people-go="xingzuo" data-id="'+esc(p.id)+'">星座</button>'
       +'<button class="btn2" type="button" data-people-go="name" data-id="'+esc(p.id)+'">姓名分析</button>'
       +'<button class="btn2" type="button" data-people-go="hepanA" data-id="'+esc(p.id)+'">合盤第一人</button>'
       +'<button class="btn2" type="button" data-people-go="hepanB" data-id="'+esc(p.id)+'">合盤第二人</button>'
@@ -6039,6 +6097,7 @@ function renderHepan(saveOpts){
       :'<p class="hp-empty">沒有特別突出的摩擦點。</p>');
   html+='<h3 class="hp-sec-h act">下一步建議</h3><div class="hp-steps">'
     +r.adviceItems.map(hpStepHTML).join("")+"</div>";
+  html+=renderXingzuoPairHTML(calcXingzuo(A.birth),calcXingzuo(B.birth),dispA,dispB,rel);
   html+='<details class="lunshu sec-blue"><summary>兩人命盤四柱 <span class="lunshu-hint">點開看表 ▾</span></summary>'
     +'<p class="note">這張表在看：兩人各自的年、月、日、時四柱，是合盤論述的依據，看不懂沒關係，論述已用白話講完。</p>'
     +wxLegendHTML()+miniPillars(A.bazi,dispA)+miniPillars(B.bazi,dispB)
@@ -7720,6 +7779,400 @@ function chengguCardHTML(b){
     +"<li>秤骨是民間習俗，重量表為傳統流傳版本；解讀為本站原創短文，僅供民俗參考，不是命運定論。</li></ol>"
     +'<button class="btn2" type="button" data-close="details">收合</button></details>';
   html+="</div>";
+  return html;
+}
+/* ============ 星座論述（太陽・月亮・上升；天文黃經精算） ============ */
+var XZ_TZ_LAT=[25.03,35.68,37.57,1.35,13.75,-33.87,-36.85,51.51,52.52,40.71,41.88,34.05,21.31,28.61];
+function xzNorm360(x){return ((x%360)+360)%360;}
+/* 月亮黃經（Jean Meeus Ch.47 簡化版，誤差 < 0.1°） */
+function moonLon(ms){
+  var JD=ms/864e5+2440587.5,T=(JD-2451545)/36525,R=Math.PI/180;
+  var Lp=xzNorm360(218.3164477+481267.88123421*T-0.0015786*T*T+T*T*T/538841);
+  var D=xzNorm360(297.8501921+445267.1114034*T-0.0018819*T*T+T*T*T/545868);
+  var M=xzNorm360(357.5291092+35999.0502909*T-0.0001536*T*T);
+  var Mp=xzNorm360(134.9633964+477198.8675055*T+0.0087414*T*T+T*T*T/69699);
+  var F=xzNorm360(93.2720950+483202.0175233*T-0.0036539*T*T);
+  var A1=xzNorm360(119.75+131.849*T);
+  var A2=xzNorm360(53.09+479264.290*T);
+  var E=1-0.002516*T-0.0000074*T*T;
+  var sumL=
+    6.288774*Math.sin(Mp*R)+
+    1.274027*Math.sin((2*D-Mp)*R)+
+    0.658314*Math.sin(2*D*R)+
+    0.213618*Math.sin(2*Mp*R)-
+    0.185116*E*Math.sin(M*R)-
+    0.114332*Math.sin(2*F*R)+
+    0.058793*Math.sin((2*D-2*Mp)*R)+
+    0.057066*E*Math.sin((2*D-M-Mp)*R)+
+    0.053322*Math.sin((2*D+Mp)*R)+
+    0.045758*E*Math.sin((2*D-M)*R)-
+    0.040923*E*Math.sin((M-Mp)*R)-
+    0.034720*Math.sin(D*R)-
+    0.030383*E*Math.sin((M+Mp)*R)+
+    0.015327*Math.sin((2*D-2*F)*R)-
+    0.012528*Math.sin((Mp+2*F)*R)+
+    0.010980*Math.sin((Mp-2*F)*R)+
+    0.010675*Math.sin((4*D-Mp)*R)+
+    0.010034*Math.sin(3*Mp*R)+
+    0.008548*Math.sin((4*D-2*Mp)*R)-
+    0.007888*E*Math.sin((2*D+M-Mp)*R)-
+    0.006766*E*Math.sin((2*D+M)*R)-
+    0.005163*Math.sin((Mp-D)*R)+
+    0.004987*E*Math.sin((D+M)*R)+
+    0.004036*E*Math.sin((2*D-M+Mp)*R)+
+    0.003994*Math.sin((2*D+2*Mp)*R)+
+    0.003861*Math.sin(4*D*R)+
+    0.003665*Math.sin((2*D-3*Mp)*R)-
+    0.002689*E*Math.sin((M-2*Mp)*R)-
+    0.002602*Math.sin((2*D-Mp+2*F)*R)+
+    0.002390*E*Math.sin((2*D-M-2*Mp)*R)+
+    0.003958*Math.sin(A1*R)+
+    0.001962*Math.sin((Lp-F)*R)+
+    0.000318*Math.sin(A2*R);
+  return xzNorm360(Lp+sumL);
+}
+/* 上升點黃經 ASC（依真實 UTC 的 GMST＋出生地經緯度） */
+function ascLon(utcMs,lonDeg,latDeg){
+  var JD=utcMs/864e5+2440587.5,T=(JD-2451545)/36525,R=Math.PI/180;
+  var gmst=xzNorm360(280.46061837+360.98564736629*(JD-2451545)+0.000387933*T*T-T*T*T/38710000);
+  var lst=xzNorm360(gmst+lonDeg)*R;
+  var eps=(23.4392911-0.0130042*T)*R;
+  var lat=latDeg*R;
+  var y=Math.cos(lst);
+  var x=-(Math.sin(lst)*Math.cos(eps)+Math.tan(lat)*Math.sin(eps));
+  return xzNorm360(Math.atan2(y,x)/R);
+}
+var XZ_EL_COLOR={"火":"#d15c36","土":"#a58148","風":"#3b8ab5","水":"#4c63b6"};
+var XZ_EL_DESC={
+  "火":"行動力強、直爽熱情，靠熱忱與目標感推進人生；記得多留一點耐心聽身邊人的節奏。",
+  "土":"務實可靠、重視累積與結果，擅長把想法落地；適度保留彈性，會走得更輕鬆。",
+  "風":"思考靈活、擅長溝通與連結資源，需要交流空間；把好點子收斂成具體步驟更有威力。",
+  "水":"感受細膩、同理心與直覺都很強，重情感連結；學會設下界線，才不會吸太多別人情緒。"
+};
+var XZ_MODE_DESC={
+  "開創":"習慣主動破局與開啟新階段，適合帶頭與開疆闢土。",
+  "固定":"專注力與耐力極佳，一旦認定就會堅持到底，穩定度高。",
+  "變動":"適應力與應變能力超強，擅長在變局中調整方向與整合。"
+};
+var XZ_SIGNS=[
+  {name:"牡羊座",sym:"♈",en:"Aries",dateRange:"3/21–4/19",el:"火",mode:"開創",ruler:"火星",color:"赤紅・暖橘",num:"1、9",kw:"行動、直率、開創",
+    sun:"你是想到就會去做的行動派，喜歡直接、坦率、不拐彎抹角的關係與環境。生命動力來自「挑戰」與「重新開始」，越有目標就越有光芒。",
+    moon:"情緒來得快、去得也快，不愛憋著悶氣。安全感建立在「能自己決定」與「對方說話算話」上，只要不敷衍、不冷戰，你很快就能氣消翻篇。",
+    asc:"給人的第一印象是有精神、俐落、不拖泥帶水。遇到事情習慣先衝第一步再邊走邊調，在人群裡很容易成為破冰或帶節奏的那個人。",
+    plus:"勇氣十足、執行力強、講義氣、不記仇、懂得激勵別人。",
+    minus:"偶爾太急或說話太直接，耐心與收尾細節容易在熱度消退後鬆掉。",
+    love:"喜歡一個人藏不住，表達熱烈直接；最需要能跟你並肩探索、互相尊重獨立空間的伴侶。避開長期猜心與拖延回應。",
+    career:"適合業務開發、專案領頭、創業、運動或需要快速決策的領域。財務上賺錢有衝勁，守財則建議靠自動儲蓄減少衝動消費。",
+    best:[4,8,2,10],growth:[3,9]},
+  {name:"金牛座",sym:"♉",en:"Taurus",dateRange:"4/20–5/20",el:"土",mode:"固定",ruler:"金星",color:"森林綠・奶油米",num:"2、6",kw:"穩健、務實、品味",
+    sun:"你重視踏實、品質與長久累積，不喜歡虛華或突如其來的變動。你清楚自己要的是舒服且可控的生活，願意用時間把每件事做到最好。",
+    moon:"內在非常渴望穩定與被好好照顧，熟悉的人、美食、舒服的空間都能讓你迅速充電。一旦信任就會很深情，但也特別害怕被突然背叛或改變。",
+    asc:"初見面給人沉穩、好相處、有質感且說話不急不徐的印象。處事習慣先確認風險與可行性，一旦拍板定案就很難動搖。",
+    plus:"可靠耐用、審美佳、財務敏感度高、忍耐力強、對在意的人極其大方。",
+    minus:"有時太固執或慢半拍，對不熟的變化容易本能排斥而錯過好機會。",
+    love:"愛情走慢熱長跑型，用實際行動、陪伴與照顧表達在乎，而不是只講甜言蜜語。需要誠信、穩定與生活節奏合拍。",
+    career:"適合財務金融、設計美學、餐飲生活、不動產、營運管理等能累積複利的產業。理財天生重風險控管，穩步配置最能放大優勢。",
+    best:[5,9,3,11],growth:[4,10]},
+  {name:"雙子座",sym:"♊",en:"Gemini",dateRange:"5/21–6/20",el:"風",mode:"變動",ruler:"水星",color:"明黃・天空藍",num:"3、5",kw:"機敏、好奇、溝通",
+    sun:"你的大腦永遠像開了好多個分頁，對新知、人際與各種可能性充滿好奇。擅長把複雜事情講得簡單有趣，最怕一成不變與悶住不說話。",
+    moon:"你靠「說出來、想通了」來消化情緒，而不是一直陷在感覺裡。安全感來自有話聊、有選擇權，身邊若有一個懂你幽默又聰明的對象會非常放鬆。",
+    asc:"第一印象是反應快、親切、好聊、眼神靈動，很容易跟不同背景的人打成一片。遇到問題時習慣先蒐集資訊、多方比較。",
+    plus:"學習力超強、口才佳、點子多、適應力快、擅長化解尷尬。",
+    minus:"容易分心或三分鐘熱度，壓力大時會用理性分析掩蓋真正感受。",
+    love:"你愛上的是靈魂與對話的火花，最受聰明、有趣、不黏膩的人吸引。長久相處的關鍵是保持新鮮感與真誠溝通，少玩冷暴力。",
+    career:"適合媒體行銷、教育培訓、企劃公關、資訊科技、文字或跨領域整合。多元收入或斜槓組合往往比單一死板工作更能讓你發揮。",
+    best:[6,10,0,4],growth:[5,11]},
+  {name:"巨蟹座",sym:"♋",en:"Cancer",dateRange:"6/21–7/22",el:"水",mode:"開創",ruler:"月亮",color:"珍珠白・月光銀",num:"2、7",kw:"守護、細膩、重情",
+    sun:"你把「家、歸屬感與在意的人」放在心裡很重要的位置。外表也許低調溫和，其實內在很有保護欲，只要認定自己人，就會傾盡全力照顧。",
+    moon:"月亮落在自己的本家，你的情緒雷達特別敏銳，容易感應到別人沒說出口的空氣。需要一個能放心脆弱、不被嘲笑的避風港，獨處充電也非常重要。",
+    asc:"給人的第一印象是溫暖、有禮、帶點保護色或慢熟感，會先觀察環境安不安全再慢慢敞開。記憶力強，特別記得別人對自己的好。",
+    plus:"同理心極強、細心體貼、忠誠度高、直覺準、非常懂得營造安心氛圍。",
+    minus:"容易想太多或把別人的情緒往自己身上攬，受傷時傾向縮回殼裡不說。",
+    love:"你要的是雙向奔赴與踏實的偏愛，在關係裡既溫柔又念舊。記得練習直接說出需求，別讓另一半一直猜你為什麼不開心。",
+    career:"適合人資照護、教育、心理諮商、餐飲空間、設計、行政營運或家族事業。財務上重視安全存款，有「居安思危」的理財天賦。",
+    best:[7,11,1,5],growth:[0,6]},
+  {name:"獅子座",sym:"♌",en:"Leo",dateRange:"7/23–8/22",el:"火",mode:"固定",ruler:"太陽",color:"琥珀金・正紅",num:"1、5",kw:"自信、慷慨、耀眼",
+    sun:"你天生希望活得堂堂正正、有光有熱，對自己認定的事充滿自豪與投入。你喜歡被看見、被肯定，但同時也很願意把溫暖與舞台分享給信任的人。",
+    moon:"私下的你其實很需要真心的讚美與偏愛，最怕被忽略或當成理所當然。表面愛面子、什麼都說沒事，心裡卻超渴望被溫柔肯定與崇拜。",
+    asc:"第一印象是大方、有存在感、待人熱情有氣度，進到一個空間很容易自然成為焦點。做事講求格局與體面，不愛斤斤計較。",
+    plus:"領導力強、大方講義氣、感染力十足、樂觀有擔當、對愛人非常護短。",
+    minus:"偶爾太要強或拉不下臉道歉，聽到批評容易第一時間先防衛。",
+    love:"愛得濃烈又浪漫，喜歡給對方儀式感與安全感；最怕被冷落、敷衍或踩到底線。只要對方真誠肯定你，你會加倍對他好。",
+    career:"適合品牌管理、舞台創意、行銷公關、主管領導、演講教學或創業。財運跟著影響力走，把個人招牌做亮就是最強資產。",
+    best:[0,8,2,6],growth:[1,7]},
+  {name:"處女座",sym:"♍",en:"Virgo",dateRange:"8/23–9/22",el:"土",mode:"變動",ruler:"水星",color:"鼠尾草綠・大地棕",num:"5、6",kw:"細緻、分析、精進",
+    sun:"你有很強的觀察力與整理能力，天生看得見流程裡的漏洞與可以更好的細節。對自己要求高，其實只是希望每一件事都能穩穩做到讓人安心。",
+    moon:"情緒一亂，你就想整理東西、排計畫或把問題一條條解決。安全感來自「生活有秩序、事情在掌握中」，有人肯定你的細心你會很感動。",
+    asc:"初見面給人乾淨、有條理、講重點、略帶克制與專業的印象。習慣先觀察再說話，對細節與時間觀念通常很嚴謹。",
+    plus:"邏輯清晰、可靠度滿分、問題解決力強、務實貼心、精益求精。",
+    minus:"容易過度挑剔自己或陷入焦慮內耗，有時因為怕出錯而不敢開始。",
+    love:"你的愛藏在細節裡：幫對方記住習慣、解決麻煩、默默打點一切。練習少一點「幫你修正」、多一點單純肯定，關係會更甜蜜。",
+    career:"適合專案管理、財務會計、醫療健康、工程研發、法務稽核、數據分析或精細工藝。理財務實擅長規劃，是標準的細節贏家。",
+    best:[1,9,3,7],growth:[2,8]},
+  {name:"天秤座",sym:"♎",en:"Libra",dateRange:"9/23–10/22",el:"風",mode:"開創",ruler:"金星",color:"霧玫瑰粉・柔藍",num:"6、7",kw:"平衡、美感、協調",
+    sun:"你天生追求和諧、公平與優雅的人際互動，非常懂得換位思考。你不愛硬碰硬的衝突，總能在兩難之間找到讓大家都舒服的折衷方案。",
+    moon:"你很需要陪伴感與和平的氣氛，爭吵或尷尬的冷空氣會讓你非常不舒服。安全感來自「關係裡的尊重與對等」，但別為了討好別人委屈自己。",
+    asc:"第一印象是親切得體、氣質好、有審美、說話讓人感覺很舒服。擅長社交破冰，但在做重大決定時容易來回權衡。",
+    plus:"人緣極佳、協商力強、品味出眾、客觀公正、懂得照顧他人感受。",
+    minus:"有時太怕得罪人而優柔寡斷，或把真正的立場藏得太深。",
+    love:"重視靈魂互動與相處質感，希望彼此是互相欣賞的伴侶。長久關鍵是練習「不滿就溫柔說出來」，別把委屈存成一次爆掉。",
+    career:"適合設計時尚、公關法務、顧問仲介、人際協調、藝術文化或商業合作。靠口碑與合夥能讓你的財運與資源越滾越大。",
+    best:[2,10,4,8],growth:[0,3]},
+  {name:"天蠍座",sym:"♏",en:"Scorpio",dateRange:"10/23–11/21",el:"水",mode:"固定",ruler:"冥王星／火星",color:"酒紅・曜石黑",num:"8、9",kw:"深邃、洞察、專注",
+    sun:"你做事與愛人都講究「深度」與「真實」，受不了膚淺和表面功夫。你的直覺與洞察力極強，總能一眼看穿事情背後的動機與核心。",
+    moon:"內在情感濃烈而私密，很少輕易對外人示弱。安全感建立在「絕對的忠誠與不被背叛」上；一旦跨過信任門檻，你願意給出最深的支持。",
+    asc:"初見面給人沉穩、低調、有距離感或眼神很銳利的印象，自帶一種讓人不敢隨便敷衍的氣場。不愛搶話，但一開口常切中要害。",
+    plus:"專注力驚人、抗壓與重生能力極強、忠誠重情、洞察力準確、守口如瓶。",
+    minus:"容易防備心太重、記恨或把情緒壓在心底反覆推演。",
+    love:"你談的是靈魂等級的親密，非全有即全無的投入。需要坦誠與安全邊界，少一點試探與猜疑，關係會變得既深刻又放鬆。",
+    career:"適合研究調查、財務投資、心理醫療、法律、危機處理、策略幕僚或神秘學領域。偏財與長線佈局直覺不錯，記得控管槓桿風險。",
+    best:[3,11,5,9],growth:[1,4]},
+  {name:"射手座",sym:"♐",en:"Sagittarius",dateRange:"11/22–12/21",el:"火",mode:"變動",ruler:"木星",color:"皇家紫・亮藍",num:"3、9",kw:"自由、遠見、樂觀",
+    sun:"你對世界充滿探索欲，追求的不只是眼前小確幸，而是「更大的視野與意義」。自由、成長、旅行與真話是你一輩子的燃料。",
+    moon:"情緒需要空間與透氣，只要換個環境、看點風景或跟朋友大笑一場，很快又能找回樂觀。安全感來自「不被綁死、隨時可以出發」。",
+    asc:"給人的第一印象是爽朗、好相處、帶點幽默感與陽光氣息，講話有畫面感。喜歡看大方向，不太拘泥瑣碎細節。",
+    plus:"心胸開闊、樂觀有幽默感、學習與跨界能力強、坦率真誠、富有遠見。",
+    minus:"容易承諾太快或忽略眼前細節，遇到太黏膩與受限的關係容易想逃。",
+    love:"你愛的是「能一起笑、一起成長、彼此不綁架」的靈魂夥伴。只要對方給你信任與空間，你其實非常專情且會帶對方看更大的世界。",
+    career:"適合外貿跨國、旅遊文化、教育出版、行銷媒體、顧問或自由業。財運往往來自大格局、遠方貴人與知識變現，忌過度樂觀押注。",
+    best:[0,4,6,10],growth:[2,5]},
+  {name:"摩羯座",sym:"♑",en:"Capricorn",dateRange:"12/22–1/19",el:"土",mode:"開創",ruler:"土星",color:"深灰・墨黑",num:"4、8",kw:"自律、目標、擔當",
+    sun:"你是標準的長跑型強者，習慣靠實力、紀律與時間說話。你不一定一開始最搶眼，但會一步一腳印爬到別人很難取代的位置。",
+    moon:"情緒通常藏得很深，遇到壓力第一反應是「先把事情扛起來解決」。你很需要一個不必逞強、能安心把背後交給對方的對象。",
+    asc:"初見面給人穩重、可靠、有分寸、略帶嚴肅或成熟感的印象。處事有規劃、重承諾，答應別人的事一定會想辦法完成。",
+    plus:"責任感極強、抗壓力頂尖、策略清晰、務實可靠、越成熟越有魅力。",
+    minus:"容易對自己太苛刻、過度壓抑情緒或把生活排滿忘記休息。",
+    love:"你不會輕易說愛，但一決定就是以長期與未來為前提。用時間、資源與承諾證明真心；練習多留一點溫柔跟柔軟話語給另一半。",
+    career:"適合企業管理、金融法務、建築工程、制度規劃、高階專業或自行創業。是典型「大器晚成、厚積薄發」的財富結構。",
+    best:[1,5,7,11],growth:[0,3]},
+  {name:"水瓶座",sym:"♒",en:"Aquarius",dateRange:"1/20–2/18",el:"風",mode:"固定",ruler:"天王星／土星",color:"電光藍・薄荷銀",num:"4、7",kw:"獨立、創新、遠見",
+    sun:"你天生有著自己的邏輯與宇宙觀，不喜歡盲從主流或被貼標籤。你重視公平、友誼與未來感，往往走在大家想法的前面半步。",
+    moon:"你習慣拉開一點距離來觀察自己的情緒，越是被逼著表態就越想冷靜。安全感來自「被理解你的特別，同時保留獨處與呼吸空間」。",
+    asc:"第一印象是清爽、特別、聰明、好聊但又帶點神祕距離感，很容易吸引欣賞獨立思考的朋友。",
+    plus:"創意獨特、客觀冷靜、重視群體正義、不愛計較小事、視野前衛。",
+    minus:"有時太抽離或看起來像不在乎，對自己的原則意外地很固執。",
+    love:"你需要「像最好的朋友一樣的愛人」，尊重彼此的界線與不同。先成為靈魂共振的夥伴，你的溫柔與忠誠會非常穩定長久。",
+    career:"適合科技網路、創新研發、社群公益、設計策略、心理社會或跨界研究。擅長把冷門好點子變成趨勢，合作時記得兼顧落地執行。",
+    best:[2,6,0,8],growth:[1,4]},
+  {name:"雙魚座",sym:"♓",en:"Pisces",dateRange:"2/19–3/20",el:"水",mode:"變動",ruler:"海王星／木星",color:"薰衣草紫・海霧藍",num:"3、7",kw:"靈感、包容、共感",
+    sun:"你擁有溫柔而遼闊的想像力，能感受到別人看不見的美、氛圍與情緒流動。你相信善意與奇蹟，用包容與創意治癒身邊的人。",
+    moon:"你的共感能力幾乎像海綿，容易受環境與身邊人的心情牽動。非常需要安靜獨處、音樂、藝術或睡眠來幫自己清零充電。",
+    asc:"第一印象是柔和、夢幻、好相處、帶有親切感或藝術氣質，讓人容易放下防備對你傾訴心事。",
+    plus:"同理心滿分、直覺與靈感極佳、包容度高、浪漫溫柔、適應環境快。",
+    minus:"容易心軟或界線模糊，壓力大時傾向逃避拖延而非正面處理。",
+    love:"你渴望深度溫柔與心靈相通，願意為愛付出很多。記得保留判斷力與自我底線，把你的溫柔留給同樣珍惜你的人。",
+    career:"適合藝術創作、音樂設計、療癒諮商、醫療照護、品牌故事或教育服務。財務上需要清晰的預算與記帳輔助，避免憑感覺花錢。",
+    best:[3,7,1,9],growth:[2,5]}
+];
+function xzSignOf(deg){
+  var d=xzNorm360(deg);
+  return {idx:Math.floor(d/30)%12,deg:d%30,lon:d};
+}
+function xzFmtDeg(d){
+  var deg=Math.floor(d),min=Math.round((d-deg)*60);
+  if(min===60){deg++;min=0;}
+  return deg+"°"+(min<10?"0":"")+min+"′";
+}
+function calcXingzuo(b){
+  var utcMs=b.utcMs!==undefined?b.utcMs:(b.effUtc-(b.corrMin||0)*60000);
+  var tzIdx=b.tzIndex||0;
+  var lonDeg=b.lon!==undefined?b.lon:(TZ_LIST[tzIdx]?TZ_LIST[tzIdx][2]:121.5);
+  var latDeg=XZ_TZ_LAT[tzIdx]!==undefined?XZ_TZ_LAT[tzIdx]:25.03;
+  var sun=xzSignOf(sunLon(utcMs));
+  var moon=null,moonRange=null,asc=null;
+  if(b.unknownTime){
+    var d0=Date.UTC(b.solar.y,b.solar.m-1,b.solar.d,0,0)-(b.offset||0)*3600e3;
+    var mStart=xzSignOf(moonLon(d0));
+    var mEnd=xzSignOf(moonLon(d0+864e5-60000));
+    if(mStart.idx===mEnd.idx)moon=mStart;
+    else moonRange=[mStart,mEnd];
+  }else{
+    moon=xzSignOf(moonLon(utcMs));
+    asc=xzSignOf(ascLon(utcMs,lonDeg,latDeg));
+  }
+  var elCount={"火":0,"土":0,"風":0,"水":0};
+  var modeCount={"開創":0,"固定":0,"變動":0};
+  var counted=[sun];
+  if(moon)counted.push(moon);
+  if(asc)counted.push(asc);
+  counted.forEach(function(p){
+    var sg=XZ_SIGNS[p.idx];
+    elCount[sg.el]++;
+    modeCount[sg.mode]++;
+  });
+  return {birth:b,sun:sun,moon:moon,moonRange:moonRange,asc:asc,
+    elCount:elCount,modeCount:modeCount,countedN:counted.length,lonDeg:lonDeg,latDeg:latDeg};
+}
+function xzDistRow(lab,val,total,color){
+  var pct=total?Math.round(val/total*100):0;
+  return '<div class="xz-dist-row"><span class="xz-dist-lab">'+esc(lab)+'</span>'
+    +'<div class="xz-dist-track"><div class="xz-dist-fill" style="width:'+pct+'%;background:'+color+'"></div></div>'
+    +'<span class="xz-dist-val">'+val+' / '+total+'</span></div>';
+}
+function xzBig3Summary(x){
+  var s=XZ_SIGNS[x.sun.idx];
+  var m=x.moon?XZ_SIGNS[x.moon.idx]:null;
+  var a=x.asc?XZ_SIGNS[x.asc.idx]:null;
+  if(!m||!a){
+    var p='你的太陽落在 <b>'+s.name+'</b>，核心動力偏向「'+s.kw+'」。';
+    if(m)p+='月亮落在 <b>'+m.name+'</b>，私下的安全感與情緒需求偏向「'+m.kw+'」。';
+    else if(x.moonRange)p+='當天月亮跨越 <b>'+XZ_SIGNS[x.moonRange[0].idx].name+'</b> 與 <b>'+XZ_SIGNS[x.moonRange[1].idx].name+'</b>，補上出生時間即可確定。';
+    return p+'補上出生時間後可進一步精算上升星座，看清外在氣質與第一印象。';
+  }
+  if(s.el===m.el&&m.el===a.el){
+    return '你的太陽、月亮、上升都屬於 <b>'+s.el+'象能量</b>，表裡一致性非常高！外在給人的感覺、心底真正要的東西與人生目標幾乎往同一個方向推進，特質極為鮮明。';
+  }
+  if(s.el===m.el){
+    return '你的太陽與月亮同屬 <b>'+s.el+'象</b>，內心與目標相當合拍，不太容易內耗；上升落在 <b>'+a.name+'（'+a.el+'象）</b>，讓你在陌生環境多了一層「'+a.kw+'」的處事緩衝。';
+  }
+  if(m.el===a.el){
+    return '你的月亮與上升同屬 <b>'+m.el+'象</b>，外在氣質跟私下狀態很貼近，給人真誠不造作的感受；太陽落在 <b>'+s.name+'（'+s.el+'象）</b>，會在關鍵決定與長期目標上帶出「'+s.kw+'」的能量。';
+  }
+  return '你呈現很有層次的三重反差：初見面像 <b>'+a.name+'</b>（「'+a.kw+'」），認識後發現你的核心行動力是 <b>'+s.name+'</b>（「'+s.kw+'」），真正走進心裡才會看見 <b>'+m.name+'</b> 的細膩需要（「'+m.kw+'」）。';
+}
+function renderXingzuo(x){
+  var b=x.birth,s=XZ_SIGNS[x.sun.idx],m=x.moon?XZ_SIGNS[x.moon.idx]:null,a=x.asc?XZ_SIGNS[x.asc.idx]:null;
+  var nm=b.name?esc(b.name):"此命主";
+  var timeMeta=b.unknownTime
+    ?"未知時辰（僅精算太陽，上升不推測）"
+    :(b.solar.y+"-"+pad(b.solar.m)+"-"+pad(b.solar.d)+" "+pad(b.hh)+":"+pad(b.mm)+"｜"+esc(b.tzName)+"｜經 "+x.lonDeg.toFixed(1)+"° / 緯 "+x.latDeg.toFixed(1)+"°");
+  var html='<div class="card"><h2 class="sec-blue">星座論述結果：'+nm+'</h2>';
+  html+='<div class="xz-hero"><div class="xz-hero-top">'
+    +'<p class="xz-hero-title">'+s.sym+' '+s.name+(m?' × '+m.sym+' '+m.name:'')+(a?' × '+a.sym+' '+a.name:'')+'</p>'
+    +'<span class="xz-hero-meta">'+timeMeta+'</span></div>';
+  html+='<div class="xz-trio">';
+  html+='<div class="xz-pillar sun"><span class="xz-pillar-role">☀ 太陽星座（核心自我）</span>'
+    +'<span class="xz-pillar-sign">'+s.sym+' '+s.name+'</span>'
+    +'<span class="xz-pillar-deg">黃經 '+xzFmtDeg(x.sun.deg)+'｜'+s.dateRange+'</span>'
+    +'<span class="xz-pillar-kw">關鍵字：'+s.kw+'</span></div>';
+  if(m){
+    html+='<div class="xz-pillar moon"><span class="xz-pillar-role">☽ 月亮星座（內在情緒）</span>'
+      +'<span class="xz-pillar-sign">'+m.sym+' '+m.name+'</span>'
+      +'<span class="xz-pillar-deg">黃經 '+xzFmtDeg(x.moon.deg)+'</span>'
+      +'<span class="xz-pillar-kw">關鍵字：'+m.kw+'</span></div>';
+  }else if(x.moonRange){
+    var m0=XZ_SIGNS[x.moonRange[0].idx],m1=XZ_SIGNS[x.moonRange[1].idx];
+    html+='<div class="xz-pillar moon"><span class="xz-pillar-role">☽ 月亮星座（當日跨座）</span>'
+      +'<span class="xz-pillar-sign">'+m0.sym+m0.name+' / '+m1.sym+m1.name+'</span>'
+      +'<span class="xz-pillar-deg">當天有換座，補時間可定盤</span>'
+      +'<span class="xz-pillar-kw">依出生時分決定</span></div>';
+  }
+  if(a){
+    html+='<div class="xz-pillar asc"><span class="xz-pillar-role">↑ 上升星座（第一印象）</span>'
+      +'<span class="xz-pillar-sign">'+a.sym+' '+a.name+'</span>'
+      +'<span class="xz-pillar-deg">黃經 '+xzFmtDeg(x.asc.deg)+'</span>'
+      +'<span class="xz-pillar-kw">關鍵字：'+a.kw+'</span></div>';
+  }else{
+    html+='<div class="xz-pillar asc"><span class="xz-pillar-role">↑ 上升星座（需出生時間）</span>'
+      +'<span class="xz-pillar-sign">—</span>'
+      +'<span class="xz-pillar-deg">未知時辰不硬猜</span>'
+      +'<span class="xz-pillar-kw">填寫時間即可精算</span></div>';
+  }
+  html+='</div>';
+  html+='<div class="xz-badges">'
+    +'<span class="xz-badge el-'+s.el+'">太陽：'+s.el+'象</span>'
+    +'<span class="xz-badge mode">模式：'+s.mode+'星座</span>'
+    +'<span class="xz-badge ruler">守護星：'+s.ruler+'</span>'
+    +'<span class="xz-badge mode">幸運色：'+s.color+'</span>'
+    +'<span class="xz-badge mode">幸運數字：'+s.num+'</span>'
+    +'</div></div>';
+
+  html+='<div class="xz-sec-card"><h3>✨ 三大主星綜合氣質</h3><p>'+xzBig3Summary(x)+'</p></div>';
+
+  html+='<div class="xz-dist">'
+    +'<div class="xz-dist-box"><h4>四象元素分布（火・土・風・水）</h4>'
+    +xzDistRow("火象",x.elCount["火"],x.countedN,XZ_EL_COLOR["火"])
+    +xzDistRow("土象",x.elCount["土"],x.countedN,XZ_EL_COLOR["土"])
+    +xzDistRow("風象",x.elCount["風"],x.countedN,XZ_EL_COLOR["風"])
+    +xzDistRow("水象",x.elCount["水"],x.countedN,XZ_EL_COLOR["水"])
+    +'<p class="note" style="margin-top:6px">'+esc(XZ_EL_DESC[s.el])+'</p></div>'
+    +'<div class="xz-dist-box"><h4>三大模式分布（開創・固定・變動）</h4>'
+    +xzDistRow("開創",x.modeCount["開創"],x.countedN,"#c97a1f")
+    +xzDistRow("固定",x.modeCount["固定"],x.countedN,"#5e6b7a")
+    +xzDistRow("變動",x.modeCount["變動"],x.countedN,"#2e6b4f")
+    +'<p class="note" style="margin-top:6px">'+esc(XZ_MODE_DESC[s.mode])+'</p></div>'
+    +'</div>';
+
+  html+='<div class="xz-sec-card"><h3>☀ 太陽 '+s.name+'：核心自我與人生目標</h3><p>'+esc(s.sun)+'</p></div>';
+  if(m)html+='<div class="xz-sec-card"><h3>☽ 月亮 '+m.name+'：內在情緒與安全感</h3><p>'+esc(m.moon)+'</p></div>';
+  if(a)html+='<div class="xz-sec-card"><h3>↑ 上升 '+a.name+'：第一印象與處事面具</h3><p>'+esc(a.asc)+'</p></div>';
+
+  html+='<div class="xz-grid2">'
+    +'<div class="xz-sec-card"><h4 class="xz-sub plus">🟢 核心優點與天賦</h4><p>'+esc(s.plus)+'</p></div>'
+    +'<div class="xz-sec-card"><h4 class="xz-sub minus">🟠 盲點與成長提醒</h4><p>'+esc(s.minus)+'</p></div>'
+    +'</div>';
+
+  html+='<div class="xz-grid2">'
+    +'<div class="xz-sec-card"><h3>💞 感情觀與親密相處</h3><p>'+esc(s.love)+'</p>'
+    +'<div class="xz-kv"><span>契合參考：'+s.best.slice(0,2).map(function(i){return XZ_SIGNS[i].sym+XZ_SIGNS[i].name;}).join("、")+'</span>'
+    +'<span>互補磨合：'+s.growth.map(function(i){return XZ_SIGNS[i].sym+XZ_SIGNS[i].name;}).join("、")+'</span></div></div>'
+    +'<div class="xz-sec-card"><h3>💼 事業與財運方向</h3><p>'+esc(s.career)+'</p>'
+    +'<div class="xz-kv"><span>守護星：'+s.ruler+'</span><span>幸運色：'+s.color+'</span><span>幸運數字：'+s.num+'</span></div></div>'
+    +'</div>';
+
+  html+='<details><summary>計算方式與準確度說明（點開）</summary><ol class="num">'
+    +'<li>太陽黃經採天文近似公式精算（與本站節氣計算同一引擎），春分點 0° 起每 30° 一座，交界日不會算錯。</li>'
+    +'<li>月亮黃經採 Jean Meeus 簡化星曆公式（誤差小於 0.1°）；上升星座依真實 UTC 恆星時、出生地經度與預設代表緯度換算。</li>'
+    +'<li>西洋占星為性格與互動參考，不等同人生定論；重大決定仍建議結合實際相處與專業意見。</li>'
+    +'</ol><button class="btn2" type="button" data-close="details">收合</button></details>';
+  html+='</div>';
+  $("out-xz").innerHTML=html;
+  if(!(typeof draftRestoring!=="undefined"&&draftRestoring))$("out-xz").scrollIntoView({block:"start"});
+}
+/* 雙人合盤：星座配對參考 */
+function xzElPair(e1,e2){
+  if(e1===e2)return {score:12,label:"同元素共鳴（"+e1+" × "+e2+"）",desc:"思考頻率與價值取向相近，很容易懂對方在想什麼；留意彼此同類盲點容易放大。"};
+  var k=[e1,e2].sort().join("");
+  if(k==="火風")return {score:14,label:"相生互助（"+e1+" × "+e2+"）",desc:"風能助火、火能帶動風：一個給點子與空間，一個給熱情與行動力，合作與聊天都很有火花。"};
+  if(k==="土水")return {score:14,label:"相生互助（"+e1+" × "+e2+"）",desc:"水能潤土、土能承水：一個給溫度與照顧，一個給安全感與踏實依靠，長久關係特別穩固。"};
+  if(k==="火土")return {score:7,label:"節奏互補（"+e1+" × "+e2+"）",desc:"一個想衝、一個想穩，初期容易覺得對方太快或太慢；學會分工後反而能把夢想變成果。"};
+  if(k==="水風")return {score:7,label:"理性感性互補（"+e1+" × "+e2+"）",desc:"一個靠感覺、一個靠邏輯，容易雞同鴨講；多確認彼此的需求（要安慰還是要解法）就很合。"};
+  if(k==="火水")return {score:5,label:"高張力學習（"+e1+" × "+e2+"）",desc:"情緒與表達溫度差較大，容易互相吸引也容易互踩地雷；留出冷靜緩衝空間非常關鍵。"};
+  return {score:6,label:"差異互補（"+e1+" × "+e2+"）",desc:"一個重現實落地、一個重靈活變化，互相借力能補齊短板，記得少用自己的尺去量對方。"};
+}
+function xzAspectInfo(i1,i2){
+  var d=Math.abs(i1-i2);if(d>6)d=12-d;
+  if(d===0)return {bonus:6,tag:"同座共振"};
+  if(d===4)return {bonus:8,tag:"三分相・自然合拍"};
+  if(d===2)return {bonus:6,tag:"六分相・輕鬆好聊"};
+  if(d===6)return {bonus:4,tag:"對分相・強互補吸引"};
+  if(d===3)return {bonus:1,tag:"四分相・磨合火花"};
+  return {bonus:2,tag:"相鄰／不合・需多翻譯"};
+}
+function buildXingzuoPair(xa,xb,rel){
+  var sA=XZ_SIGNS[xa.sun.idx],sB=XZ_SIGNS[xb.sun.idx];
+  var sunEl=xzElPair(sA.el,sB.el),sunAsp=xzAspectInfo(xa.sun.idx,xb.sun.idx);
+  var score=64+sunEl.score+sunAsp.bonus;
+  var rows=[{title:"☀ 太陽 × 太陽："+sA.sym+sA.name+" × "+sB.sym+sB.name+"（"+sunAsp.tag+"）",
+    desc:sunEl.label+"。"+sunEl.desc}];
+  if(xa.moon&&xb.moon){
+    var mA=XZ_SIGNS[xa.moon.idx],mB=XZ_SIGNS[xb.moon.idx];
+    var moonEl=xzElPair(mA.el,mB.el),moonAsp=xzAspectInfo(xa.moon.idx,xb.moon.idx);
+    score+=Math.round((moonEl.score+moonAsp.bonus)*0.55);
+    rows.push({title:"☽ 月亮 × 月亮："+mA.sym+mA.name+" × "+mB.sym+mB.name+"（"+moonAsp.tag+"）",
+      desc:"情緒默契指標："+moonEl.label+"。"+moonEl.desc});
+  }
+  if(xa.asc&&xb.asc){
+    var aA=XZ_SIGNS[xa.asc.idx],aB=XZ_SIGNS[xb.asc.idx];
+    var ascAsp=xzAspectInfo(xa.asc.idx,xb.asc.idx);
+    rows.push({title:"↑ 上升 × 上升："+aA.sym+aA.name+" × "+aB.sym+aB.name+"（"+ascAsp.tag+"）",
+      desc:"外在互動氛圍：初見面給彼此的氣質與待人步調，"+(ascAsp.bonus>=6?"相當自在合拍，很容易越處越順。":"略有節奏差，但熟識後往往互相欣賞。")});
+  }
+  score=Math.max(58,Math.min(96,score));
+  var tip=(rel==="夫妻"||rel==="戀人")
+    ?"親密關係裡特別看重「月亮默契」：先接住對方真正需要安全感的方式，再談對錯，感情最容易長久。"
+    :"合作或相處時善用彼此「太陽元素」的強項分工，差異其實是最強的互補資源。";
+  return {score:score,rows:rows,tip:tip,sA:sA,sB:sB};
+}
+function renderXingzuoPairHTML(xa,xb,dispA,dispB,rel){
+  var p=buildXingzuoPair(xa,xb,rel);
+  var html='<div class="xz-pair-card"><div class="xz-pair-head">'
+    +'<h3>✨ 星座配對參考：<span class="pname">'+esc(dispA)+'</span>（'+p.sA.sym+p.sA.name+'）× <span class="pname">'+esc(dispB)+'</span>（'+p.sB.sym+p.sB.name+'）</h3>'
+    +'<span class="xz-pair-score">星座默契 '+p.score+' / 100</span></div>';
+  p.rows.forEach(function(r){
+    html+='<div class="xz-pair-row"><b>'+r.title+'</b><p>'+esc(r.desc)+'</p></div>';
+  });
+  html+='<p class="note" style="margin:8px 0 0">💡 '+esc(p.tip)+'</p></div>';
   return html;
 }
 function switchTab(name){
@@ -13576,6 +14029,7 @@ var EXPORT_SECTIONS=[
   {id:"out-bz",label:"八字排盤"},
   {id:"out-hp",label:"雙人合盤"},
   {id:"out-zw",label:"紫微斗數"},
+  {id:"out-xz",label:"星座論述"},
   {id:"out-nm",label:"姓名分析"}
 ];
 /* 精簡匯出（2026-12-18 朱朱小米定，5位同事印了41頁太長）：匯出預覽／PDF／列印改精簡版面，
@@ -13888,7 +14342,7 @@ function exportFoundSections(){
   });
 }
 var EXPORT_PANEL_SEC={"panel-xianxian":"out-mp","panel-bazi":"out-bz",
-"panel-hepan":"out-hp","panel-ziwei":"out-zw","panel-name":"out-nm"};
+"panel-hepan":"out-hp","panel-ziwei":"out-zw","panel-xingzuo":"out-xz","panel-name":"out-nm"};
 function exportCurrentSecId(){
   var cur=document.querySelector(".panel.on");
   return cur?(EXPORT_PANEL_SEC[cur.id]||""):"";
@@ -14077,6 +14531,7 @@ function exportFormPersonId(p){
 function exportPersonId(secId){
   if(secId==="out-bz")return exportFormPersonId("bz");
   if(secId==="out-zw")return exportFormPersonId("zw");
+  if(secId==="out-xz")return exportFormPersonId("xz");
   if(secId==="out-hp"){
     var a=exportFormPersonId("hpa"),b=exportFormPersonId("hpb");
     return a&&b?a+"x"+b:(a||b);
@@ -14098,7 +14553,7 @@ function exportPersonId(secId){
 function exportBaseName(secIds){
   var secs=EXPORT_SECTIONS.filter(function(s){return secIds.indexOf(s.id)>=0;});
   if(!secs.length)secs=exportFoundSections();
-  var short={"out-mp":"神豬","out-bz":"八字","out-hp":"合盤","out-zw":"紫微","out-nm":"姓名"};
+  var short={"out-mp":"神豬","out-bz":"八字","out-hp":"合盤","out-zw":"紫微","out-xz":"星座","out-nm":"姓名"};
   var item=secs.length===1?secs[0].label
     :(secs.length===2?short[secs[0].id]+"+"+short[secs[1].id]:"綜合分析");
   var person="";
@@ -14419,9 +14874,10 @@ function init(){
   $("form-hpa").innerHTML=formHTML("hpa",{noSubmit:true,share:true,lunarNewYear:true});
   $("form-hpb").innerHTML=formHTML("hpb",{noSubmit:true,lunarNewYear:true});
   $("form-zw").innerHTML=formHTML("zw",{submitText:"排紫微命盤",share:true});
+  $("form-xz").innerHTML=formHTML("xz",{submitText:"分析星座命盤",share:true});
   $("form-nm").innerHTML=nameFormHTML();
   $("nm-rules").innerHTML=nmRulesHTML();
-  ["bz","hpa","hpb","zw"].forEach(wireForm);
+  ["bz","hpa","hpb","zw","xz"].forEach(wireForm);
   /* 姓名表單點選與切換 */
   document.querySelectorAll("#form-nm [data-pick]").forEach(function(b){
     b.addEventListener("click",function(){
@@ -14512,6 +14968,19 @@ function init(){
       updateSlotBases(slots,res);
       if(res[0])propagateShareBases("zw",res[0].person.id,res[0].person.name);
       renderZiwei(z);
+    });
+  });
+  $("form-xz").addEventListener("submit",function(e){
+    e.preventDefault();
+    shareCapture("xz");
+    var r0=computeFromForm("xz",true);if(!r0)return;
+    $("xz-err").textContent="";
+    var slots=[{slot:"xz",raw:r0.inp}];
+    peopleSaveGate(slots,function(opts){
+      var res=autoSavePeople([r0.inp],[opts.xz]);
+      updateSlotBases(slots,res);
+      if(res[0])propagateShareBases("xz",res[0].person.id,res[0].person.name);
+      renderXingzuo(calcXingzuo(r0.birth));
     });
   });
 }
