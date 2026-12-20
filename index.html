@@ -20,6 +20,7 @@ html:not(.xian-gate-locked) #xian-gate{display:none!important;}
 @media print{#xian-gate,#xian-gate-lock{display:none!important;}}
 </style>
 
+
 <meta name="color-scheme" content="light">
 <link rel="icon" type="image/svg+xml" href="icons/icon-v3-192.svg">
 <link rel="manifest" href="manifest.webmanifest">
@@ -151,7 +152,7 @@ tr.cur td{background:#fbe3c2;font-weight:700}
 .zwcell .rings{color:#8a7a63;font-size:.72em;line-height:1.6;margin-top:3px;padding-top:3px;border-top:1px solid #e5cfa8}
 .zwcell .rings b{color:#a63d17}
 .zwcell .sihua{color:#fff;background:#c0392b;border-radius:4px;padding:0 3px;margin-left:1px;font-size:.78em}
-.zw-bright{font-size:.62em;font-weight:900;margin-left:1px;vertical-align:.18em}
+.zw-bright{font-size:.62em;font-weight:900;margin-left:1px;vertical-align:.18em;cursor:pointer}
 .zw-bright.br-good{color:#1e6b34}.zw-bright.br-mid{color:#8a7a63}.zw-bright.br-bad{color:#b83a26}
 .zwgrid.hide-misc .misc,.zwgrid.hide-rings .rings{display:none}
 .zwlegend .lg-main{color:#8f2f12;font-weight:800}.zwlegend .lg-aux{color:#2e6b34;font-weight:700}
@@ -214,7 +215,7 @@ tr.cur td{background:#fbe3c2;font-weight:700}
 .people-go{align-items:center}
 .people-go .btn2{padding:5px 12px;font-size:.92em}
 .people-del{color:var(--red);border-color:#e0a08a}
-.people-edit{flex:1 1 100%;border-top:1.5px dashed #dfb877;padding-top:10px;margin-top:4px}
+.people-edit{flex:1 1 100%;border-top:1.5px solid #dfb877;padding-top:10px;margin-top:4px}
 @media print{.people-bar{display:none!important}}
 svg.chart{width:100%;height:auto;background:#fff8ec;border:1px solid var(--line);border-radius:12px}
 .ss-box{background:#fff3df;border:2px solid #e8b877;border-radius:14px;padding:12px 12px 6px;margin:14px 0}
@@ -283,12 +284,12 @@ tr.nm-main td{background:#fbe3c2}
 .nm-top12-tag.t4{background:#1e6b34;color:#fff}
 .nm-top12-cta{margin:auto -20px 0;border-top:1px solid #ecd9ba;padding:13px 20px 3px;text-align:center;color:var(--red);font-size:1.06em;font-weight:900}
 .nm-top12-card.on .nm-top12-cta{color:#a31621}
-/* 現有名字格局對照：在12組內標深綠徽章；不在12組內，12組最上方獨立一張虛線邊框淺灰米底對照卡 */
+/* 現有名字格局對照：在12組內標深綠徽章；不在12組內，12組最上方獨立一張實線邊框淺灰米底對照卡 */
 .nm-top12-current-badge{background:#1e6b34;color:#fff;font-weight:900;border-radius:999px;padding:5px 15px;font-size:.9em;line-height:1.35;white-space:nowrap;box-shadow:0 2px 7px rgba(30,107,52,.35);-webkit-print-color-adjust:exact;print-color-adjust:exact}
 .nm-top12-contrast-wrap{display:block;margin:12px 0 2px}
-.nm-top12-card.nm-top12-contrast{background:#f5efe3;border:2px dashed #b3a284;box-shadow:none}
+.nm-top12-card.nm-top12-contrast{background:#f5efe3;border:2px solid #b3a284;box-shadow:none}
 .nm-top12-card.nm-top12-contrast:hover{border-color:#8a7a5c;box-shadow:0 4px 14px rgba(120,95,55,.18)}
-.nm-top12-card.nm-top12-contrast.on{border:2.5px dashed var(--gold)}
+.nm-top12-card.nm-top12-contrast.on{border:2.5px solid var(--gold)}
 .nm-top12-rank-contrast{background:#6b5d4f;font-size:.98em;padding:5px 16px}
 .nm-top12-reason{display:block;background:#fffaf0;border:1px solid #e0d0ae;border-radius:12px;padding:10px 13px;color:#4a3520;font-size:.93em;font-weight:600;line-height:1.65;-webkit-print-color-adjust:exact;print-color-adjust:exact}
 .nm-top12-contrast .nm-top12-cta{color:#1e6b34}
@@ -886,7 +887,7 @@ details.lunshu ol.num li{margin:.65em 0;line-height:1.75}
 .hp-chip.good{background:#e3f0e0;border:1.5px solid #7fae7a;color:#245c2a}
 .hp-chip.bad{background:#fdeadd;border:1.5px solid #e0a06a;color:#9c3410}
 .hp-chip-none{color:var(--mut);font-weight:700}
-.hp-ov-note{font-size:.9em;color:#555555;line-height:1.65;margin:10px 0 0;border-top:1.5px dashed #e0c08a;padding-top:8px}
+.hp-ov-note{font-size:.9em;color:#555555;line-height:1.65;margin:10px 0 0;border-top:1.5px solid #e0c08a;padding-top:8px}
 .hp-sec-h{font-size:1.22rem!important;margin:1.1em 0 .5em!important}
 .hp-sec-h.good{color:#245c2a}.hp-sec-h.bad{color:#a83a12}.hp-sec-h.act{color:#8f3410}
 .hp-item{border:1.5px solid #eccfa0;background:#fffdf7;border-radius:13px;padding:11px 14px;margin:9px 0;line-height:1.75}
@@ -899,7 +900,7 @@ details.lunshu ol.num li{margin:.65em 0;line-height:1.75}
 .hp-item-lead{font-size:1.06em;font-weight:900;color:#5d3410;margin:.1em 0 .3em;line-height:1.65}
 .hp-item p{margin:.35em 0}
 .hp-item .hp-concl{font-weight:900;color:#8f3410;background:#fdf0da;border:1.5px solid #eccfa0;border-radius:10px;padding:7px 12px}
-.hp-basis{font-size:.86em;color:#767676;line-height:1.6;margin:.55em 0 0!important;border-top:1px dashed #e6cda6;padding-top:5px}
+.hp-basis{font-size:.86em;color:#767676;line-height:1.6;margin:.55em 0 0!important;border-top:1px solid #e6cda6;padding-top:5px}
 .hp-point{border-radius:14px;padding:12px 15px;margin:10px 0;line-height:1.75;background:#fffdf7}
 .hp-point.good{border:2.5px solid #7fae7a}
 .hp-point.bad{border:2.5px solid #e08a5a}
@@ -914,7 +915,7 @@ details.lunshu ol.num li{margin:.65em 0;line-height:1.75}
 .hp-point.bad .hp-fix{background:#fdf3d8;border:1.5px solid #ecd29a}
 .hp-tag.fix{background:#35703a;color:#fff;border:1.5px solid #35703a}
 .hp-point.bad .hp-tag.fix{background:#c2511f;border-color:#c2511f}
-.hp-empty{border:1.5px dashed var(--line);border-radius:13px;background:var(--cream);padding:10px 14px;color:var(--mut);font-weight:700;margin:9px 0}
+.hp-empty{border:1.5px solid var(--line);border-radius:13px;background:var(--cream);padding:10px 14px;color:var(--mut);font-weight:700;margin:9px 0}
 .hp-steps{border:2.5px solid #7fae7a;background:linear-gradient(180deg,#f4f8ec,#eef6e6);border-radius:16px;padding:6px 15px 12px;margin:10px 0}
 .hp-step{display:flex;gap:12px;align-items:flex-start;background:#fffdf7;border:1.5px solid #c9dfbc;border-radius:13px;padding:11px 14px;margin:10px 0;line-height:1.75}
 .hp-step-lab{flex:0 0 auto;background:#245c2a;color:#fff;font-weight:900;border-radius:999px;padding:2px 13px;font-size:.92em;line-height:1.55;margin-top:2px;white-space:nowrap;-webkit-print-color-adjust:exact;print-color-adjust:exact}
@@ -968,7 +969,7 @@ details.nm-report.sec-green>summary{color:#1e5c2a}
 .bz-line-lab.lab-what{color:#1d4e6e}.bz-line-lab.lab-where{color:#8a5a2b}.bz-line-lab.lab-impact{color:#245c2a}
 .bz-sub{display:inline-block;font-weight:900;border-radius:999px;padding:0 12px;margin:.55em 0 .1em;font-size:.92em;line-height:1.6;background:#eef5fa;border:1.5px solid #a9c9de;color:#1d4e6e;-webkit-print-color-adjust:exact;print-color-adjust:exact}
 .bz-sub.green{background:#eef6e6;border-color:#b9d6ae;color:#245c2a}
-.bz-basis{font-size:.86em;color:#767676;line-height:1.6;margin:.55em 0 0;border-top:1px dashed #e6cda6;padding-top:5px}
+.bz-basis{font-size:.86em;color:#767676;line-height:1.6;margin:.55em 0 0;border-top:1px solid #e6cda6;padding-top:5px}
 .bz-read-card{display:flex;flex-direction:column}
 .bz-read-h{font-size:1.14em;font-weight:900;color:#1e5c2a;margin:0 0 .3em}
 .bz-read-card ul{margin:.2em 0 10px;padding-left:1.25em}
@@ -1015,7 +1016,7 @@ details.nm-report.sec-green>summary{color:#1e5c2a}
 .zw-topic-sec .bz-lunshu-cards{margin-top:6px}
 .zw-topic-advice{margin:.3em 0;padding-left:1.3em}
 .zw-topic-advice li{margin:.34em 0;line-height:1.75}
-.export-checks label.zw-sub-check{background:#fdf3df;border-style:dashed;font-size:.88em}
+.export-checks label.zw-sub-check{background:#fdf3df;border-style:solid;font-size:.88em}
 @media print{.zw-topic-sec .bz-card{break-inside:avoid}}
 .zw-year-meta{font-weight:800;color:#5d3410;line-height:1.7;margin:0 0 8px}
 .zw-year-sihua{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 10px}
@@ -1065,10 +1066,10 @@ details.nm-report.sec-green>summary{color:#1e5c2a}
 .zw-pal-tip.good{background:#eef6e6;border-color:#b9d6ae}
 .zw-pal-tip .zw-tip-lab{font-weight:900;color:#7a4a10}
 .zw-pal-tip.good .zw-tip-lab{color:#245c2a}
-.zw-pal-foot{font-size:.85em;color:#8a8a8a;line-height:1.65;margin:.6em 0 0;border-top:1px dashed #d7e3ec;padding-top:5px}
+.zw-pal-foot{font-size:.85em;color:#8a8a8a;line-height:1.65;margin:.6em 0 0;border-top:1px solid #d7e3ec;padding-top:5px}
 .zw-pal-foot .zwstar{font-size:.95em;color:#8a8a8a;background:transparent;border-color:#e3ddd2}
 @media(max-width:720px){.zw-pal-grid{grid-template-columns:1fr}}
-.zw-fold{margin-top:8px;border-top:1px dashed #d7e3ec;padding-top:2px}
+.zw-fold{margin-top:8px;border-top:1px solid #d7e3ec;padding-top:2px}
 .zw-fold>summary{cursor:pointer;font-weight:800;color:#2f6f9f;padding:6px 0;line-height:1.6;list-style:none}
 .zw-fold>summary::-webkit-details-marker{display:none}
 .zw-fold[open]>summary{color:#1d4e6e}
@@ -1612,19 +1613,61 @@ function branchRelations(a,b){
 }
 /* ============ 曆法 ============ */
 var lunarFmt=null;
-try{lunarFmt=new Intl.DateTimeFormat("zh-TW-u-ca-chinese",{year:"numeric",month:"long",day:"numeric",timeZone:"UTC"});}catch(e){}
-var LUNAR_MONTH_NAME={"正月":1,"二月":2,"三月":3,"四月":4,"五月":5,"六月":6,"七月":7,"八月":8,"九月":9,"十月":10,"冬月":11,"十一月":11,"臘月":12,"十二月":12};
+/* 有些手機瀏覽器不支援中國曆法時不會報錯、會悄悄退回國曆格式，
+   解析不到農曆年月就整盤跳「農曆換算失敗」；先確認曆法真的是 chinese，
+   不是就改用下方內建農曆表換算，不靠裝置。 */
+try{
+  lunarFmt=new Intl.DateTimeFormat("zh-TW-u-ca-chinese",{year:"numeric",month:"long",day:"numeric",timeZone:"UTC"});
+  if(lunarFmt.resolvedOptions().calendar!=="chinese")lunarFmt=null;
+}catch(e){lunarFmt=null;}
+var LUNAR_MONTH_NAME={"正月":1,"二月":2,"三月":3,"四月":4,"五月":5,"六月":6,"七月":7,"八月":8,"九月":9,"十月":10,"冬月":11,"十一月":11,"臘月":12,"腊月":12,"十二月":12};
+/* 內建農曆表（1899–2051 農曆年）：每筆編碼閏月月份、閏月大小、十二個月大小，
+   錨點農曆1899年正月初一＝國曆1899-02-10。裝置曆法不可用或格式對不上時用這張表，
+   已逐日對照瀏覽器中國曆法 1900–2050 全數一致。 */
+var LUNAR_INFO=[88736,96840,59968,119968,91461,51552,86880,87252,44352,92960,95554,59968,111782,91296,84320,84341,21920,44384,46643,111904,119383,119360,107680,106934,84672,22208,88756,55936,120096,125250,119360,54470,42336,84704,76501,92992,55936,60467,59680,90743,86624,42336,41846,87456,44352,111796,95360,92448,108898,86688,87463,42688,87456,88405,112192,111744,119859,108864,45736,86752,43712,44710,88736,55872,60068,119968,51520,51683,86880,88903,44352,93472,95813,92736,91296,91492,84320,87400,21920,44448,46390,111904,111168,119460,107680,117162,84672,22208,22199,55968,120096,125509,119360,107712,42435,84704,88776,27456,55968,60709,59680,53856,86884,42336,84832,87490,44352,113319,95360,92448,109157,86688,42400,42916,87712,95561,47680,111776,119126,117056,103072,86980,43712,87712,88898,55872,60582,124064,51520,51941,38240,43872,44483,93472,125515,92736,91296,106870,84320,38240,22373,46496,93504,111938,111168,119975,107680,84640,84405,38592,46752,55891,121120];
+function lunarInfoMonthDays(code,m){return (code>>(4+m))&1?30:29;}
+function lunarInfoYearDays(code){
+  var s=0;for(var m=1;m<=12;m++)s+=lunarInfoMonthDays(code,m);
+  if(code&15)s+=((code>>4)&1)?30:29;
+  return s;
+}
+function solarToLunarFallback(y,m,d){
+  var off=Math.round(Date.UTC(y,m-1,d)/864e5)+25892;
+  if(off<0)return null;
+  var Y=1899;
+  while(Y<=2051){
+    var yd=lunarInfoYearDays(LUNAR_INFO[Y-1899]);
+    if(off<yd)break;
+    off-=yd;Y++;
+  }
+  if(Y>2051)return null;
+  var code=LUNAR_INFO[Y-1899],lm=code&15;
+  for(var mm=1;mm<=12;mm++){
+    var md=lunarInfoMonthDays(code,mm);
+    if(off<md)return {y:Y,m:mm,d:off+1,leap:false};
+    off-=md;
+    if(mm===lm){
+      md=((code>>4)&1)?30:29;
+      if(off<md)return {y:Y,m:mm,d:off+1,leap:true};
+      off-=md;
+    }
+  }
+  return null;
+}
 function solarToLunar(y,m,d){
-  if(!lunarFmt)return null;
-  var parts=lunarFmt.formatToParts(new Date(Date.UTC(y,m-1,d,12)));
-  var ly=null,lm=null,ld=null,leap=false;
-  parts.forEach(function(p){
-    if(p.type==="relatedYear")ly=parseInt(p.value,10);
-    if(p.type==="month"){var v=p.value;if(v.charAt(0)==="閏"){leap=true;v=v.slice(1);}lm=LUNAR_MONTH_NAME[v];}
-    if(p.type==="day")ld=parseInt(p.value,10);
-  });
-  if(ly===null||!lm||!ld)return null;
-  return {y:ly,m:lm,d:ld,leap:leap};
+  if(lunarFmt){
+    try{
+      var parts=lunarFmt.formatToParts(new Date(Date.UTC(y,m-1,d,12)));
+      var ly=null,lm=null,ld=null,leap=false;
+      parts.forEach(function(p){
+        if(p.type==="relatedYear")ly=parseInt(p.value,10);
+        if(p.type==="month"){var v=p.value;if(v.charAt(0)==="閏"||v.charAt(0)==="闰"){leap=true;v=v.slice(1);}lm=LUNAR_MONTH_NAME[v];}
+        if(p.type==="day")ld=parseInt(p.value,10);
+      });
+      if(ly!==null&&lm&&ld)return {y:ly,m:lm,d:ld,leap:leap};
+    }catch(e){}
+  }
+  return solarToLunarFallback(y,m,d);
 }
 function lunarToSolar(ly,lm,ld,leap){
   /* 在該農曆年可能對應的國曆範圍內逐日找 */
@@ -4012,7 +4055,16 @@ var GLOSSARY={
 "亮度":"星曜在某個地支明亮或暗弱的程度，廟最亮、陷最暗。",
 "入廟":"主星落在最亮的位置，好處容易發揮、底氣足。",
 "旺地":"主星明亮有力的位置，僅次於入廟，表現穩定。",
+"得地":"主星落在位置合宜的地方，能正常發揮。",
+"不得地":"星落在不適合發揮的位置，長處不容易使出來，要靠後天環境或練習補，不是凶、也不是最弱的落陷。",
 "落陷":"主星落在最暗的位置，優點要多經營才顯現，不是沒救。",
+"亮度廟":"主星最亮的等級（入廟），好處容易發揮、底氣足。",
+"亮度旺":"主星明亮有力的等級（旺地），僅次於廟，表現穩定。",
+"亮度得":"主星位置合宜的等級（得地），能正常發揮。",
+"亮度利":"主星小有助力的等級，看環境配合，順勢比較好發揮。",
+"亮度平":"主星亮度普通的等級，靠同宮搭配決定表現。",
+"亮度不":"星落在不適合發揮的位置，長處不容易使出來，要靠後天環境或練習補，不是凶、也不是最弱的落陷。",
+"亮度陷":"主星最暗的等級（落陷），優點要多經營才顯現，不是沒救。",
 "輔星":"輔助主星的星，代表有人幫、比較順。",
 "六吉星":"左輔、右弼、文昌、文曲、天魁、天鉞，帶來幫助與貴人；幫手多也要自己拍板。",
 "煞星":"磨練力量的星：決斷、耐力、爆發力、斷捨離，用對地方是本事，過頭才提醒。",
@@ -4325,7 +4377,14 @@ function termAutoRe(){
   if(TERM_RE)return TERM_RE;
   var terms=Object.keys(GLOSSARY).filter(function(k){return k.length>1&&!TERM_AUTO_SKIP[k];})
     .sort(function(a,b){return b.length-a.length;});
-  TERM_RE=new RegExp("("+terms.map(function(k){
+  /* 亮度單字（廟旺得利平不陷）只在亮度脈絡標：星名後、宮為X、圖例與評分句裡，
+     不誤傷其他意思的同字；點了跳「亮度X」一句白話。 */
+  var brightAlt="(紫微|天機|太陽|武曲|天同|廉貞|天府|太陰|貪狼|巨門|天相|天梁|七殺|破軍)([廟旺得利平不陷])(?=[、，。；：）」・]|$)"
+    +"|(宮為)([廟旺得利平不陷])(?=，)"
+    +"|((?:廟(?=最亮)|旺(?=明亮|次之)|陷(?=最暗)"
+    +"|得(?=位置合宜|、利、平、不|利小加)|利(?=小有助力|、平、不|小加)"
+    +"|平(?=普通居中|、不，陷最暗|與不不扣)|不(?=為不得地|，陷最暗|不扣)))";
+  TERM_RE=new RegExp(brightAlt+"|("+terms.map(function(k){
     return k.replace(/[.*+?^${}()|[\]\\]/g,"\\$&")+(TERM_AUTO_GUARD[k]||"");
   }).join("|")+")","g");
   return TERM_RE;
@@ -4342,8 +4401,23 @@ function wrapTermNode(node){
   re.lastIndex=0;
   var frag=document.createDocumentFragment(),last=0,m;
   while((m=re.exec(text))){
-    var term=m[1],at=m.index;
+    var at=m.index,term,display,prefixBtn="",prefixText="";
+    if(m[6]){term=m[6];display=term;}
+    else{
+      var level=m[2]||m[4]||m[5];
+      term="亮度"+level;display=level;
+      if(m[1])prefixBtn=m[1];else if(m[3])prefixText=m[3];
+    }
     if(at>last)frag.appendChild(document.createTextNode(text.slice(last,at)));
+    if(prefixText)frag.appendChild(document.createTextNode(prefixText));
+    if(prefixBtn){
+      var pbtn=document.createElement("button");
+      pbtn.type="button";pbtn.className="term term-auto";
+      pbtn.setAttribute("data-term",prefixBtn);
+      pbtn.setAttribute("aria-label","點開看"+prefixBtn+"說明");
+      pbtn.textContent=prefixBtn;
+      frag.appendChild(pbtn);
+    }
     var btn=document.createElement("button");
     btn.type="button";btn.className="term term-auto";
     btn.setAttribute("data-term",term);
@@ -4352,9 +4426,9 @@ function wrapTermNode(node){
       var pair=text.slice(at-2,at);
       if(PAIR_TEXT[term][pair])btn.setAttribute("data-xing-pair",pair);
     }
-    btn.textContent=term;
+    btn.textContent=display;
     frag.appendChild(btn);
-    last=at+term.length;
+    last=at+m[0].length;
   }
   if(last<text.length)frag.appendChild(document.createTextNode(text.slice(last)));
   parent.replaceChild(frag,node);
@@ -4581,6 +4655,12 @@ function wireForm(p){
   });
   wireSeg(p+"-gender");wireSeg(p+"-cal",function(){updateLeap(p);});
   if($(p+"-lny"))wireSeg(p+"-lny");
+  /* 不知道時辰以勾選框為唯一真相：勾或取消都立刻清掉舊錯誤訊息，
+     取消勾選時時分欄位原值還在，照時辰排盤。 */
+  $(p+"-unknown").addEventListener("change",function(){
+    var err=$(p+"-err");if(err)err.textContent="";
+    $(p+"-unknown").classList.remove("field-error");
+  });
 }
 /* ============ 生辰延用：八字／合盤第一人／紫微／姓名分析共用同一組 ============ */
 /* 勾選「延用同一組生辰」的盤互相同步（國曆/農曆、年月日時分、性別；姓名不延用）；
@@ -4707,7 +4787,10 @@ function wireShare(){
       $(p+"-"+k).addEventListener("input",function(){shareSyncFrom(p);});
       $(p+"-"+k).addEventListener("change",function(){shareSyncFrom(p);});
     });
-    $(p+"-unknown").addEventListener("change",function(){shareSyncFrom(p);});
+    $(p+"-unknown").addEventListener("change",function(){
+      var err=$(p+"-err");if(err)err.textContent="";
+      shareSyncFrom(p);
+    });
     if(p!=="nm"){
       $(p+"-leap").addEventListener("change",function(){shareSyncFrom(p);});
       [p+"-gender",p+"-cal",p+"-lny"].forEach(function(id){
@@ -4789,7 +4872,10 @@ function normalizePerson(raw){
     name:name,surname:sur,given:giv,gender:raw.gender||"",
     cal:raw.cal==="lunar"?"lunar":"solar",leap:!!raw.leap,
     y:num(raw.y),m:num(raw.m),d:num(raw.d),
-    hh:num(raw.hh),mm:num(raw.mm),unknownTime:!!raw.unknownTime,
+    hh:num(raw.hh),mm:num(raw.mm),
+    /* 紀錄裡有填時辰就以時辰為準：舊紀錄若時辰與 unknownTime 同時存在，
+       帶入時勾選框同步為未勾，不會卡在不知道時辰排不了盤。 */
+    unknownTime:num(raw.hh)==null?!!raw.unknownTime:false,
     tzIndex:raw.tzIndex||0,trueSolar:!!raw.trueSolar,lon:num(raw.lon),
     lunarNewYear:raw.lunarNewYear===undefined?undefined:!!raw.lunarNewYear,
     zodiac:raw.zodiac||"",
@@ -6036,9 +6122,10 @@ var brightZhi=main.length?p.zhi:opp.zhi;
 var brightList=brightNames.map(function(s){return {star:s,level:zwBright(s,brightZhi)};});
 var brightDelta=zwBrightDelta(brightNames,brightZhi)*(main.length?1:0.5); /* 借對宮主星，亮度只算一半 */
 score+=brightDelta;
-if(brightList.length)parts.push("主星亮度"+brightList.map(function(x){return x.star+x.level;}).join("、")
-+(brightDelta>0.05?"，亮度加分，主星底氣足":brightDelta<-0.05?"，落陷扣分，優點要多經營才顯現":"，亮度居中，不加不扣")
-+(main.length?"":"（借對宮主星，亮度只算一半）"));
+if(brightList.length)parts.push((main.length?"主星亮度：":"借對宮"+opp.name+"主星亮度：")
++brightList.map(function(x){return x.star+x.level+"（"+ZW_BRIGHT_PLAIN[x.level]+"）";}).join("；")
++(brightDelta>0.05?"；評分加分，主星底氣足":brightDelta<-0.05?"；評分扣分，優點要多經營才顯現":"；評分不加不扣")
++(main.length?"":"（亮度只算一半）"));
 var auxScore=Math.min(aux.length*2,6);
 if(aux.length){score+=auxScore;parts.push("吉星"+aux.join("、")+"同宮助力，有人幫、資源順，主星力量被托起來；幫手多也要自己拍板，別安於現狀");}
 var shaPlain=sha.filter(function(n){return!ZW_VOID_DISCOUNT[n];});
@@ -6181,7 +6268,7 @@ var brCls=(br==="廟"||br==="旺")?"br-good":(br==="陷"?"br-bad":"br-mid");
 return '<button type="button" class="zwstar'+(ringLabel?" zwring":"")+'" data-zhi="'+p.zhi+'" data-star="'+esc(name)
 +'" data-kind="'+kind+'"'+(ringLabel?' data-ring="'+esc(ringLabel)+'"':"")+">"
 +(ringLabel?"<b>"+esc(ringLabel.replace("十二神",""))+"</b>":"")+esc(name)
-+(br?'<span class="zw-bright '+brCls+'" title="亮度：'+br+'">'+br+"</span>":"")
++(br?'<span class="zw-bright '+brCls+'" data-term="亮度'+br+'" title="點開看亮度'+br+'說明">'+br+"</span>":"")
 +(h?'<b class="sihua">'+h+"</b>":"")+"</button>";
 }
 function zwChips(z,p,names,kind){
@@ -6199,10 +6286,10 @@ lines.push({label:"重點",html:'<span class="zw-pal-title">【'+p.name+"】力�
 +(p.isShen?"・身宮在這":"")});
 if(base.main.length)lines.push({label:"主星",html:zwChips(z,p,base.main,"main")+"定調這宮，點星名看力量與提醒"});
 else lines.push({label:"主星",html:"無主星，借對宮"+opp.name+"："+(zwNames(opp,"main").length?zwChips(z,opp,zwNames(opp,"main"),"main"):"（對宮也無主星）")+"力量較受環境與對方影響，選對環境就是助力"});
-if(base.bright.length)lines.push({label:"亮度",html:esc(base.bright.map(function(x){return x.star+x.level;}).join("、"))
-+"・"+esc(Array.from(new Set(base.bright.map(function(x){return ZW_BRIGHT_PLAIN[x.level];}))).join("；"))
-+(base.brightDelta>0.05?"，評分加分":base.brightDelta<-0.05?"，評分扣分":"，評分不加不扣")
-+(base.borrowed?"（借對宮主星，亮度只算一半）":"")
+if(base.bright.length)lines.push({label:"亮度",html:esc((base.borrowed?"借對宮"+opp.name+"主星・":"")
++base.bright.map(function(x){return x.star+x.level+"："+ZW_BRIGHT_PLAIN[x.level];}).join("；"))
++(base.brightDelta>0.05?"；評分加分":base.brightDelta<-0.05?"；評分扣分":"；評分不加不扣")
++(base.borrowed?"（亮度只算一半）":"")
 +(n.floored?"。主星廟旺又帶生年化祿／化權／化科，本身有底氣，雖見煞星或對宮化忌，評級下限維持中等、不判偏弱":"")});
 lines.push({label:"吉星",html:base.aux.length?zwChips(z,p,base.aux,"aux")+"助力，有人幫、托起主星"+(base.aux.length>=3?"；幫手多也要自己拍板，別安於現狀":""):"無，靠自己主導也可以"});
 var shaPlain=base.sha.filter(function(x){return!ZW_VOID_DISCOUNT[x];});
@@ -7434,7 +7521,7 @@ function renderZiwei(z){
   html+="</div>";
   html+='<details class="lunshu sec-blue" open data-zw-part="grid"><summary>紫微命盤十二宮<span class="zw-op-hint">（點宮名看整宮條列，點星名看星力）</span> <span class="lunshu-hint">已展開，點一下收合 ▴</span></summary>';
   html+='<p class="note zw-howto">看法：右上角紅標是目前選的流年命宮，切換上方年份會跟著移動。點宮名，下面條列整宮重點（主星、亮度、吉星、煞星、空亡、助力／提醒小星、三方四正、夾宮、四化飛入，每點一行）；點任一星名（主星、吉星、煞星、雜曜、十二神都能點），會跳出對話框看這顆星主什麼、好用之處、過頭提醒、落此宮影響，關閉就回原位，不用收合。</p>';
-html+='<p class="note zwlegend"><span class="lg-main">大字＝十四主星（後面小字是廟旺利陷亮度：廟最亮、旺明亮、得利平不居中、陷最暗）</span>　<span class="lg-aux">綠字＝六吉星（左輔右弼文昌文曲天魁天鉞）＋祿存天馬</span>　<span class="lg-sha">紅字＝六煞星（擎羊陀羅火星鈴星地空地劫，磨練力量）</span>　<span class="lg-misc">小字＝雜曜小星（助力／提醒／性情）</span>　<span class="lg-ring">最下小字＝長生／博士／將前／歲前十二神</span>。有些星在雜曜與十二神各出現一次，是不同層次，不是排錯。</p>';
+html+='<p class="note zwlegend"><span class="lg-main">大字＝十四主星（後面小字是廟旺利陷亮度：廟最亮、旺明亮、得位置合宜、利小有助力、平普通居中、不為不得地、長處不易使出來、陷最暗）</span>　<span class="lg-aux">綠字＝六吉星（左輔右弼文昌文曲天魁天鉞）＋祿存天馬</span>　<span class="lg-sha">紅字＝六煞星（擎羊陀羅火星鈴星地空地劫，磨練力量）</span>　<span class="lg-misc">小字＝雜曜小星（助力／提醒／性情）</span>　<span class="lg-ring">最下小字＝長生／博士／將前／歲前十二神</span>。有些星在雜曜與十二神各出現一次，是不同層次，不是排錯。</p>';
 html+='<div class="flexbtns"><button class="btn2" type="button" id="zw-toggle-misc">雜曜小星：顯示中（點一下隱藏）</button>'
 +'<button class="btn2" type="button" id="zw-toggle-rings">十二神：顯示中（點一下隱藏）</button></div>';
   /* 4x4 宮位格 */
@@ -7474,7 +7561,7 @@ html+='<div class="zwcell'+(p.isMing?" ming":"")+(zhi===liunian(zwYear).z?" has-
     +"<li>23:00 起換日，農曆日期進到下一日。</li>"
     +"<li>五行局由命宮干支納音決定，大限起始歲數等於局數（虛歲），陽男陰女順行、陰男陽女逆行。</li>"
     +"<li>流年運勢以農曆年干支計：地支定流年命宮，疊在哪個本命宮位就看那個生活面向；天干定流祿、流權、流科、流忌落在哪個本命宮位。年份預設今年農曆年，可切換前一年與後兩年，十二宮方格右上角紅標同步標出流年命宮。</li>"
-    +"<li>主星十四顆、六吉星左輔右弼文昌文曲天魁天鉞、祿存天馬、六煞星擎羊陀羅火星鈴星地空地劫；四化依出生年天干。主星後的小字是廟旺利陷亮度，依主星落的地支查表：廟最亮、旺明亮、得、利、平、不居中、陷最暗，點星名有白話說明。</li>"
+    +"<li>主星十四顆、六吉星左輔右弼文昌文曲天魁天鉞、祿存天馬、六煞星擎羊陀羅火星鈴星地空地劫；四化依出生年天干。主星後的小字是廟旺利陷亮度，依主星落的地支查表：廟最亮、旺明亮、得位置合宜、利小有助力、平普通居中、不為不得地、長處不易使出來、陷最暗，點星名有白話說明。</li>"
 +"<li>雜曜小星全套依通行安星訣：紅鸞天喜咸池華蓋孤辰寡宿龍池鳳閣天哭天虛蜚廉破碎劫煞災煞大耗天德月德天空年解（依生年支）、天官天福天廚截路空亡（合稱截空，依生年干）、旬空（依生年干支所在旬，取與年支同陰陽者）、天刑天姚解神天巫天月陰煞（依生月）、三台八座恩光天貴（依輔弼昌曲與生日）、台輔封誥（依生時）、天才天壽天傷天使（依命宮身宮）。</li>"
 +"<li>四組十二神：長生十二神依五行局起長生、博士十二神依祿存起博士，陽男陰女順行、陰男陽女逆行；將前十二神依生年支三合起將星順行；歲前十二神依生年支起歲建順行。</li>"
 +"<li>天馬在命宮、子女宮、田宅宮時的養動物提醒，標明是江沅璟老師說法，僅供參考，不是定論。</li>"
@@ -9182,7 +9269,7 @@ return "未入選前 12 名的原因：四格皆吉"+(xi.length?"、也補到喜
 +"，但綜合比大吉格數（你這組大吉×"+c.daji+"）"
 +(xi.length?"、補喜用":"")+"與三才助力後，你這組"+rankText+"，剛好排在前 12 名之後。"+tail;
 }
-/* 格局卡共用版式：推薦卡與目前名字對照卡同一張臉，對照卡只換虛線邊框、標題與未入選原因 */
+/* 格局卡共用版式：推薦卡與目前名字對照卡同一張臉，對照卡只換實線邊框、標題與未入選原因 */
 function nmTop12CardHTML(c,surLine,opts){
 opts=opts||{};
 var cells=c.four.map(function(g){
@@ -10029,7 +10116,7 @@ function nmRulesHTML(){
     +"<li><b>名一（中間字）：</b>21～40歲、內在情緒、平輩人際、感情與婚姻態度；身體對應胸腔、心臟、肺部、支氣管、肝膽與腸胃，情緒壓力最容易先卡在這裡。</li>"
     +"<li><b>名二（尾字）：</b>41歲以後、事業執行力、財庫結果、晚年與子女緣；身體對應腰部以下、腎臟、婦科、泌尿系統、生殖系統、筋骨與雙腿。女生名二（或陰邊）帶過剛、受剋或寒涼字根，除了容易漏財操勞，身體上最常提醒留意婦科與下肢循環。</li>"
     +"<li><b>陰陽邊（橫向拆字）：</b>左右結構看右陽左陰、上下結構看上陽下陰、包圍結構看外陽內陰。陽邊是外顯面，看外人眼中的樣子、工作表現、人際互動與表面風光；陰邊是內在面，看私底下的內心世界、抗壓性、真實財庫與先天體質。陽邊好、陰邊破是外面光鮮、私底下累、存不到錢或身體暗疾多；陽邊破、陰邊好是初期慢熱不被看好，越走越穩、裡子厚實。</li></ol>"
-    +"<li>吉祥筆畫組合・最推薦12組格局（兩段式）：先給最推薦的12組雙名格局，名一、名二只算5～20畫（1～4畫極難取名直接排除）；排序照順序比四格（人格、地格、外格、總格）皆吉且大吉格數多者優先、人格或總格尾數五行命中姓名取向喜用（首選★最高分）、三才相生／助力型加分（只用在這12組推薦排序，名字本身算分照舊看四格）、7～16畫常用區間微加分；主分數相同時再比外格、總格與人格生剋（生人格優先，卡片膠囊標「外格助人」「總格助人」）。點一組格局才展開選字面板：內建精選取名吉字庫（常用、寓意好的字，依康熙筆畫與性別偏向分組，5～20畫每一畫都有足夠候選字；每字筆畫用本站康熙筆畫資料庫核對、字義五行用本站既有判定，不另外標一套），可用全部／偏女名／偏男名／中性篩選（偏女名、偏男名含中性字）；候選字照上方姓名取向喜用五行排序（首選★最前、喜用標示），並對照命主生肖喜用／避忌字根（喜用標「＋」，避忌預設排最後並標示，可關閉自動避開）。面板附小提醒「日常多直呼其名，名一與名二五行相生最關鍵」；名一、名二互相連動，選完一邊另一欄立刻重排，相生／比和且合喜用排最前標「相生／比和」，相剋沉底淡化標「相剋」，兩字相剋預覽區會提醒（不阻擋套用）；預覽顯示姓→名一→名二三字五行箭頭，一路順生或相生回補亮「✨ 三字連環相生（氣場流通極佳）」徽章，進階開關（預設關）勾選後名一優先推姓氏所生的五行。選好字按「套用此名重新分析」，會填回姓名欄並立刻重算整份分析。目前名字的筆畫組合若在12組內，該卡標深綠「★ 目前名字的格局」徽章；若不在，12組最上方另列一張虛線邊框的「目前名字格局（對照參考）」卡，比照推薦卡列姓氏、五行格局與四格吉凶，註明未入選前12名的原因（四格未全吉、未補到首選喜用、筆畫超出5～20畫，或單名／三字名不在雙名推薦範圍），一樣可點開選字保留原筆畫只換字。匯出與列印保留最推薦12組格局清單與目前名字對照，選字面板與篩選按鈕完全不印。</li>"
+    +"<li>吉祥筆畫組合・最推薦12組格局（兩段式）：先給最推薦的12組雙名格局，名一、名二只算5～20畫（1～4畫極難取名直接排除）；排序照順序比四格（人格、地格、外格、總格）皆吉且大吉格數多者優先、人格或總格尾數五行命中姓名取向喜用（首選★最高分）、三才相生／助力型加分（只用在這12組推薦排序，名字本身算分照舊看四格）、7～16畫常用區間微加分；主分數相同時再比外格、總格與人格生剋（生人格優先，卡片膠囊標「外格助人」「總格助人」）。點一組格局才展開選字面板：內建精選取名吉字庫（常用、寓意好的字，依康熙筆畫與性別偏向分組，5～20畫每一畫都有足夠候選字；每字筆畫用本站康熙筆畫資料庫核對、字義五行用本站既有判定，不另外標一套），可用全部／偏女名／偏男名／中性篩選（偏女名、偏男名含中性字）；候選字照上方姓名取向喜用五行排序（首選★最前、喜用標示），並對照命主生肖喜用／避忌字根（喜用標「＋」，避忌預設排最後並標示，可關閉自動避開）。面板附小提醒「日常多直呼其名，名一與名二五行相生最關鍵」；名一、名二互相連動，選完一邊另一欄立刻重排，相生／比和且合喜用排最前標「相生／比和」，相剋沉底淡化標「相剋」，兩字相剋預覽區會提醒（不阻擋套用）；預覽顯示姓→名一→名二三字五行箭頭，一路順生或相生回補亮「✨ 三字連環相生（氣場流通極佳）」徽章，進階開關（預設關）勾選後名一優先推姓氏所生的五行。選好字按「套用此名重新分析」，會填回姓名欄並立刻重算整份分析。目前名字的筆畫組合若在12組內，該卡標深綠「★ 目前名字的格局」徽章；若不在，12組最上方另列一張實線邊框的「目前名字格局（對照參考）」卡，比照推薦卡列姓氏、五行格局與四格吉凶，註明未入選前12名的原因（四格未全吉、未補到首選喜用、筆畫超出5～20畫，或單名／三字名不在雙名推薦範圍），一樣可點開選字保留原筆畫只換字。匯出與列印保留最推薦12組格局清單與目前名字對照，選字面板與篩選按鈕完全不印。</li>"
     +'<p class="note">筆畫資料：康熙筆畫與部首由 Unicode Unihan 資料庫（kRSKangXi）推算，字五行取自 MIT 授權的 shunshi-kangxi-core 資料表；81靈動數數理名稱與含義已補齊（熊崎81數理台灣通行名目，例：32數「寶馬金鞍」財帛豐裕、33數「旭日升天」鸞鳳相會桃花旺要自制），每一格都顯示數理名稱與含義；吉凶五級為本站採用版（大吉16、吉19、半吉14、凶19、大凶13），含義白話為本站整理；本站計分大吉與吉同為2分、凶與大凶同為0分，差別只在標籤強弱。不同派別可能不同，僅供民俗參考。</p>'
     +'<button class="btn2" type="button" data-close="details">收合說明</button></details>';
 }
@@ -13546,25 +13633,39 @@ function exportSlimZw(clone){
       chip.parentNode.insertBefore(document.createTextNode("｜"),next);
     }
   });
-  /* 排盤規則裡講操作方式的句子，匯出改成單純說明（術語按鈕會切碎文字節點，整條 li 一起處理） */
+  /* 匯出檔是靜態的、術語與星名都點不開：講操作方式的句子一律移除或改寫成
+     靜態讀者看得懂的說明，網頁畫面原文不動（畫面照舊可點）。
+     排盤規則的 li 裡術語按鈕會切碎文字節點，整條 li 一起處理；
+     流年只留換算規則與紅標位置，不提切換年份；星曜說明不提點按。 */
   clone.querySelectorAll("li").forEach(function(li){
     var t=li.textContent||"";
-    if(t.indexOf("點下去跳對話框")>=0||t.indexOf("點標題可收合")>=0){
+    if(/點下去跳對話框|點標題可收合|可切換前一年|點星名有白話說明/.test(t)){
       li.textContent=t
-        .replace(/每顆星（[^）]*）點下去跳對話框看基本星力：主什麼、好處、壞處、落此宮影響，關閉回原位、不佔版面。/g,
-          "每顆星的基本星力分主什麼、好處、壞處、落此宮影響。")
+        .replace(/年份預設今年農曆年，可切換前一年與後兩年，十二宮方格右上角紅標同步標出流年命宮。/g,
+          "十二宮方格右上角紅標標出流年運勢卡所列年份的流年命宮所在宮位。")
+        .replace(/，點星名有白話說明/g,"")
+        .replace(/每顆星（[^）]*）點下去跳對話框看基本星力：主什麼、好用之處、過頭提醒、落此宮影響，關閉回原位、不佔版面。/g,
+          "每顆星的基本星力分主什麼、好用之處、過頭提醒、落此宮影響。")
         .replace(/，排盤結果直接展開，點標題可收合/g,"");
     }
   });
-  /* 條列裡的操作提示字拿掉，內容照留 */
+  /* 亮度小字的 title 是畫面上的點按提示，匯出檔點不開，一併拿掉；
+     折疊標題的 ▸ 在匯出已展開，拿掉才不會像還能點 */
+  clone.querySelectorAll("[title]").forEach(function(el){el.removeAttribute("title");});
+  clone.querySelectorAll("summary").forEach(function(sum){
+    if(/^▸/.test(sum.textContent||""))sum.textContent=sum.textContent.replace(/^▸\s*/,"");
+  });
+  /* 條列與標題裡的操作提示字拿掉、方向詞改成匯出後仍為真的講法，內容照留 */
   var walker=document.createTreeWalker(clone,NodeFilter.SHOW_TEXT),node;
   while((node=walker.nextNode())){
     node.nodeValue=node.nodeValue
+      .replace(/，點星名看力量與提醒/g,"")
       .replace(/，點星名看好壞/g,"")
+      .replace(/，點星名有白話說明/g,"")
       .replace(/份量最輕，點看就好/g,"｜份量最輕")
-      .replace(/，排盤結果直接展開，點標題可收合/g,"")
-      .replace(/每顆星（主星、吉星、煞星、雜曜、十二神）點下去跳對話框看基本星力：主什麼、好處、壞處、落此宮影響，關閉回原位、不佔版面。/g,
-        "每顆星的基本星力分主什麼、好處、壞處、落此宮影響。");
+      .replace(/依據收在下面卡片裡/g,"依據在下面卡片裡")
+      .replace(/依據收在每張卡下面/g,"依據在每張卡下面")
+      .replace(/，排盤結果直接展開，點標題可收合/g,"");
   }
 }
 /* 八字匯出裡講操作方式的句子，改成單純指向（術語按鈕會切碎文字節點，分段替換）；
@@ -14056,14 +14157,15 @@ function exportDownloadHTML(){
        不寫進匯出檔，檔案才不會太大、丟給 AI 工具讀取被截斷；匯出檔保留
        <head> 的 Google Fonts <link> 載同一套字，離線或載不到時退回 CSS
        font-family 的系統字型備援（PingFang TC／Microsoft JhengHei 等），
-       姷、荺等罕見字照樣顯示、排版不亂。 */
+       姷、荺等罕見字照樣顯示、排版不亂。CSS 註解也拿掉：裡面有畫面
+       操作講法，靜態匯出檔留著沒用。 */
     var style=Array.from(document.querySelectorAll("style")).filter(function(el){
       return el.id!=="export-font-css";
     }).map(function(el){
       return el.textContent||"";
     }).filter(function(css){
       return css&&!/#xian-gate|#gate\b|\.gate-open|gate-card|gate-lock/.test(css);
-    }).join("\n").replace(/@font-face\s*\{[^}]*\}/g,"");
+    }).join("\n").replace(/@font-face\s*\{[^}]*\}/g,"").replace(/\/\*[\s\S]*?\*\//g,"");
     var docClone=$("export-doc").cloneNode(true);
     docClone.querySelectorAll(".export-sec,[data-zw-part]").forEach(function(sec){
       if(sec.style&&sec.style.display==="none")sec.remove();
@@ -14297,7 +14399,7 @@ function init(){
     var r0=computeFromForm("zw",true);if(!r0)return;
     var z=calcZiwei(r0.birth);
     if(z.error){
-      flagField($("zw-unknown"),z.error,$("zw-err"));$("out-zw").innerHTML="";return;}
+      flagField(z.error.indexOf("不知道時辰")===0?$("zw-unknown"):$("zw-d"),z.error,$("zw-err"));$("out-zw").innerHTML="";return;}
     $("zw-err").textContent="";
     var slots=[{slot:"zw",raw:r0.inp}];
     peopleSaveGate(slots,function(opts){
@@ -14310,6 +14412,6 @@ function init(){
 }
 if(typeof document!=="undefined"&&document.getElementById("form-bz"))init();
 </script>
-<!-- standalone120 -->
+<!-- standalone121 -->
 </body>
 </html>
