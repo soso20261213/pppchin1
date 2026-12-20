@@ -961,17 +961,33 @@ details.nm-report.sec-green>summary{color:#1e5c2a}
 .bz-badge.ss-bg-財{background:#a86a12}.bz-badge.ss-bg-官殺{background:#b83a26}.bz-badge.ss-bg-印{background:#7a4a8c}
 .bz-tag.t0{background:#b83a26}.bz-tag.t1{background:#2f6f9f}.bz-tag.t2{background:#2e7d32}.bz-tag.t3{background:#6c4a8c}
 .bz-badge .term-auto,.bz-tag .term-auto{border-bottom:none;color:#fff}
-/* 紫微全盤總論實色長文卡：正常卡片圓角＋足夠左右內距，長文絕不塞進膠囊標籤（會切字）；依據小字在實色卡外 */
+/* 紫微全盤總論長文卡：正常卡片圓角＋足夠左右內距，長文絕不塞進膠囊標籤（會切字）；依據小字在卡外。
+   配色（2026-12-20 朱朱小米定）：淺色底＋黑褐內文，重點／術語用對應色系深色粗體；不要整卡實色底讀長文（列印也省墨） */
 .zw-solid-wrap{min-width:0}
-.zw-solid{border-radius:16px;padding:16px 21px;color:#fff;font-weight:800;line-height:1.85;overflow-wrap:anywhere;-webkit-print-color-adjust:exact;print-color-adjust:exact}
-.zw-solid.t0{background:#b83a26}.zw-solid.t1{background:#2f6f9f}.zw-solid.t2{background:#2e7d32}.zw-solid.t3{background:#6c4a8c}
-.zw-solid p{margin:.3em 0}
-.zw-solid .term,.zw-solid .term-auto{border-bottom:none;color:#fff;font-weight:inherit}
-.zw-solid .term:hover,.zw-solid .term-auto:hover,.zw-solid .term:focus-visible,.zw-solid .term-auto:focus-visible{color:#ffe9c9}
+.zw-solid{border-radius:16px;padding:16px 21px;color:#2b2118;font-weight:700;line-height:1.85;overflow-wrap:anywhere;border:1.5px solid;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+/* 列印識別度：不只靠淺底——對應色系實線邊框＋左側粗色條，黑白列印靠邊框／色條深淺／編號標題／卡間距也分得清 */
+.zw-solid.t0{background:#f8dccf;border-color:#c96a4a;border-left:7px solid #a82c18}
+.zw-solid.t1{background:#d7e8f4;border-color:#5b93b8;border-left:7px solid #1d4e6e}
+.zw-solid.t2{background:#d9edd6;border-color:#5da35a;border-left:7px solid #1e5c2a}
+.zw-solid.t3{background:#e6dbf2;border-color:#8a6fc0;border-left:7px solid #4a3570}
+/* 卡在 details.lunshu 裡面，全站 details p 深褐字會蓋掉繼承色——內文明寫黑褐，不靠繼承 */
+.zw-solid p,.zw-solid li{margin:.3em 0;color:#2b2118}
+.zw-solid-head{font-weight:900}
+.zw-solid.t0 .zw-solid-head{color:#a82c18}.zw-solid.t1 .zw-solid-head{color:#1d4e6e}
+.zw-solid.t2 .zw-solid-head{color:#1e5c2a}.zw-solid.t3 .zw-solid-head{color:#4a3570}
+.zw-solid b,.zw-solid strong{color:#1f1710}
+.zw-solid .pname{color:#1e6b34}
+.zw-solid .note{color:#555555}
+.zw-solid .term,.zw-solid .term-auto{border-bottom:none;font-weight:900}
+.zw-solid.t0 .term,.zw-solid.t0 .term-auto{color:#a82c18}
+.zw-solid.t1 .term,.zw-solid.t1 .term-auto{color:#1d4e6e}
+.zw-solid.t2 .term,.zw-solid.t2 .term-auto{color:#1e5c2a}
+.zw-solid.t3 .term,.zw-solid.t3 .term-auto{color:#4a3570}
+.zw-solid .term:focus-visible,.zw-solid .term-auto:focus-visible{outline:2px solid currentColor;outline-offset:2px;border-radius:4px}
 .zw-solid-wrap .bz-basis{border-top:0;padding:6px 5px 0;margin-top:0}
 .zw-solid-wrap .zw-fold{border-top:0;margin-top:2px;padding:0 5px}
 @media(max-width:560px){.zw-solid{padding:14px 18px;line-height:1.8}}
-@media print{.zw-solid-wrap{break-inside:avoid}}
+@media print{.zw-solid-wrap{break-inside:avoid}.zw-solid{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
 .bz-lv{display:inline-block;border-radius:999px;padding:0 11px;font-weight:800;font-size:.88em;line-height:1.6;border:1.5px solid;-webkit-print-color-adjust:exact;print-color-adjust:exact}
 .bz-lv.lv-wang{background:#fdeadd;border-color:#e0a06a;color:#9c3410}
 .bz-lv.lv-you{background:#e3f0e0;border-color:#7fae7a;color:#245c2a}
@@ -1191,6 +1207,9 @@ details:not([class]):not(#mp-saved-box):not(#mp-saved-box-top) .btn2[data-close]
 .nm-zw .term-auto{border-bottom:none;color:#1d5d8f}
 .nm-zw .term-auto:hover,.nm-zw .term-auto:focus-visible{border-bottom:none;color:#0f3f66}
 .mp-badge .term,.mp-badge .term-auto,.hp-badge .term-auto,.hp-tag.fix .term-auto,.hp-mode-type .term-auto,.bz-badge .term-auto,.bz-tag .term-auto,.zw-cat .term-auto,.zw-chip.blue .term-auto,.card h2.sec-blue .term,.card h2.sec-blue .term-auto,.card h2.sec-purple .term,.card h2.sec-purple .term-auto,.mp-rank .mp-badge .term,.mp-rank .mp-badge .term-auto{border-bottom:none;color:#fff}
+/* 其他實色標題列同型態保險：術語深藍字／人名深綠字壓在實色底上會看不清，一律白字（淺色底不動） */
+.key-h .term,.key-h .term-auto,.ss-box .ss-title .term,.ss-box .ss-title .term-auto,.card button.fold-h2 .term,.card button.fold-h2 .term-auto,details.lunshu>summary .term,details.lunshu>summary .term-auto,details.sec-details>summary .term,details.sec-details>summary .term-auto,.mp-name-self>h4 .term,.mp-name-self>h4 .term-auto,h4.mp-step2-h .term,h4.mp-step2-h .term-auto,.mp-compat-card h5 .term,.mp-compat-card h5 .term-auto,.export-sec-h .term,.export-sec-h .term-auto,.nm-summary-bar .term,.nm-summary-bar .term-auto,.card h2.saved-h2 .term,.card h2.saved-h2 .term-auto,.zw-lv .term,.zw-lv .term-auto,.zw-year-pill.on .term,.zw-year-pill.on .term-auto{border-bottom:none;color:#ffffff}
+.key-h .pname,.ss-box .ss-title .pname,.card button.fold-h2 .pname,details.lunshu>summary .pname,.mp-compat-card h5 .pname,.export-sec-h .pname,.card h2.sec-blue .pname,.card h2.sec-purple .pname,.card h2.saved-h2 .pname{color:#ffffff}
 .export-toolbar{background:transparent;border-bottom:1px solid var(--line);padding:8px 14px 6px}
 .export-toolbar-in{max-width:900px;margin:0 auto;display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px}
 .export-toolbar h2{margin:0;color:#a63d17;font-size:1rem}
@@ -6920,11 +6939,13 @@ html+='<div><span class="bz-sub">'+esc(segs[j])+"</span></div>"
 return html;
 }
 /* 全盤總論專用（勿與下方主題專論 zwTopicCardsHTML 同名，否則後者蓋掉前者、長文塞進膠囊標籤切字）：
-   紅／藍／綠／紫實色白字長文卡，正常圓角＋足夠內距；依據小字與星曜依據折疊在實色卡外 */
+   紅／藍／綠／紫淺底黑褐字長文卡（重點術語對應深色、左粗色條＋邊框顧列印識別），正常圓角＋足夠內距；依據小字與星曜依據折疊在卡外 */
 function zwOverviewCardsHTML(items){
 return '<div class="bz-lunshu-cards">'+items.map(function(it,i){
+var m=String(it.t||"").match(/^(【[^】]+】)([\s\S]*)$/);
+var head=(i+1)+"｜"+(m?m[1]:""),rest=m?m[2]:String(it.t||"");
 var html='<div class="zw-solid-wrap"><div class="zw-solid t'+(i%4)+'"><p>'
-+esc((i+1)+"｜"+String(it.t||""))+"</p></div>";
++'<b class="zw-solid-head">'+esc(head)+"</b>"+esc(rest)+"</p></div>";
 html+=bzBasisHTML(it.b);
 if(it.detail)html+='<details class="zw-fold zw-topic-fold"><summary>▸ 查看星曜與飛化依據</summary>'
 +zwTopicBodyHTML(it.detail)+"</details>";
@@ -14424,6 +14445,6 @@ function init(){
 }
 if(typeof document!=="undefined"&&document.getElementById("form-bz"))init();
 </script>
-<!-- standalone122 -->
+<!-- standalone123 -->
 </body>
 </html>
