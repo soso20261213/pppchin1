@@ -785,6 +785,17 @@ h4{font-size:1.08rem;font-weight:900;color:#a63d17;background:#fdf0da;border:1px
 .ss-box .ss-title .ss-toggle-hint{font-size:.6em;font-weight:700;color:#ffe9d2;white-space:nowrap}
 /* 一層收合：標題條本身就是開關，裡面不再套第二層同名收合 */
 .fold-body[hidden]{display:none}
+.dir-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;max-width:420px;margin:8px auto 4px}
+.dir-cell{border:1.5px solid #e6cda6;background:#fffdf7;border-radius:12px;padding:8px 4px;text-align:center;min-height:68px;display:flex;flex-direction:column;justify-content:center;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.dir-cell b{font-size:1.05em;color:#3d2b1a}
+.dir-cell span{font-size:.78em;color:#7d6444;line-height:1.35}
+.dir-cell.best{background:#c2511f;border-color:#c2511f}.dir-cell.best b,.dir-cell.best span{color:#fff7ea}
+.dir-cell.ok{background:#f8ead2;border-color:#d9b98a}
+.dir-cell.bad{background:#ece6dd;border:1.5px dashed #9c8a74}.dir-cell.bad b,.dir-cell.bad span{color:#7a6a58}
+.dir-cell.mix{background:repeating-linear-gradient(135deg,#f6d9c4 0 8px,#ece6dd 8px 16px);border-color:#c98a3d}
+.dir-legend{text-align:center;font-size:.82em;color:#7d6444;margin:4px 0 10px}
+.dir-legend .lg{display:inline-block;width:12px;height:12px;border-radius:3px;vertical-align:-1px;margin:0 3px 0 8px;border:1px solid #d9b98a;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.dir-legend .lg.best{background:#c2511f}.dir-legend .lg.ok{background:#f8ead2}.dir-legend .lg.bad{background:#ece6dd;border-style:dashed}.dir-legend .lg.mix{background:repeating-linear-gradient(135deg,#f6d9c4 0 3px,#ece6dd 3px 6px)}
 .fold-title,summary{-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
 .ss-subhead{font-size:1.12rem;font-weight:900;color:#a63d17;background:#fdf0da;border:1px solid #eccfa0;border-radius:10px;padding:7px 12px;margin:.9em 0 .5em;line-height:1.4}
 /* 收合標題條：沉穩深藍底白字，跟下方白底結論框一眼分開；提示是右側淺藍白小膠囊，看得出可點開 */
@@ -5732,6 +5743,90 @@ function numbered(items,hideBasis){
   return '<div class="basis-wrap">'+ol
     +'<button class="btn2 basis-toggle" type="button" data-basis-toggle="1">依據（點開）</button></div>';
 }
+/* ===== 生肖與八字合適方位（2026-12-20）：生肖讀年柱（跟著立春／農曆過年口徑），
+   喜用讀目前核心喜用（含手動切換，重繪時即時更新）；九宮格示意＋白話床位、座位、出行建議 ===== */
+var DIR8_OPP={"北":"南","南":"北","東":"西","西":"東","東北":"西南","西南":"東北","東南":"西北","西北":"東南"};
+var WX_DIRS={"木":["東","東南"],"火":["南"],"土":["東北","西南","中央"],"金":["西","西北"],"水":["北"]};
+var ZHI_DIR=["北","東北","東北","東","東南","東南","南","西南","西南","西","西北","西北"];
+var GAN_WENCHANG=[5,6,8,9,8,9,11,0,2,3]; /* 年干文昌：甲巳 乙午 丙申 丁酉 戊申 己酉 庚亥 辛子 壬寅 癸卯 */
+function dirAdd(arr,d){if(d&&arr.indexOf(d)<0)arr.push(d);}
+function baziDirInfo(c){
+  var z=c.yearP.z,g=c.yearP.g,sx=SHENGXIAO[z];
+  var sanhe=null;ZHI_SANHE.forEach(function(s){if(s[0]===z||s[1]===z||s[2]===z)sanhe=s;});
+  var sanheZ=sanhe?[sanhe[0],sanhe[1],sanhe[2]].filter(function(x){return x!==z;}):[];
+  var liuheZ=null;ZHI_LIUHE.forEach(function(h){if(h[0]===z)liuheZ=h[1];else if(h[1]===z)liuheZ=h[0];});
+  var taohuaZ=sanhe?({0:9,6:3,9:6,3:0})[sanhe[1]]:null; /* 申子辰→酉、寅午戌→卯、巳酉丑→午、亥卯未→子 */
+  var chongZ=(z+6)%12,wenZ=GAN_WENCHANG[g];
+  var xi=c.xiWx||[],ji=c.jiWx||[];
+  var first=c.xiFirst&&xi.indexOf(c.xiFirst)>=0?c.xiFirst:xi[0];
+  var xiOrder=first?[first].concat(xi.filter(function(w){return w!==first;})):[];
+  var xiDirs=[],jiDirs=[];
+  xiOrder.forEach(function(w){(WX_DIRS[w]||[]).forEach(function(d){dirAdd(xiDirs,d);});});
+  ji.forEach(function(w){(WX_DIRS[w]||[]).forEach(function(d){dirAdd(jiDirs,d);});});
+  var guiDirs=[];sanheZ.forEach(function(x){dirAdd(guiDirs,ZHI_DIR[x]);});if(liuheZ!==null)dirAdd(guiDirs,ZHI_DIR[liuheZ]);
+  var chongDir=ZHI_DIR[chongZ];
+  var avoid=jiDirs.slice();dirAdd(avoid,chongDir);
+  var good=xiDirs.filter(function(d){return d!=="中央"&&avoid.indexOf(d)<0;});
+  var good2=guiDirs.filter(function(d){return avoid.indexOf(d)<0&&good.indexOf(d)<0;});
+  var main=good[0]||good2[0]||"";
+  return {sx:sx,z:z,g:g,xi:xiOrder,ji:ji,xiDirs:xiDirs,jiDirs:jiDirs,sanheZ:sanheZ,sanheName:sanhe?sanhe[3]:"",liuheZ:liuheZ,
+    taohuaZ:taohuaZ,wenZ:wenZ,chongZ:chongZ,chongDir:chongDir,guiDirs:guiDirs,avoid:avoid,good:good,good2:good2,main:main};
+}
+function baziDirGridHTML(d){
+  var cells=["西北","北","東北","西","中央","東","西南","南","東南"];
+  return '<div class="dir-grid" role="img" aria-label="八方位示意：上北下南、左西右東">'+cells.map(function(name){
+    var tags=[],isXi=d.xiDirs.indexOf(name)>=0,isJi=d.jiDirs.indexOf(name)>=0,isChong=name===d.chongDir;
+    if(isXi)tags.push("喜用");
+    d.sanheZ.forEach(function(x){if(ZHI_DIR[x]===name&&tags.indexOf("三合")<0)tags.push("三合");});
+    if(d.liuheZ!==null&&ZHI_DIR[d.liuheZ]===name)tags.push("六合");
+    if(ZHI_DIR[d.wenZ]===name)tags.push("文昌");
+    if(d.taohuaZ!==null&&ZHI_DIR[d.taohuaZ]===name)tags.push("桃花");
+    if(isJi)tags.push("忌神");
+    if(isChong)tags.push("相沖");
+    var cls=(isJi||isChong)?(isXi?"mix":"bad"):isXi?"best":(tags.length?"ok":"");
+    return '<div class="dir-cell '+cls+'"><b>'+name+(name===d.main?" ★":"")+'</b><span>'+(tags.join("・")||"—")+'</span></div>';
+  }).join("")+'</div>'
+  +'<p class="dir-legend"><span class="lg best"></span>喜用方位 <span class="lg ok"></span>生肖貴人／文昌／桃花 <span class="lg bad"></span>建議避開 <span class="lg mix"></span>有好有壞、斟酌用　★ 最推薦</p>';
+}
+function baziDirCardHTML(c){
+  if(!c||!c.yearP)return "";
+  var d=baziDirInfo(c);
+  var dirList=function(a){return a.length?a.map(function(x){return "<b>"+x+"</b>";}).join("、"):"無";};
+  var nl=function(items){return numbered(items.map(function(it){return {h:(it.h?"<b>"+it.h+"：</b>":"")+it.t};}));};
+  var html='<div class="card" data-fold><button type="button" class="fold-h2 fold-title sec-blue" aria-expanded="false" data-hint-closed="點開看方位 ▾" data-hint-open="點一下收合 ▴">生肖與八字合適方位 <span class="fold-hint">點開看方位 ▾</span></button>';
+  html+='<p class="note">依你的喜用五行'+(d.xi.length?"（"+d.xi.join("、")+"）":"")+'和年柱生肖「'+esc(d.sx)+'」'+(c.lunarNewYear?"（採農曆過年換年）":"（以立春換年）")+'，整理睡覺、坐位、出門發展適合的方向。'+(c.xiManual?'<span class="op-hint">目前照你手動選的喜用五行。</span>':'')+'</p>';
+  html+='<div class="fold-body" hidden>';
+  /* 1. 八字喜用方位 */
+  html+='<h3 class="sec-blue">八字喜用方位</h3>';
+  if(d.xi.length){
+    html+=nl(d.xi.map(function(w){return {t:wxSpan(w,w)+(w===d.xi[0]&&c.xiFirst?"（首選）":"")+"：適合 "+dirList(WX_DIRS[w])+"。"};}).concat(
+      [{t:d.ji.length?("忌神 "+d.ji.map(function(w){return wxSpan(w,w);}).join("、")+"：建議少用 "+dirList(d.jiDirs)+"。"):"沒有明顯忌神，沒有特別要避開的五行方位。"}]));
+  }else html+='<p class="note">喜用五行還沒定下來，先看下面的生肖方位就好；可以在上方喜用五行按鈕手動點選，這裡會跟著更新。</p>';
+  /* 2. 生肖本命方位 */
+  html+='<h3 class="sec-blue">生肖「'+esc(d.sx)+'」本命方位</h3>'+nl([
+    {t:"三合貴人位："+d.sanheZ.map(function(x){return SHENGXIAO[x]+"（"+ZHI_DIR[x]+"）";}).join("、")+"，跟你同一組三合（"+esc(d.sanheName)+"），是幫得上忙、合作順的方向。"},
+    {t:"六合貴人位："+(d.liuheZ!==null?SHENGXIAO[d.liuheZ]+"（"+ZHI_DIR[d.liuheZ]+"）":"無")+"，跟你最合拍的一個方向。"},
+    {t:"文昌位："+ZHI[d.wenZ]+"位（<b>"+ZHI_DIR[d.wenZ]+"</b>），依年柱天干"+GAN[d.g]+"推算，讀書、考試、寫文件的書桌可以擺這邊。"},
+    {t:"桃花位："+(d.taohuaZ!==null?ZHI[d.taohuaZ]+"位（<b>"+ZHI_DIR[d.taohuaZ]+"</b>）":"無")+"，人緣、感情相關的方向，放盆花、整理乾淨就好。"},
+    {t:"相沖方位："+SHENGXIAO[d.chongZ]+"（<b>"+d.chongDir+"</b>），跟你的生肖正對沖，床頭、長期座位盡量不要朝這邊。"}]);
+  /* 3. 九宮格 */
+  html+='<h3 class="sec-blue">八方位圖（上北下南、左西右東）</h3>'+baziDirGridHTML(d);
+  /* 4. 白話生活應用 */
+  var avoidDirs=d.avoid.filter(function(x){return x!=="中央";});
+  var avoidTxt=avoidDirs.length?dirList(avoidDirs):"";
+  var life=[];
+  if(d.main){
+    var opp=DIR8_OPP[d.main];
+    life.push({h:"睡覺床位",t:"建議<b>頭朝"+d.main+"、腳朝"+opp+"</b>"+(d.good[1]?"；不方便的話，頭朝"+d.good[1]+"（腳朝"+DIR8_OPP[d.good[1]]+"）也可以":"")+"。"+(avoidTxt?"盡量避開頭朝 "+avoidTxt+"（忌神或跟生肖相沖的方向）。":"")});
+    life.push({h:"辦公／書桌座位",t:"坐下時<b>面向"+d.main+"</b>，背後靠"+opp+"邊的牆最穩；讀書考試也可以把書桌放在文昌位（"+ZHI_DIR[d.wenZ]+"）。"+(avoidTxt?"長時間面向 "+avoidTxt+" 的座位能換就換。":"")});
+    life.push({h:"旅遊／工作發展",t:"以現在住的地方（或出生地）為中心，往 "+dirList(d.good.length?d.good:d.good2)+" 方向發展、出差、找機會較順"+(d.good2.length&&d.good.length?"；"+dirList(d.good2)+" 是生肖貴人方向，找合作夥伴也不錯":"")+"。"+(avoidTxt?"往 "+avoidTxt+" 搬家、長期外派前多想一步。":"")});
+  }else life.push({t:"目前沒有特別突出的合適方位，床位、座位以順手、安靜、睡得好為主就好。"});
+  life.push({h:"看方向小提示",t:"打開手機內建「指南針」，站在房間中央對照就知道哪邊是東西南北；床頭方向看的是「頭靠的那一邊」。"});
+  html+='<h3 class="sec-blue">白話生活應用</h3>'+nl(life);
+  html+='<p class="note">方位只是傳統參考，僅供參考：空間順手、睡得安穩最重要，不必為了方位硬改家裡格局。</p>';
+  html+='<button class="btn2" type="button" data-fold-close="1">收合方位</button></div></div>';
+  return html;
+}
 function renderBazi(c,inp,keepXi){
   lastBazi=c;lastBaziInput=inp;
   if(!keepXi){bzXiManual=null;bzLnYear=null;}
@@ -5827,6 +5922,7 @@ function renderBazi(c,inp,keepXi){
   html+='<div class="fold-body" hidden><div class="bz-lunshu-cards">'+lunshuCardsHTML(buildLunshu(c))+"</div>"
     +'<button class="btn2" type="button" data-fold-close="1">收合命理結構解說</button></div>';
   html+='<p class="note">結構解說是依傳統規則整理的白話參考，不是定論；重要決定請結合實際情況。</p></div>';
+  html+=baziDirCardHTML(c);
   html+=chengguCardHTML(b);
   html+=siziCardHTML(c);
   /* 大運與節奏圖：先結論，表與圖收合，每步標年份與歲數 */
