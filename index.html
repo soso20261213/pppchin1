@@ -1328,6 +1328,26 @@ body.export-printing::after,body:has(>#export-doc)::after,body:has(#export-back:
 .xz-pair-row{background:#fff;border:1px solid #e7d9c5;border-radius:10px;padding:9px 12px;margin:7px 0}
 .xz-pair-row b{color:#3c2a18}
 .xz-pair-row p{margin:3px 0 0;font-size:.93em;line-height:1.65;color:#3b2c1e}
+.xz-year-bar{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:6px 0 10px}
+.xz-year-bar button{padding:5px 12px;border-radius:999px;border:1px solid #d9c2a3;background:#fffaf2;color:#5a3f24;font-size:.86em;font-weight:700;cursor:pointer}
+.xz-year-bar button.on{background:#6e4722;color:#fff;border-color:#6e4722}
+.xz-rx-list{display:grid;gap:8px;margin:8px 0}
+.xz-rx-item{background:#fffdf9;border:1px solid #e6d7c3;border-left:4px solid #8a6440;border-radius:10px;padding:10px 12px}
+.xz-rx-item.merc{border-left-color:#3a6f9c}
+.xz-rx-item.venus{border-left-color:#b85b79}
+.xz-rx-item.mars{border-left-color:#c24b2e}
+.xz-rx-item.hit{background:#fff7eb;border-color:#e0b77c}
+.xz-rx-top{display:flex;flex-wrap:wrap;align-items:center;gap:6px;justify-content:space-between;margin-bottom:4px}
+.xz-rx-name{font-weight:800;color:#3b2815;font-size:.94em}
+.xz-rx-date{font-size:.86em;color:#6c533b;font-weight:600}
+.xz-hit-tag{display:inline-flex;align-items:center;gap:3px;padding:2px 8px;border-radius:999px;background:#fff0d4;border:1px solid #e2b462;color:#8c4b0e;font-size:.78em;font-weight:700}
+.xz-transit-card{background:#fff;border:1px solid #e6d7c3;border-radius:10px;padding:11px 13px;margin:8px 0}
+.xz-transit-card.jup{border-top:3px solid #2c7a57}
+.xz-transit-card.sat{border-top:3px solid #616b78}
+.xz-transit-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px;margin-bottom:4px}
+.xz-transit-title{font-weight:800;color:#362515;font-size:.95em}
+.xz-transit-span{font-size:.82em;color:#735b43;background:#f7f0e6;border-radius:999px;padding:2px 9px}
+.xz-transit-house{display:inline-block;margin:2px 0 4px;font-size:.84em;font-weight:700;color:#6b441e}
 </style>
 <style>
 /* 密碼門兩把鑰匙：家人密碼六套共用記住鍵、分享密碼只記本套；未解鎖擋住內容、已解鎖不閃現密碼門 */
@@ -8110,14 +8130,211 @@ function renderXingzuo(x){
     +'<div class="xz-kv"><span>守護星：'+s.ruler+'</span><span>幸運色：'+s.color+'</span><span>幸運數字：'+s.num+'</span></div></div>'
     +'</div>';
 
+  xzCurrentData=x;
+  if(!xzSelectedYear)xzSelectedYear=xzDefaultYear();
+  html+='<div id="xz-annual-box">'+xzRenderAnnualHTML(x,xzSelectedYear)+'</div>';
+
   html+='<details><summary>計算方式與準確度說明（點開）</summary><ol class="num">'
     +'<li>太陽黃經採天文近似公式精算（與本站節氣計算同一引擎），春分點 0° 起每 30° 一座，交界日不會算錯。</li>'
     +'<li>月亮黃經採 Jean Meeus 簡化星曆公式（誤差小於 0.1°）；上升星座依真實 UTC 恆星時、出生地經度與預設代表緯度換算。</li>'
-    +'<li>西洋占星為性格與互動參考，不等同人生定論；重大決定仍建議結合實際相處與專業意見。</li>'
+    +'<li>水逆、金逆、火逆與木星／土星換座採 JPL 日心軌道要素離線即時計算（適用 1900–2050 年，誤差約 ±1 天內）。</li>'
+    +'<li>西洋占星為性格與趨勢參考，不等同人生定論；重大決定仍建議結合實際相處與專業意見。</li>'
     +'</ol><button class="btn2" type="button" data-close="details">收合</button></details>';
   html+='</div>';
   $("out-xz").innerHTML=html;
+  var ab=$("xz-annual-box");
+  if(ab)ab.addEventListener("click",function(e){
+    var btn=e.target.closest?e.target.closest("[data-xz-year]"):null;
+    if(!btn||!xzCurrentData)return;
+    xzSelectedYear=parseInt(btn.getAttribute("data-xz-year"),10);
+    ab.innerHTML=xzRenderAnnualHTML(xzCurrentData,xzSelectedYear);
+  });
   if(!(typeof draftRestoring!=="undefined"&&draftRestoring))$("out-xz").scrollIntoView({block:"start"});
+}
+/* ============ 水逆・金逆・火逆與來年流年（JPL 軌道要素離線精算，1900–2050） ============ */
+var XZ_ORB={
+  earth:[[1.00000261,0.01671123,-0.00001531,100.46457166,102.93768193,0.0],[0.00000562,-0.00004392,-0.01294668,35999.37244981,0.32327364,0.0]],
+  mercury:[[0.38709927,0.20563593,7.00497902,252.25032350,77.45779628,48.33076593],[0.00000037,0.00001906,-0.00594749,149472.67411175,0.16047689,-0.12534081]],
+  venus:[[0.72333566,0.00677672,3.39467605,181.97909950,131.60246718,76.67984255],[0.00000390,-0.00004107,-0.00078890,58517.81538729,0.00268329,-0.27769418]],
+  mars:[[1.52371034,0.09339410,1.84969142,-4.55343205,-23.94362959,49.55953891],[0.00001847,0.00007882,-0.00813131,19140.30268499,0.44441088,-0.29257343]],
+  jupiter:[[5.20288700,0.04838624,1.30439695,34.39644051,14.72847983,100.47390909],[-0.00011607,-0.00013253,-0.00183714,3034.74612775,0.21252668,0.20469106]],
+  saturn:[[9.53667594,0.05386179,2.48599187,49.95424423,92.59887831,113.66242448],[-0.00125060,-0.00050991,0.00193609,1222.49362201,-0.41897216,-0.28867794]]
+};
+function xzHelioXYZ(key,T){
+  var R=Math.PI/180,b=XZ_ORB[key][0],r=XZ_ORB[key][1];
+  var a=b[0]+r[0]*T,e=b[1]+r[1]*T,I=(b[2]+r[2]*T)*R;
+  var L=b[3]+r[3]*T,wBar=b[4]+r[4]*T,O=(b[5]+r[5]*T)*R;
+  var w=(wBar-(b[5]+r[5]*T))*R;
+  var M=xzNorm360(L-wBar);if(M>180)M-=360;M*=R;
+  var E=M;
+  for(var i=0;i<8;i++)E=E-(E-e*Math.sin(E)-M)/(1-e*Math.cos(E));
+  var xp=a*(Math.cos(E)-e),yp=a*Math.sqrt(1-e*e)*Math.sin(E);
+  var cw=Math.cos(w),sw=Math.sin(w),cO=Math.cos(O),sO=Math.sin(O),cI=Math.cos(I),sI=Math.sin(I);
+  return [(cw*cO-sw*sO*cI)*xp+(-sw*cO-cw*sO*cI)*yp,(cw*sO+sw*cO*cI)*xp+(-sw*sO+cw*cO*cI)*yp,(sw*sI)*xp+(cw*sI)*yp];
+}
+function xzPlanetLon(key,utcMs){
+  var R=Math.PI/180,JD=utcMs/864e5+2440587.5,T=(JD-2451545)/36525;
+  var p=xzHelioXYZ(key,T),e=xzHelioXYZ("earth",T);
+  var prec=1.39697128*T+0.000308889*T*T;
+  return xzNorm360(Math.atan2(p[1]-e[1],p[0]-e[0])/R+prec);
+}
+function xzFmtDateTW(ms){
+  var d=new Date(ms+8*3600e3);
+  return (d.getUTCMonth()+1)+"/"+d.getUTCDate();
+}
+function xzFmtYMDTW(ms){
+  var d=new Date(ms+8*3600e3);
+  return d.getUTCFullYear()+"-"+pad(d.getUTCMonth()+1)+"-"+pad(d.getUTCDate());
+}
+function xzPlanetSpeed(key,ms){
+  var d=xzPlanetLon(key,ms+3600e3)-xzPlanetLon(key,ms-3600e3);
+  if(d>180)d-=360;if(d<-180)d+=360;return d;
+}
+function xzFindRetro(key,year){
+  var t0=Date.UTC(year,0,1)-14*864e5,t1=Date.UTC(year+1,0,1)+14*864e5,step=12*3600e3;
+  var out=[],inR=false,start=null,prevS=xzPlanetSpeed(key,t0);
+  for(var t=t0+step;t<=t1;t+=step){
+    var s=xzPlanetSpeed(key,t);
+    if(prevS>=0&&s<0){
+      var lo=t-step,hi=t;
+      for(var i=0;i<18;i++){var m=(lo+hi)/2;if(xzPlanetSpeed(key,m)>=0)lo=m;else hi=m;}
+      start=(lo+hi)/2;inR=true;
+    }else if(prevS<0&&s>=0&&inR){
+      var lo2=t-step,hi2=t;
+      for(var j=0;j<18;j++){var m2=(lo2+hi2)/2;if(xzPlanetSpeed(key,m2)<0)lo2=m2;else hi2=m2;}
+      var end=(lo2+hi2)/2;inR=false;
+      var yS=new Date(start+8*3600e3).getUTCFullYear(),yE=new Date(end+8*3600e3).getUTCFullYear();
+      if(yS===year||yE===year){
+        var sIdx=Math.floor(xzPlanetLon(key,start)/30)%12;
+        var eIdx=Math.floor(xzPlanetLon(key,end)/30)%12;
+        out.push({key:key,start:start,end:end,sIdx:sIdx,eIdx:eIdx,yS:yS,yE:yE});
+      }
+    }
+    prevS=s;
+  }
+  return out;
+}
+function xzSignRuns(key,year){
+  var tStart=Date.UTC(year,0,1,0,0)-8*3600e3,tEnd=Date.UTC(year,11,31,23,59)-8*3600e3;
+  var step=2*864e5,runs=[],curIdx=Math.floor(xzPlanetLon(key,tStart)/30)%12,curStart=tStart;
+  for(var t=tStart+step;t<=tEnd;t+=step){
+    var idx=Math.floor(xzPlanetLon(key,t)/30)%12;
+    if(idx!==curIdx){
+      var lo=t-step,hi=t;
+      for(var i=0;i<16;i++){var m=(lo+hi)/2;if(Math.floor(xzPlanetLon(key,m)/30)%12===curIdx)lo=m;else hi=m;}
+      var cross=(lo+hi)/2;
+      runs.push({idx:curIdx,from:curStart,to:cross});
+      curIdx=idx;curStart=cross;
+    }
+  }
+  runs.push({idx:curIdx,from:curStart,to:tEnd});
+  return runs;
+}
+var XZ_RX_META={
+  mercury:{label:"水星逆行（水逆）",cls:"merc",tip:"溝通、交通、合約、3C 設備與帳務容易打結。重要簽約多看兩遍、檔案先備份、出門多抓緩衝時間；適合重整舊案與重新聯繫老朋友。"},
+  venus:{label:"金星逆行（金逆）",cls:"venus",tip:"感情價值觀、舊人舊事與財務消費容易反覆。重大醫美、衝動大額消費與倉促定關係先緩一緩，適合重新檢視預算與真正想要的情感需求。"},
+  mars:{label:"火星逆行（火逆）",cls:"mars",tip:"行動力、脾氣與計畫推進容易覺得「油門踩不太動」。別硬碰硬與急著翻臉，適合修正執行策略、照顧體力與整理未完成的任務。"}
+};
+var XZ_HOUSES=[
+  {n:1,name:"自我與形象宮",jup:"個人能見度與自信明顯上升，是開啟新階段、換跑道或經營個人招牌的好時機。",sat:"需要重新定位自己、建立自律與承擔責任；雖然壓力感增加，但做出的實力會非常紮實。"},
+  {n:2,name:"正財與價值宮",jup:"收入來源、資源或賺錢機會有機會放大，但同時也要避免花錢太順手而漏財。",sat:"財務進入整理期，提醒你控管固定開支、強化現金流與長線儲蓄，穩紮穩打最安心。"},
+  {n:3,name:"溝通與學習宮",jup:"學習、考照、短途移動、寫作表達與人脈交流運勢升溫，適合多輸出與拓展新圈子。",sat:"講話、合約與學習都需要更嚴謹，少講場面話，把專業技能磨到精準最有回報。"},
+  {n:4,name:"家庭與內在宮",jup:"居家環境、家人關係或內心安全感迎來好轉，也利於搬家、裝修或建立安定感。",sat:"家庭責任或居住安排需要你扛起來好好規劃，先把生活底盤打穩，外在才能更無後顧之憂。"},
+  {n:5,name:"戀愛與創意宮",jup:"桃花、創作靈感與生活樂趣都變多，容易在興趣、作品或浪漫關係裡收穫驚喜。",sat:"提醒你認真看待感情與熱情，少一點消耗型的曖昧，把創意收斂成能落地執行的成果。"},
+  {n:6,name:"工作與健康宮",jup:"職場日常、團隊協作與效率有機會升級，適合爭取更好工作流程與養成健康習慣。",sat:"工作量與細節要求偏高，務必留意過勞與作息；建立規律運動與檢查習慣是今年關鍵。"},
+  {n:7,name:"合作與伴侶宮",jup:"貴人、重要合夥或穩定感情關係迎來擴張，單身者有機會遇到條件不錯的對象。",sat:"關係與合作進入考驗與定案期：適合談清楚邊界、分工與承諾，合不合適會更清晰。"},
+  {n:8,name:"資源與轉化宮",jup:"偏財、投資合作、保險補助或他人資源挹注的機會增加，但切忌過度樂觀加槓桿。",sat:"面對財務債權、信任議題或心理內耗要更務實透明，清理掉拖累你的舊包袱。"},
+  {n:9,name:"遠見與進修宮",jup:"出國旅遊、跨界發展、高等教育或人生視野大開，非常適合替自己規劃下一步格局。",sat:"想法需要經過驗證與長線規劃，進修、證照或跨國事務要一步步落實，忌眼高手低。"},
+  {n:10,name:"事業與成就宮",jup:"事業運與社會肯定來到亮眼週期！升遷、轉職、自立門戶或曝光機會都會明顯增加。",sat:"肩膀上的責任與主管／外界期待變重，是「打地基、做口碑」的關鍵年，熬過去就是地位。"},
+  {n:11,name:"人脈與願景宮",jup:"社群、團隊、朋友與同好圈會帶來不少好機會與貴人，適合集思廣益與擴大影響力。",sat:"朋友圈會自然篩選去蕪存菁，把時間留給真正同頻、可靠、能互相成就的夥伴。"},
+  {n:12,name:"沉澱與靈感宮",jup:"非常適合身心充電、斷捨離與幕後籌備，直覺與靈感特別強，默默耕耘會收穫意外好運。",sat:"需要處理累積的疲勞與內在情緒，定期獨處、改善睡眠與設好心理界線會讓你更穩。"}
+];
+var XZ_RX_CACHE={};
+function xzGetYearEvents(year){
+  if(XZ_RX_CACHE[year])return XZ_RX_CACHE[year];
+  var rx=[]
+    .concat(xzFindRetro("mercury",year))
+    .concat(xzFindRetro("venus",year))
+    .concat(xzFindRetro("mars",year))
+    .sort(function(a,b){return a.start-b.start;});
+  var data={rx:rx,jup:xzSignRuns("jupiter",year),sat:xzSignRuns("saturn",year)};
+  XZ_RX_CACHE[year]=data;
+  return data;
+}
+var xzCurrentData=null,xzSelectedYear=null;
+function xzDefaultYear(){
+  var now=new Date(),y=now.getFullYear(),m=now.getMonth()+1;
+  return m>=10?y+1:y;
+}
+function xzBuildHitTags(x,sIdx,eIdx){
+  var hits=[],seen={};
+  function check(idx,label){
+    if(idx===null||idx===undefined)return;
+    if((idx===sIdx||idx===eIdx)&&!seen[label]){seen[label]=1;hits.push(label+XZ_SIGNS[idx].name);}
+  }
+  check(x.sun.idx,"太陽");
+  if(x.moon)check(x.moon.idx,"月亮");
+  if(x.asc)check(x.asc.idx,"上升");
+  return hits;
+}
+function xzRenderAnnualHTML(x,year){
+  var ev=xzGetYearEvents(year);
+  var nowY=new Date().getFullYear();
+  var baseIdx=x.asc?x.asc.idx:x.sun.idx;
+  var baseLabel=x.asc?("上升"+XZ_SIGNS[x.asc.idx].name):("太陽"+XZ_SIGNS[x.sun.idx].name);
+  var years=[nowY,nowY+1,nowY+2];
+  if(years.indexOf(year)<0)years.push(year);
+  years.sort(function(a,b){return a-b;});
+  var html='<div class="xz-sec-card"><h3>🪐 '+year+' 年水逆・行星逆行與流年運勢</h3>';
+  html+='<div class="xz-year-bar">';
+  years.forEach(function(y){
+    var tag=y===nowY?"（今年）":(y===nowY+1?"（來年）":"");
+    html+='<button type="button" data-xz-year="'+y+'"'+(y===year?' class="on"':'')+'>'+y+' 年'+tag+'</button>';
+  });
+  html+='</div>';
+  html+='<p class="note" style="margin:2px 0 8px">流年宮位以 <b>'+baseLabel+'</b> 依占星整宮制換算；逆行日期以台灣時間（UTC+8）天文軌道精算。</p>';
+
+  html+='<h4 style="margin:10px 0 6px;font-size:.94em;color:#4a321a">🔄 '+year+' 年逆行時間表（水逆・金逆・火逆）</h4>';
+  html+='<div class="xz-rx-list">';
+  ev.rx.forEach(function(r){
+    var meta=XZ_RX_META[r.key];
+    var sName=XZ_SIGNS[r.sIdx].sym+XZ_SIGNS[r.sIdx].name;
+    var eName=XZ_SIGNS[r.eIdx].sym+XZ_SIGNS[r.eIdx].name;
+    var signSpan=r.sIdx===r.eIdx?sName:(sName+" → "+eName);
+    var dateSpan=(r.yS!==year?xzFmtYMDTW(r.start):xzFmtDateTW(r.start))+" ～ "+(r.yE!==year?xzFmtYMDTW(r.end):xzFmtDateTW(r.end));
+    var hits=xzBuildHitTags(x,r.sIdx,r.eIdx);
+    html+='<div class="xz-rx-item '+meta.cls+(hits.length?' hit':'')+'">'
+      +'<div class="xz-rx-top"><span class="xz-rx-name">'+meta.label+'｜'+signSpan+'</span>'
+      +'<span class="xz-rx-date">'+dateSpan+'</span></div>'
+      +(hits.length?'<div style="margin:3px 0"><span class="xz-hit-tag">⚡ 本波掃到你的 '+hits.join("、")+'，特別留意</span></div>':'')
+      +'<p class="note" style="margin:3px 0 0">'+esc(meta.tip)+'</p></div>';
+  });
+  if(!ev.rx.length)html+='<p class="note">本年無主要水逆／金逆／火逆紀錄。</p>';
+  html+='</div>';
+
+  html+='<h4 style="margin:14px 0 6px;font-size:.94em;color:#4a321a">🌟 '+year+' 年個人流年重點（木星機會 × 土星功課）</h4>';
+  ev.jup.forEach(function(run){
+    var hNum=((run.idx-baseIdx+12)%12);
+    var h=XZ_HOUSES[hNum];
+    var sg=XZ_SIGNS[run.idx];
+    html+='<div class="xz-transit-card jup"><div class="xz-transit-head">'
+      +'<span class="xz-transit-title">♃ 木星（機會・貴人）在 '+sg.sym+sg.name+'</span>'
+      +'<span class="xz-transit-span">'+xzFmtDateTW(run.from)+' ～ '+xzFmtDateTW(run.to)+'</span></div>'
+      +'<span class="xz-transit-house">落在你的第 '+h.n+' 宮｜'+h.name+'</span>'
+      +'<p>'+esc(h.jup)+'</p></div>';
+  });
+  ev.sat.forEach(function(run){
+    var hNum=((run.idx-baseIdx+12)%12);
+    var h=XZ_HOUSES[hNum];
+    var sg=XZ_SIGNS[run.idx];
+    html+='<div class="xz-transit-card sat"><div class="xz-transit-head">'
+      +'<span class="xz-transit-title">♄ 土星（責任・打底）在 '+sg.sym+sg.name+'</span>'
+      +'<span class="xz-transit-span">'+xzFmtDateTW(run.from)+' ～ '+xzFmtDateTW(run.to)+'</span></div>'
+      +'<span class="xz-transit-house">落在你的第 '+h.n+' 宮｜'+h.name+'</span>'
+      +'<p>'+esc(h.sat)+'</p></div>';
+  });
+  html+='</div>';
+  return html;
 }
 /* 雙人合盤：星座配對參考 */
 function xzElPair(e1,e2){
