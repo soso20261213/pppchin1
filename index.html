@@ -22,6 +22,7 @@ html:not(.xian-gate-locked) #xian-gate{display:none!important;}
 
 
 
+
 <meta name="color-scheme" content="light">
 <link rel="icon" type="image/svg+xml" href="icons/icon-v3-192.svg">
 <link rel="manifest" href="manifest.webmanifest">
@@ -1042,9 +1043,12 @@ details.nm-report.sec-green>summary{color:#1e5c2a}
 .zw-topic-head{font-size:1.18rem;font-weight:900;color:#8f3410;margin:2px 0 4px;line-height:1.4}
 .zw-topic-intro{color:#555555;font-weight:700;margin:0 0 4px;line-height:1.65}
 .zw-topic-sec .bz-lunshu-cards{margin-top:6px}
+/* 匯出預覽裡的術語藍字只是重點標示、點不開，不顯示可點游標（螢幕原文照常可點） */
+#export-doc .term{cursor:default}
 .zw-topic-advice{margin:.3em 0;padding-left:1.3em}
 .zw-topic-advice li{margin:.34em 0;line-height:1.75}
 .export-checks label.zw-sub-check{background:#fdf3df;border-style:solid;font-size:.88em}
+.export-checks .zw-export-topic-hint{display:inline-flex;align-items:center;font-size:.82em;color:#8a6a45;font-weight:600;padding:2px 4px}
 @media print{.zw-topic-sec .bz-card{break-inside:avoid}}
 .zw-year-meta{font-weight:800;color:#5d3410;line-height:1.7;margin:0 0 8px}
 .zw-year-sihua{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 10px}
@@ -1291,97 +1295,78 @@ body::after{content:"分析依據：嫻嫻派先看名字本身（五格尾數�
 body.export-printing::after,body:has(>#export-doc)::after,body:has(#export-back:not([hidden]))::after{content:none}
 }
 </style>
+<style>
+/* 密碼門兩把鑰匙：家人密碼六套共用記住鍵、分享密碼只記本套；未解鎖擋住內容、已解鎖不閃現密碼門 */
+html:not(.gate-open) body{overflow:hidden}
+html:not(.gate-open) .wrap{visibility:hidden}
+html.gate-open #gate{display:none}
+#gate{position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;padding:20px;background:linear-gradient(180deg,#fbeed6 0,#faf1e0 60%)}
+.gate-card{width:100%;max-width:340px;background:#fffaf0;border:1.5px solid #e6cda6;border-radius:18px;padding:28px 24px 22px;text-align:center;box-shadow:0 10px 30px rgba(122,74,33,.18)}
+.gate-card h1{margin:0 0 4px;font-size:1.6rem;letter-spacing:.06em}
+.gate-card h1 .green{color:#35703a}
+.gate-card h1 .red{color:#b83a26}
+.gate-card p{margin:0 0 16px;color:#7d6444;font-size:.92rem}
+.gate-card input{width:100%;box-sizing:border-box;text-align:center;font-size:1.35rem;letter-spacing:.35em;padding:10px 8px 10px calc(8px + .35em);border:2px solid #c9a876;border-radius:12px;background:#fffdf7;color:#3d2b1a;outline:none}
+.gate-card input:focus{border-color:#b83a26}
+.gate-card button{width:100%;margin-top:12px;padding:11px;border:none;border-radius:12px;background:#b83a26;color:#fff;font-size:1.05rem;font-weight:800;letter-spacing:.2em;cursor:pointer}
+.gate-card button:active{transform:translateY(1px)}
+.gate-err{min-height:1.4em;margin:10px 0 0!important;color:#b83a26!important;font-size:.92rem;font-weight:700}
+.gate-note{margin:6px 0 0!important;font-size:.82rem!important;color:#a08a68!important}
+#gate-lock-btn{display:none;position:fixed;right:10px;bottom:calc(10px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));z-index:9998;padding:4px 10px;min-height:0;border:1px solid #c9b299;border-radius:999px;background:rgba(255,250,240,.92);color:#7d6444;font-size:12px;cursor:pointer}
+html.gate-open #gate-lock-btn{display:block}
+@media print{#gate,#gate-lock-btn{display:none!important}html:not(.gate-open) .wrap{visibility:visible}}
+</style>
+<script>
+(function(){try{if(localStorage.getItem("xian-apps-gate-v1")==="9228d90da73a7e612b0a88642a52cfcabf49f406476a3cbd0bce8132e3232ad1"||localStorage.getItem("xian-apps-share-v1:xian-xian-suan-suan")==="acad7e1b30c2f328c137fc64b438e0cb763a4f1c68685fec1c98ee4fec3ea682")document.documentElement.classList.add("gate-open");}catch(e){}})();
+</script>
 </head>
 <body>
-<div id="xian-gate" data-html2canvas-ignore="true">
-  <form class="xian-gate-card" id="xian-gate-form" autocomplete="off">
-    <h1>嫻嫻算算</h1>
-    <p>輸入一次，這台裝置會記住</p>
-    <input id="xian-gate-input" type="password" inputmode="numeric" pattern="[0-9]*" autocomplete="off" aria-label="密碼" placeholder="密碼">
-    <button type="submit">進入</button>
-    <div class="xian-gate-err" id="xian-gate-err" role="alert"></div>
-  </form>
+<div id="gate" role="dialog" aria-modal="true" aria-label="密碼門">
+<form class="gate-card" id="gate-form">
+<h1><span class="green">嫻嫻</span><span class="red">算算</span></h1>
+<p>請輸入密碼</p>
+<input id="gate-input" type="password" inputmode="numeric" autocomplete="current-password" aria-label="密碼" autofocus>
+<button type="submit">進入</button>
+<p class="gate-err" id="gate-err" role="alert"></p>
+<p class="gate-note">輸入一次，這台裝置會記住</p>
+</form>
 </div>
-<button id="xian-gate-lock" type="button" data-html2canvas-ignore="true" aria-label="鎖定">鎖定</button>
+<button id="gate-lock-btn" type="button">鎖定</button>
 <script>
 (function(){
-  var HASH="9228d90da73a7e612b0a88642a52cfcabf49f406476a3cbd0bce8132e3232ad1";
-  var SHARE_HASH="acad7e1b30c2f328c137fc64b438e0cb763a4f1c68685fec1c98ee4fec3ea682";
-  var SHARE_KEY="xian-apps-share-v1:xian-xian-suan-suan";
-  
-function xianSha256(input){
-  var K=[0x428a2f98,0x71374491,0xb5c0fbcf,0xe9b5dba5,0x3956c25b,0x59f111f1,0x923f82a4,0xab1c5ed5,0xd807aa98,0x12835b01,0x243185be,0x550c7dc3,0x72be5d74,0x80deb1fe,0x9bdc06a7,0xc19bf174,0xe49b69c1,0xefbe4786,0x0fc19dc6,0x240ca1cc,0x2de92c6f,0x4a7484aa,0x5cb0a9dc,0x76f988da,0x983e5152,0xa831c66d,0xb00327c8,0xbf597fc7,0xc6e00bf3,0xd5a79147,0x06ca6351,0x14292967,0x27b70a85,0x2e1b2138,0x4d2c6dfc,0x53380d13,0x650a7354,0x766a0abb,0x81c2c92e,0x92722c85,0xa2bfe8a1,0xa81a664b,0xc24b8b70,0xc76c51a3,0xd192e819,0xd6990624,0xf40e3585,0x106aa070,0x19a4c116,0x1e376c08,0x2748774c,0x34b0bcb5,0x391c0cb3,0x4ed8aa4a,0x5b9cca4f,0x682e6ff3,0x748f82ee,0x78a5636f,0x84c87814,0x8cc70208,0x90befffa,0xa4506ceb,0xbef9a3f7,0xc67178f2];
-  var H=[0x6a09e667,0xbb67ae85,0x3c6ef372,0xa54ff53a,0x510e527f,0x9b05688c,0x1f83d9ab,0x5be0cd19];
-  var bytes=[];var utf8=unescape(encodeURIComponent(input));
-  for(var i=0;i<utf8.length;i++)bytes.push(utf8.charCodeAt(i)&0xff);
-  var bitLen=bytes.length*8;
-  bytes.push(0x80);
-  while(bytes.length%64!==56)bytes.push(0);
-  for(var i=7;i>=0;i--)bytes.push(Math.floor(bitLen/Math.pow(2,i*8))&0xff);
-  function rotr(x,n){return (x>>>n)|(x<<(32-n));}
-  for(var chunk=0;chunk<bytes.length;chunk+=64){
-    var w=new Array(64);
-    for(var t=0;t<16;t++)w[t]=(bytes[chunk+t*4]<<24)|(bytes[chunk+t*4+1]<<16)|(bytes[chunk+t*4+2]<<8)|bytes[chunk+t*4+3];
-    for(var t=16;t<64;t++){
-      var s0=rotr(w[t-15],7)^rotr(w[t-15],18)^(w[t-15]>>>3);
-      var s1=rotr(w[t-2],17)^rotr(w[t-2],19)^(w[t-2]>>>10);
-      w[t]=(w[t-16]+s0+w[t-7]+s1)|0;
-    }
-    var a=H[0],b=H[1],c=H[2],d=H[3],e=H[4],f=H[5],g=H[6],h=H[7];
-    for(var t=0;t<64;t++){
-      var S1=rotr(e,6)^rotr(e,11)^rotr(e,25);
-      var ch=(e&f)^(~e&g);
-      var temp1=(h+S1+ch+K[t]+w[t])|0;
-      var S0=rotr(a,2)^rotr(a,13)^rotr(a,22);
-      var maj=(a&b)^(a&c)^(b&c);
-      var temp2=(S0+maj)|0;
-      h=g;g=f;f=e;e=(d+temp1)|0;d=c;c=b;b=a;a=(temp1+temp2)|0;
-    }
-    H[0]=(H[0]+a)|0;H[1]=(H[1]+b)|0;H[2]=(H[2]+c)|0;H[3]=(H[3]+d)|0;
-    H[4]=(H[4]+e)|0;H[5]=(H[5]+f)|0;H[6]=(H[6]+g)|0;H[7]=(H[7]+h)|0;
-  }
-  return H.map(function(x){return ("00000000"+(x>>>0).toString(16)).slice(-8);}).join("");
+var HASH="9228d90da73a7e612b0a88642a52cfcabf49f406476a3cbd0bce8132e3232ad1",KEY="xian-apps-gate-v1";
+var SHARE_HASH="acad7e1b30c2f328c137fc64b438e0cb763a4f1c68685fec1c98ee4fec3ea682",SHARE_KEY="xian-apps-share-v1:xian-xian-suan-suan";
+var ALL_SHARE_KEYS=["xian-apps-share-v1:xian-xian-mei-shi","xian-apps-share-v1:mi-ke-ju","xian-apps-share-v1:rou-wan-ze-ri","xian-apps-share-v1:xian-xian-suan-suan","xian-apps-share-v1:teacher-salary","xian-apps-share-v1:psi-surgery"];
+var form=document.getElementById("gate-form"),input=document.getElementById("gate-input"),err=document.getElementById("gate-err");
+function sha256Hex(s){
+  return crypto.subtle.digest("SHA-256",new TextEncoder().encode(s)).then(function(buf){
+    return Array.prototype.map.call(new Uint8Array(buf),function(b){return ("0"+b.toString(16)).slice(-2);}).join("");
+  });
 }
-
-  function digest(prefix,value){
-    var text=prefix+value;
-    if(window.crypto&&crypto.subtle&&window.TextEncoder){
-      return crypto.subtle.digest("SHA-256",new TextEncoder().encode(text)).then(function(buf){
-        return Array.prototype.map.call(new Uint8Array(buf),function(b){return ("0"+b.toString(16)).slice(-2);}).join("");
-      }).catch(function(){return xianSha256(text);});
+form.addEventListener("submit",function(e){
+  e.preventDefault();
+  var v=input.value;
+  Promise.all([sha256Hex("xian-apps-gate-v1:"+v),sha256Hex("xian-apps-share-v1:xian-xian-suan-suan:"+v)]).then(function(hs){
+    if(hs[0]===HASH){
+      try{localStorage.setItem(KEY,HASH);}catch(ex){}
+      err.textContent="";input.value="";
+      document.documentElement.classList.add("gate-open");
+    }else if(hs[1]===SHARE_HASH){
+      try{localStorage.setItem(SHARE_KEY,SHARE_HASH);}catch(ex){}
+      err.textContent="";input.value="";
+      document.documentElement.classList.add("gate-open");
+    }else{
+      err.textContent="密碼不對，再試一次";input.value="";input.focus();
     }
-    return Promise.resolve(xianSha256(text));
-  }
-  var form=document.getElementById("xian-gate-form");
-  var input=document.getElementById("xian-gate-input");
-  var err=document.getElementById("xian-gate-err");
-  if(document.documentElement.classList.contains("xian-gate-locked")){
-    setTimeout(function(){try{input.focus();}catch(e){}},60);
-  }
-  form.addEventListener("submit",function(ev){
-    ev.preventDefault();
-    var value=input.value;
-    Promise.all([digest("xian-apps-gate-v1:",value),digest("xian-apps-share-v1:xian-xian-suan-suan:",value)]).then(function(hexes){
-      if(hexes[0]===HASH){
-        try{localStorage.setItem("xian-apps-gate-v1",HASH);}catch(e){}
-      }else if(hexes[1]===SHARE_HASH){
-        try{localStorage.setItem(SHARE_KEY,SHARE_HASH);}catch(e){}
-      }else{
-        err.textContent="密碼不對，再試一次";
-        input.value="";input.focus();
-        return;
-      }
-      document.documentElement.classList.remove("xian-gate-locked");
-      input.value="";err.textContent="";
-      window.scrollTo(0,0);
-    });
-  });
-  document.getElementById("xian-gate-lock").addEventListener("click",function(){
-    try{["xian-apps-gate-v1","xian-apps-share-v1:xian-xian-mei-shi","xian-apps-share-v1:mi-ke-ju","xian-apps-share-v1:rou-wan-ze-ri","xian-apps-share-v1:xian-xian-suan-suan","xian-apps-share-v1:teacher-salary","xian-apps-share-v1:psi-surgery"].forEach(function(k){localStorage.removeItem(k);});}catch(e){}
-    document.documentElement.classList.add("xian-gate-locked");
-    input.value="";err.textContent="";
-    setTimeout(function(){try{input.focus();}catch(e){}},60);
-  });
+  }).catch(function(){err.textContent="密碼不對，再試一次";input.value="";input.focus();});
+});
+document.getElementById("gate-lock-btn").addEventListener("click",function(){
+  try{localStorage.removeItem(KEY);ALL_SHARE_KEYS.forEach(function(k){localStorage.removeItem(k);});}catch(ex){}
+  document.documentElement.classList.remove("gate-open");
+  input.value="";err.textContent="";input.focus();
+  window.scrollTo(0,0);
+});
+if(!document.documentElement.classList.contains("gate-open"))input.focus();
 })();
 </script>
 <div class="wrap">
@@ -4096,6 +4081,18 @@ var GLOSSARY={
 "亮度平":"主星亮度普通的等級，靠同宮搭配決定表現。",
 "亮度不":"星落在不適合發揮的位置，長處不容易使出來，要靠後天環境或練習補，不是凶、也不是最弱的落陷。",
 "亮度陷":"主星最暗的等級（落陷），優點要多經營才顯現，不是沒救。",
+"入廟最亮":"主星亮度最高（入廟），好處容易發揮、底氣足。",
+"在旺地明亮":"主星亮度明亮有力（旺地），僅次於入廟，表現穩定。",
+"得地合宜":"主星落在位置合宜的地方（得地），能正常發揮。",
+"小有助力":"主星亮度小有助力（利），看環境配合，順勢比較好發揮。",
+"亮度普通":"主星亮度普通（平），靠同宮搭配決定表現。",
+"落陷最暗":"主星落在最暗的位置（陷），優點要多經營才顯現，不是沒救。",
+"偏弱":"全盤互看後力量偏弱，這方面要多經營、借順手的那邊來幫，不是沒救。",
+"偏強":"全盤互看後力量偏強，這方面比較順手，順著用省力。",
+"中上":"全盤互看後力量中上，底子不錯，順著經營就好。",
+"中等":"全盤互看後力量中等，不強不弱，靠後天安排與搭配。",
+"適合推進":"流年引動比較順，適合主動推進、把事情往前推一步。",
+"要留意卡關":"流年引動比較卡，先守穩、把話講清，再談下一步。",
 "輔星":"輔助主星的星，代表有人幫、比較順。",
 "六吉星":"左輔、右弼、文昌、文曲、天魁、天鉞，帶來幫助與貴人；幫手多也要自己拍板。",
 "煞星":"磨練力量的星：決斷、耐力、爆發力、斷捨離，用對地方是本事，過頭才提醒。",
@@ -6869,7 +6866,7 @@ function palChip(n,cls){return '<span class="zw-chip '+cls+'">'+esc(n.p.name)+"�
 var rows="";
 rows+='<div class="zw-ov-row"><span class="zw-ov-lab">🧭 命宮主軸</span>'
 +'<span class="zw-chip blue">命宮（'+esc(zwLevelLabel(mingNet.level))+'）</span>'
-+'<span class="zw-ov-note">'+esc(zwPalacePlain(z,ming))+"</span></div>";
++'<span class="zw-ov-note">'+zwMarkHTML(zwPalacePlain(z,ming))+"</span></div>";
 rows+='<div class="zw-ov-row"><span class="zw-ov-lab">💪 最強本錢</span>'
 +palChip(sorted[0],"good")+palChip(sorted[1],"good")
 +'<span class="zw-ov-note">是你最順手的地方，順著用省力</span></div>';
@@ -6895,6 +6892,48 @@ if(curPal)rows+='<div class="zw-ov-row"><span class="zw-ov-lab">⏳ 目前大限
 return '<div class="zw-overview"><p class="zw-ov-title">全盤總覽（先看白話結論，星曜依據收在下面卡片裡）</p>'
 +rows+"</div>";
 }
+/* 核心論述重點標示（五大專論四張卡＋連動說明行、全盤影響、逐宮論述、流年重點）：
+   宮名（含「官祿、福德、田宅」這類簡稱）、星名、四化、關鍵判斷詞，一律用全站既有的
+   藍字術語樣式標出（.term 藍字粗體、無底線、點了跳一句白話），跟事業專論現有標示同樣式同密度，
+   不另創配色。簡稱宮名點開看全名說明；其餘術語（主星、三方四正、得地…）照舊由全站自動標記補齊。
+   匯出時 exportCleanClone 保留 term class，預覽／HTML／列印同步藍字粗體。 */
+var ZW_MARK_RE=null,ZW_MARK_TERM={};
+function zwMarkHTML(text){
+  if(!ZW_MARK_RE){
+    var map={};
+    ZW_PALACES.concat(["身宮","流年命宮"]).forEach(function(n){map[n]=n;});
+    /* 簡稱宮名：論述裡常寫官祿、財帛、福德、田宅（不帶宮字），一樣是宮名、要標齊 */
+    [["兄弟","兄弟宮"],["夫妻","夫妻宮"],["子女","子女宮"],["財帛","財帛宮"],
+     ["疾厄","疾厄宮"],["遷移","遷移宮"],["交友","交友宮"],["官祿","官祿宮"],
+     ["田宅","田宅宮"],["福德","福德宮"],["父母","父母宮"]]
+      .forEach(function(p){map[p[0]]=p[1];});
+    [ZW_STAR_PLAIN,ZW_MINOR_PLAIN].forEach(function(tab){
+      Object.keys(tab).forEach(function(n){
+        if(n.length>1&&!{"天才":1,"天使":1,"天空":1}[n])map[n]=n;});
+    });
+    ["宮干飛化","生年四化","化祿","化權","化科","化忌","飛祿","飛忌","飛權","飛科",
+     "流祿","流權","流科","流忌"].forEach(function(n){map[n]=n;});
+    ["入廟最亮","在旺地明亮","得地合宜","小有助力","亮度普通","落陷最暗","不得地",
+     "無主星","偏弱","偏強","中上","中等","適合推進","要留意卡關"]
+      .forEach(function(n){map[n]=n;});
+    ZW_MARK_TERM=map;
+    ZW_MARK_RE=new RegExp(Object.keys(map)
+      .sort(function(a,b){return b.length-a.length;})
+      .map(function(w){
+        return w.replace(/[.*+?^${}()|[\]\\]/g,"\\$&")+(w==="太陽"?"(?![時光])":"");
+      }).join("|"),"g");
+  }
+  var s=String(text==null?"":text),out="",last=0,m;
+  ZW_MARK_RE.lastIndex=0;
+  while((m=ZW_MARK_RE.exec(s))){
+    out+=esc(s.slice(last,m.index));
+    var term=ZW_MARK_TERM[m[0]]||m[0];
+    out+='<button type="button" class="term term-auto" data-term="'+esc(term)
+      +'" aria-label="點開看'+esc(term)+'說明">'+esc(m[0])+"</button>";
+    last=m.index+m[0].length;
+  }
+  return out+esc(s.slice(last));
+}
 var ZW_IMPACT_CAT=[["全盤影響","全盤","c-all"],["錢財影響","錢財","c-money"],
 ["感情影響","感情","c-love"],["事業影響","事業","c-work"],
 ["健康作息影響","健康","c-health"],["目前階段影響","目前大限","c-now"],
@@ -6909,7 +6948,7 @@ var pre=ZW_IMPACT_CAT[j][0]+"：";
 if(t.indexOf(pre)===0){cat=[ZW_IMPACT_CAT[j][1],ZW_IMPACT_CAT[j][2]];body=t.slice(pre.length);break;}
 }
 return '<div class="zw-impact-item'+(i%2?" alt":"")+'"><span class="zw-cat '+cat[1]+'">'
-+cat[0]+"</span>"+esc(body)+"</div>";
++cat[0]+"</span>"+zwMarkHTML(body)+"</div>";
 }).join("")+"</div></div>";
 }
 function zwTopicParasHTML(text){
@@ -6924,9 +6963,9 @@ x=x.trim();if(x)parts.push(x+(i<arr.length-1?"；":""));
 });
 }else parts.push(sent);
 });
-if(parts.length<=2)return "<p>"+esc(parts.join(""))+"</p>";
+if(parts.length<=2)return "<p>"+zwMarkHTML(parts.join(""))+"</p>";
 return '<ul class="zw-topic-list">'
-+parts.map(function(x){return "<li>"+esc(x)+"</li>";}).join("")+"</ul>";
++parts.map(function(x){return "<li>"+zwMarkHTML(x)+"</li>";}).join("")+"</ul>";
 }
 function zwTopicBodyHTML(body){
 var segs=String(body).split(/【([^】]+)】/);
@@ -6965,9 +7004,9 @@ var html='<div class="zw-pal-card'+(i%2?" alt":"")+'">'
 +'<span class="zw-lv '+lvCls+'">'+esc(zwLevelLabel(n.level))+"</span>"
 +(p.isShen?'<span class="zw-shen">身宮在這</span>':"")
 +'<span class="zw-pal-age">大限 '+esc(ziweiPalaceYears(z,p))+"（虛歲"+p.ageFrom+"–"+p.ageTo+"歲）</span></div>"
-+'<p class="zw-pal-plain">'+esc(zwPalacePlain(z,p))+"</p>"
++'<p class="zw-pal-plain">'+zwMarkHTML(zwPalacePlain(z,p))+"</p>"
 +'<p class="zw-pal-tip'+(n.total>=ZW_LV.mid?" good":"")
-+'"><span class="zw-tip-lab">💡 建議：</span>'+esc(zwPalaceAdvice(z,p))+"</p>"
++'"><span class="zw-tip-lab">💡 建議：</span>'+zwMarkHTML(zwPalaceAdvice(z,p))+"</p>"
 +'<details class="zw-fold"><summary>▸ 查看星曜與飛化依據</summary>';
 [["主星","r-main"],["亮度","r-main"],["吉星","r-aux"],["煞星","r-sha"],["空亡提醒","r-void"],
 ["助力小星","r-plus"],["提醒小星","r-minus"],["性情小星","r-plus"]].forEach(function(r){
@@ -7107,9 +7146,9 @@ var cls=["good","blue","void","ji"][i];
 return '<span class="zw-chip '+cls+'">'+esc(s.label)+" "+esc(s.star)+"落本命"+esc(s.palace.name)+"</span>";
 }).join("")+"</div>";
 html+='<div class="zw-year-points">'
-+'<div class="zw-year-point"><span class="zw-cat c-now">'+prefix+"主軸</span>"+esc(focus)+"</div>"
-+'<div class="zw-year-point alt"><span class="zw-cat c-sihua">'+prefix+"好處與機會</span>"+esc(chance)+"</div>"
-+'<div class="zw-year-point"><span class="zw-cat c-warn">'+prefix+"留意與破局</span>"+esc(caution)+"</div>"
++'<div class="zw-year-point"><span class="zw-cat c-now">'+prefix+"主軸</span>"+zwMarkHTML(focus)+"</div>"
++'<div class="zw-year-point alt"><span class="zw-cat c-sihua">'+prefix+"好處與機會</span>"+zwMarkHTML(chance)+"</div>"
++'<div class="zw-year-point"><span class="zw-cat c-warn">'+prefix+"留意與破局</span>"+zwMarkHTML(caution)+"</div>"
 +"</div>";
 html+='<details class="zw-fold zw-year-fold"><summary>▸ 查看流年星曜依據</summary><div class="zw-year-detail">'
 +"<p><b>流年命宮三方四正：</b>"+esc([relText(p,"流年命宮疊"),relText(rel.trine[0],"三方"),
@@ -7255,9 +7294,16 @@ lines.push(y+"年（"+gz+"）：流年四化無明顯引動相關宮位（流祿
 }
 });
 var verdict="";
-if(push.length)verdict+="近3年裡，"+push.join("、")+"年比較適合推進；";
-if(caution.length)verdict+=caution.join("、")+"年要留意卡關，先守穩再談下一步。";
-if(!push.length&&!caution.length)verdict+="近3年沒有特別強的引動，照自己的節奏穩穩經營，不必等年份才行動。";
+/* 結尾標點照分支收：只有推進或只有留意＝單段句號收尾；兩者都有＝分號連接、句號收尾；
+   兩者都沒有＝整句句號收尾。不留「；」結尾。 */
+if(push.length&&caution.length)
+verdict="近3年裡，"+push.join("、")+"年比較適合推進；"+caution.join("、")+"年要留意卡關，先守穩再談下一步。";
+else if(push.length)
+verdict="近3年裡，"+push.join("、")+"年比較適合推進。";
+else if(caution.length)
+verdict="近3年裡，"+caution.join("、")+"年要留意卡關，先守穩再談下一步。";
+else
+verdict="近3年沒有特別強的引動，照自己的節奏穩穩經營，不必等年份才行動。";
 return lines.join("")+verdict;
 }
 function zwTCompare(a,b,aLabel,bLabel,strongText,weakText,evenText){
@@ -7497,9 +7543,9 @@ function zwTopicCardsHTML(cards){
 return '<div class="bz-lunshu-cards">'+cards.map(function(c,i){
 var html='<div class="bz-card'+(i%2?" alt":"")+'"><div class="bz-card-top">'
 +'<span class="bz-tag t'+(i%4)+'">'+(i+1)+"｜"+esc(c.t)+"</span></div>";
-if(c.paras)html+=c.paras.map(function(p){return "<p>"+esc(p)+"</p>";}).join("");
+if(c.paras)html+=c.paras.map(function(p){return "<p>"+zwMarkHTML(p)+"</p>";}).join("");
 if(c.list)html+='<ol class="zw-topic-advice">'
-+c.list.map(function(x){return "<li>"+esc(x)+"</li>";}).join("")+"</ol>";
++c.list.map(function(x){return "<li>"+zwMarkHTML(x)+"</li>";}).join("")+"</ol>";
 return html+bzBasisHTML(c.b)+"</div>";
 }).join("")+"</div>";
 }
@@ -7515,7 +7561,7 @@ function zwTopicSectionsHTML(z){
 return ZW_TOPICS.map(function(t){
 return '<section class="zw-topic-sec" data-zw-part="topic-'+t.key+'" data-zw-topic-sec="'+t.key
 +'" hidden aria-label="'+esc(t.label)+'專論"><p class="zw-topic-head">'+esc(t.label)+"專論</p>"
-+'<p class="zw-topic-intro">'+esc(t.intro)+"</p>"
++'<p class="zw-topic-intro">'+zwMarkHTML(t.intro)+"</p>"
 +zwTopicCardsHTML(t.build(z))+"</section>";
 }).join("");
 }
@@ -7607,6 +7653,9 @@ html+='<div class="zwcell'+(p.isMing?" ming":"")+(zhi===liunian(zwYear).z?" has-
   html+="</div>";
   $("out-zw").innerHTML=html;
 zwShowPalace(z,z.mingZhi);
+/* 術語藍字同步標齊（五大專論含隱藏中的、全盤影響、逐宮、流年都一樣）：
+   不等 MutationObserver 的 rAF 排隊，避免先點開的專論整段黑字、後點的才有藍字 */
+wrapTermsIn($("out-zw"));
 var zwOut=$("out-zw");
 if(zwOut&&!zwOut.dataset.zwWired){
 zwOut.dataset.zwWired="1";
@@ -7624,6 +7673,7 @@ var defView=$("zw-default-view");
 if(defView)defView.hidden=(tk!=="all");
 zwOut.querySelectorAll("[data-zw-topic-sec]").forEach(function(sec){
 sec.hidden=(sec.getAttribute("data-zw-topic-sec")!==tk);
+if(!sec.hidden)wrapTermsIn(sec); /* 點開的專論當場標齊藍字，不等自動標記排隊 */
 });
 return;
 }
@@ -7636,7 +7686,7 @@ btn.classList.toggle("on",on);
 btn.setAttribute("aria-pressed",on?"true":"false");
 });
 var yearBody=$("zw-year-body");
-if(yearBody)yearBody.innerHTML=zwYearBodyHTML(lastZiwei,y);
+if(yearBody){yearBody.innerHTML=zwYearBodyHTML(lastZiwei,y);wrapTermsIn(yearBody);}
 zwYearSyncTag(y);
 return;
 }
@@ -13646,12 +13696,13 @@ function exportSlimZw(clone){
      拿掉操作提示與命盤下方單宮重複條列（上方全盤論述已列十二宮）；
      十二神改「長生：長生｜博士：博士」寫法，不會黏成「長生長生博士博士」。 */
   clone.querySelectorAll(".zw-detail,.zw-howto,.zw-center-hint,.zw-op-hint").forEach(function(el){el.remove();});
-  /* 主題專論匯出預設：全盤總覽與論述＋命盤圖先顯示，五個專論先隱藏，
-     由匯出預覽的子勾選開關（可只勾命盤圖＋單一專論，也可勾多個專論）；
+  /* 主題專論匯出預設：全盤總覽與論述＋命盤圖＋五個專論先全顯示；
+     五專論都沒勾＝五項全出，有勾 1 個以上＝只出勾選的（exportApplyZwTopics 依勾選狀態開關，
+     可只勾命盤圖＋單一專論，也可勾多個專論）。紫微整段沒勾進匯出時整段不顯示，不硬塞專論。
      操作膠囊列是 export-hide，已在 exportCleanClone 拿掉，不進匯出文件 */
   clone.querySelectorAll("[data-zw-part]").forEach(function(el){
     el.removeAttribute("hidden");
-    el.style.display=/^topic-/.test(el.getAttribute("data-zw-part")||"")?"none":"";
+    el.style.display="";
   });
   var rings=Array.prototype.slice.call(clone.querySelectorAll(".zwring"));
   rings.forEach(function(chip){
@@ -13796,7 +13847,12 @@ if(/zwcell/.test(cls)){
       btn.parentNode.replaceChild(rsp,btn);return;
     }
     if(/term|zwstar|pn-btn/.test(cls)){
-      var sp=document.createElement("span");sp.className=/zwring/.test(cls)?"zwring":"";sp.innerHTML=btn.innerHTML;
+      /* 術語藍字重點標示保留 class 進匯出複本（預覽／HTML／列印同步藍字粗體），
+         只拿掉可點身分（span 無 data-term）；星曜膠囊的框線樣式不帶進匯出 */
+      var sp=document.createElement("span");
+      sp.className=cls.split(/\s+/).filter(function(c){
+        return /^(term|term-auto|zwring)$/.test(c);}).join(" ");
+      sp.innerHTML=btn.innerHTML;
       btn.parentNode.replaceChild(sp,btn);return;
     }
     if(!txt||actionRe.test(txt)){btn.remove();return;}
@@ -13856,6 +13912,24 @@ function exportPersonLabel(secId){
   var person=exportPersonId(secId);
   return person?person.split("x").join(" × "):"未填姓名";
 }
+/* 五大專論匯出開關：五個專論子勾選都沒勾＝五項全出；有勾 1 個以上＝只出勾選的。
+   只開關專論段落本身，紫微整段是否進匯出仍由紫微主勾選決定（整段沒勾就不硬塞專論）；
+   全盤總覽與命盤圖勾選邏輯不變。預覽、HTML 下載、列印 PDF 共用同一份顯示狀態。 */
+function exportApplyZwTopics(){
+  var checks=$("export-checks"),doc=$("export-doc");
+  if(!checks||!doc)return;
+  var topicBoxes=Array.prototype.slice.call(
+    checks.querySelectorAll('input[data-zw-part-check^="topic-"]'));
+  if(!topicBoxes.length)return;
+  var sec=doc.querySelector('[data-sec="out-zw"]');
+  if(!sec)return;
+  var anyChecked=topicBoxes.some(function(b){return b.checked;});
+  topicBoxes.forEach(function(b){
+    var show=!anyChecked||b.checked;
+    sec.querySelectorAll('[data-zw-part="'+b.getAttribute("data-zw-part-check")+'"]')
+      .forEach(function(el){el.style.display=show?"":"none";});
+  });
+}
 /* onlySecId 有值＝按該分頁結果標題列的「匯出／列印本頁」，只匯出那一段，
    絕不把其他分頁不同人的資料拉進來；沒值＝右上角全局匯出，
    預設只勾目前正在看的分頁，不自動全選，避免不同人混在一起。 */
@@ -13868,6 +13942,8 @@ function exportOpenPreview(onlySecId){
       :"還沒有分析結果：先在任一分頁算一次，再按匯出。";
     return;
   }
+  /* 匯出前先把來源段落術語藍字同步標齊，複本才不會有整段黑字漏標 */
+  found.forEach(function(s){wrapTermsIn($(s.id));});
   var currentId=exportCurrentSecId();
   var defaultChecked=onlySecId?onlySecId
     :(found.some(function(x){return x.id===currentId;})?currentId:"");
@@ -13917,8 +13993,8 @@ function exportOpenPreview(onlySecId){
     lab.appendChild(cb);
     lab.appendChild(document.createTextNode(s.label+"（"+exportPersonLabel(s.id)+"）"));
     checks.appendChild(lab);
-    /* 紫微子勾選：全盤總覽與論述／命盤圖預設勾，五個主題專論自己勾，
-       可只勾命盤圖＋單一專論印精簡版，也可勾多個專論；未勾的專論不印 */
+    /* 紫微子勾選：全盤總覽與論述／命盤圖預設勾；五個主題專論都沒勾＝五項全出，
+       有勾 1 個以上＝只印勾選的專論（可只勾命盤圖＋單一專論，也可勾多個） */
     if(s.id==="out-zw"){
       var zwParts=[{part:"main",label:"紫微・全盤總覽與論述",checked:true},
         {part:"grid",label:"紫微・命盤圖",checked:true}]
@@ -13933,9 +14009,14 @@ function exportOpenPreview(onlySecId){
         scb.addEventListener("change",function(){
           var sec=doc.querySelector('[data-sec="out-zw"]');
           if(sec){
-            sec.querySelectorAll('[data-zw-part="'+wp.part+'"]').forEach(function(el){
-              el.style.display=scb.checked?"":"none";
-            });
+            if(/^topic-/.test(wp.part)){
+              /* 專論照「未勾全出、有勾只出勾選」整組重算，不單獨開關這一個 */
+              exportApplyZwTopics();
+            }else{
+              sec.querySelectorAll('[data-zw-part="'+wp.part+'"]').forEach(function(el){
+                el.style.display=scb.checked?"":"none";
+              });
+            }
             if(scb.checked){cb.checked=true;sec.style.display="";}
           }
           exportUpdateCount();
@@ -13944,8 +14025,14 @@ function exportOpenPreview(onlySecId){
         slab.appendChild(document.createTextNode(wp.label));
         checks.appendChild(slab);
       });
+      /* 操作提示只放在勾選列（匯出工具列），不進匯出文件／HTML／PDF */
+      var topicHint=document.createElement("span");
+      topicHint.className="zw-export-topic-hint";
+      topicHint.textContent="未勾選＝五項全出；有勾選＝只印勾選項目";
+      checks.appendChild(topicHint);
     }
   });
+  exportApplyZwTopics(); /* 剛開啟時五專論都沒勾，先照規則五項全出 */
   $("export-found").textContent=onlySecId
     ?"只匯出本頁這一段（"+found[0].label+"・"+exportPersonLabel(found[0].id)
       +"），不會混到其他分頁；列印時選「另存為 PDF」。"
@@ -14445,6 +14532,6 @@ function init(){
 }
 if(typeof document!=="undefined"&&document.getElementById("form-bz"))init();
 </script>
-<!-- standalone123 -->
+<!-- standalone124 -->
 </body>
 </html>
