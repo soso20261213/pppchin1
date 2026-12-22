@@ -1384,7 +1384,7 @@ html.gate-open #gate-lock-btn{display:block}
 <script>
 (function(){try{if(localStorage.getItem("xian-apps-gate-v1")==="9228d90da73a7e612b0a88642a52cfcabf49f406476a3cbd0bce8132e3232ad1"||localStorage.getItem("xian-apps-share-v1:xian-xian-suan-suan")==="acad7e1b30c2f328c137fc64b438e0cb763a4f1c68685fec1c98ee4fec3ea682")document.documentElement.classList.add("gate-open");}catch(e){}})();
 </script>
-<meta name="app-version" content="v3">
+<meta name="app-version" content="v6">
 </head>
 <body>
 <div id="gate" role="dialog" aria-modal="true" aria-label="密碼門">
@@ -1601,7 +1601,7 @@ if(!document.documentElement.classList.contains("gate-open"))input.focus();
 <li>年柱預設以立春交節時刻換年；八字排盤與雙人合盤輸入區的「生肖／年柱換年」可改選「農曆過年」，改以農曆正月初一換年（月干五虎遁與大運順逆同步照新年干算），結果頁會標註「※ 採農曆過年換年」。月柱一律以十二個「節」的交節時刻換月，不依農曆月份。</li>
 <li>節氣交節時刻用天文太陽黃經計算，誤差約數分鐘。出生時間若在交節前後 10 分鐘內，建議再對照通書確認。</li>
 <li>23:00 起算隔日子時：日柱進到下一日，時干依新日柱推算。紫微斗數同樣 23:00 換日。</li>
-<li>國曆／農曆換算（1900–2050，含閏月）使用瀏覽器內建的中國曆法資料庫，離線可算。</li>
+<li>國曆／農曆換算（1900–2050，含閏月）使用本站內建農曆表（已逐日核對），每台手機電腦算出來都一樣，離線可算。</li>
 <li>出生地時區以標準時間為準；歷史上的夏令時間沒有自動處理——若出生當地當年實施夏令時間，請自行把時間減 1 小時再輸入。</li>
 <li>真太陽時校正＝經度差（每度 4 分鐘）＋均時差，是選項，預設不開啟。</li>
 <li>排盤（曆法計算）和解讀（傳統命理參考）是兩回事：四柱只要出生時間正確就能核對；解讀是依傳統規則整理的白話參考，不是定論。醫療、法律、投資等重要決定請聽專業人士意見。</li>
@@ -1700,26 +1700,18 @@ function branchRelations(a,b){
   return out;
 }
 /* ============ 曆法 ============ */
-var lunarFmt=null;
-/* 有些手機瀏覽器不支援中國曆法時不會報錯、會悄悄退回國曆格式，
-   解析不到農曆年月就整盤跳「農曆換算失敗」；先確認曆法真的是 chinese，
-   不是就改用下方內建農曆表換算，不靠裝置。 */
-try{
-  lunarFmt=new Intl.DateTimeFormat("zh-TW-u-ca-chinese",{year:"numeric",month:"long",day:"numeric",timeZone:"UTC"});
-  if(lunarFmt.resolvedOptions().calendar!=="chinese")lunarFmt=null;
-}catch(e){lunarFmt=null;}
-var LUNAR_MONTH_NAME={"正月":1,"二月":2,"三月":3,"四月":4,"五月":5,"六月":6,"七月":7,"八月":8,"九月":9,"十月":10,"冬月":11,"十一月":11,"臘月":12,"腊月":12,"十二月":12};
 /* 內建農曆表（1899–2051 農曆年）：每筆編碼閏月月份、閏月大小、十二個月大小，
    錨點農曆1899年正月初一＝國曆1899-02-10。裝置曆法不可用或格式對不上時用這張表，
-   已逐日對照瀏覽器中國曆法 1900–2050 全數一致。 */
-var LUNAR_INFO=[88736,96840,59968,119968,91461,51552,86880,87252,44352,92960,95554,59968,111782,91296,84320,84341,21920,44384,46643,111904,119383,119360,107680,106934,84672,22208,88756,55936,120096,125250,119360,54470,42336,84704,76501,92992,55936,60467,59680,90743,86624,42336,41846,87456,44352,111796,95360,92448,108898,86688,87463,42688,87456,88405,112192,111744,119859,108864,45736,86752,43712,44710,88736,55872,60068,119968,51520,51683,86880,88903,44352,93472,95813,92736,91296,91492,84320,87400,21920,44448,46390,111904,111168,119460,107680,117162,84672,22208,22199,55968,120096,125509,119360,107712,42435,84704,88776,27456,55968,60709,59680,53856,86884,42336,84832,87490,44352,113319,95360,92448,109157,86688,42400,42916,87712,95561,47680,111776,119126,117056,103072,86980,43712,87712,88898,55872,60582,124064,51520,51941,38240,43872,44483,93472,125515,92736,91296,106870,84320,38240,22373,46496,93504,111938,111168,119975,107680,84640,84405,38592,46752,55891,121120];
+   一律用這張表、不用瀏覽器內建的中國曆法：瀏覽器那套在 1917、1922、1954、1955、1987、1999、
+   2012、2018、2027、2030 年有閏月放錯或差一天。本表已逐日對照 Windows 農曆 1901–2051 全數一致。 */
+var LUNAR_INFO=[88736,96840,59968,119968,91461,51552,86880,87252,44352,92960,95554,59968,111782,91296,84320,84341,21920,44384,46754,111904,119383,119360,107680,107941,84672,22208,88756,55936,120096,125250,119360,54470,42336,84704,76501,92992,55936,60467,59680,90743,86624,42336,41846,87456,44352,111796,95360,92448,108898,86688,87463,42688,87456,88405,46656,111776,119891,108864,45736,86752,43712,44710,88736,55872,60068,119968,51520,51683,86880,88903,44352,93472,95813,92736,91296,91492,84320,87400,21920,44448,46390,111904,111168,119460,107680,117162,84672,22208,24230,55968,120096,125509,119360,107712,42435,84704,88776,27456,55968,93477,59680,53856,86884,42336,84832,87490,44352,113319,95360,92448,109157,86688,42400,43940,87712,95561,47680,111776,119126,108864,103072,86980,43712,87712,88898,55872,60582,58528,51552,51941,103776,43840,44483,93472,125515,92736,91296,106870,84320,38240,22373,46496,93504,111938,111168,119975,107680,84640,84405,38592,46752,55891,121120];
 function lunarInfoMonthDays(code,m){return (code>>(4+m))&1?30:29;}
 function lunarInfoYearDays(code){
   var s=0;for(var m=1;m<=12;m++)s+=lunarInfoMonthDays(code,m);
   if(code&15)s+=((code>>4)&1)?30:29;
   return s;
 }
-function solarToLunarFallback(y,m,d){
+function solarToLunar(y,m,d){
   var off=Math.round(Date.UTC(y,m-1,d)/864e5)+25892;
   if(off<0)return null;
   var Y=1899;
@@ -1741,21 +1733,6 @@ function solarToLunarFallback(y,m,d){
     }
   }
   return null;
-}
-function solarToLunar(y,m,d){
-  if(lunarFmt){
-    try{
-      var parts=lunarFmt.formatToParts(new Date(Date.UTC(y,m-1,d,12)));
-      var ly=null,lm=null,ld=null,leap=false;
-      parts.forEach(function(p){
-        if(p.type==="relatedYear")ly=parseInt(p.value,10);
-        if(p.type==="month"){var v=p.value;if(v.charAt(0)==="閏"||v.charAt(0)==="闰"){leap=true;v=v.slice(1);}lm=LUNAR_MONTH_NAME[v];}
-        if(p.type==="day")ld=parseInt(p.value,10);
-      });
-      if(ly!==null&&lm&&ld)return {y:ly,m:lm,d:ld,leap:leap};
-    }catch(e){}
-  }
-  return solarToLunarFallback(y,m,d);
 }
 function lunarToSolar(ly,lm,ld,leap){
   /* 在該農曆年可能對應的國曆範圍內逐日找 */
@@ -1968,7 +1945,7 @@ function calcBazi(b){
       var idx=((mIdx+(forward?k:-k))%60+60)%60;
       var ageFrom=startYearsFloat+(k-1)*10,ageTo=ageFrom+10;
       steps.push({g:idx%10,z:idx%12,ageFrom:ageFrom,ageTo:ageTo,
-        yearFrom:Math.floor(b.solar.y+ageFrom),yearTo:Math.floor(b.solar.y+ageTo),
+        yearFrom:startDate.getUTCFullYear()+(k-1)*10,yearTo:startDate.getUTCFullYear()+k*10, /* 跟起運日期同一年起算 */
         cur:ageNow>=ageFrom&&ageNow<ageTo});
     }
     dayun={forward:forward,targetJie:targetJie,diffDays:diffDays,
@@ -5540,7 +5517,114 @@ if(typeof document!=="undefined"){
   });
 }
 /* ---- 已算紀錄管理頁：列出全部，可編輯、刪除、選盤直接排 ---- */
-var peopleEditingId=null,peopleDeletingId=null,peopleAdding=false;
+var peopleEditingId=null,peopleDeletingId=null,peopleAdding=false,peopleDelFailId=null;
+/* ---- 匯入備份：先問合併或取代，寫到一半失敗就整個還原 ---- */
+function readArrayKey(k){try{var v=JSON.parse(localStorage.getItem(k)||"[]");return Array.isArray(v)?v:[];}catch(e){return [];}}
+function writeKeysOrRollback(map){
+  var keys=Object.keys(map),before={};
+  try{
+    keys.forEach(function(k){before[k]=localStorage.getItem(k);});
+    keys.forEach(function(k){localStorage.setItem(k,JSON.stringify(map[k]));});
+    return true;
+  }catch(e){
+    keys.forEach(function(k){try{localStorage.removeItem(k);}catch(e2){}});
+    keys.forEach(function(k){try{if(before[k]!=null)localStorage.setItem(k,before[k]);}catch(e2){}});
+    return false;
+  }
+}
+function parseBackup(text){
+  var d=JSON.parse(text);
+  if(!d||typeof d!=="object"||(!Array.isArray(d.people)&&!Array.isArray(d.mpSaved)&&!Array.isArray(d.oldSaved)))return null;
+  var out={};
+  if(Array.isArray(d.people))out.people=d.people.filter(function(p){return p&&typeof p==="object"&&!Array.isArray(p);})
+    .map(normalizePerson).filter(function(p){return p.name||personHasBirth(p);});
+  if(Array.isArray(d.mpSaved))out.mpSaved=mpNormalizeRecords(d.mpSaved.filter(function(r){
+    return r&&r.owner&&Array.isArray(r.others)&&r.others.every(function(o){return !!o;});})).list;
+  if(Array.isArray(d.oldSaved))out.oldSaved=d.oldSaved.filter(function(r){return !!r;});
+  if(!((out.people||[]).length+(out.mpSaved||[]).length+(out.oldSaved||[]).length))return null;
+  return out;
+}
+/* 合併：現有紀錄一筆都不改，只加進備份裡「現在沒有」的 */
+function mergeBackup(bk){
+  var map={},added=0,skipped=0,mpAdded=0;
+  if(bk.people){
+    var list=migratePeople(),ids={};
+    list.forEach(function(p){ids[p.id]=1;});
+    bk.people.forEach(function(p){
+      var have=list.some(function(c){
+        return personSig(c)===personSig(p)||(personSameRecord(c,p)
+          &&(!p.name||c.name)&&(!p.gender||c.gender)&&(!personHasBirth(p)||personHasBirth(c))
+          &&(p.hh==null||c.hh!=null));});
+      if(have){skipped++;return;}
+      if(ids[p.id])p=normalizePerson(Object.assign({},p,{id:""}));
+      ids[p.id]=1;list.push(p);added++;
+    });
+    map[PEOPLE_KEY]=list;
+  }
+  if(bk.mpSaved){
+    var recs=mpLoadRecords(),sigs={};
+    recs.forEach(function(r){try{sigs[mpRecordSig(r)]=1;}catch(e){}});
+    bk.mpSaved.forEach(function(r){
+      var s=mpRecordSig(r);if(sigs[s])return;
+      sigs[s]=1;recs.push(r);mpAdded++;
+    });
+    map[MP_LS_KEY]=recs;
+  }
+  if(bk.oldSaved){
+    var olds=readArrayKey(OLD_SAVED_KEY),seen={};
+    olds.forEach(function(r){seen[JSON.stringify(r)]=1;});
+    bk.oldSaved.forEach(function(r){var s=JSON.stringify(r);if(!seen[s]){seen[s]=1;olds.push(r);}});
+    map[OLD_SAVED_KEY]=olds;
+  }
+  return {map:map,added:added,skipped:skipped,mpAdded:mpAdded};
+}
+function peopleJsonMsg(text,bad){
+  var jm=$("people-json-msg");if(!jm)return;
+  jm.textContent=text;jm.style.color=bad?"#b3261e":"#1b5e3c";
+}
+function askImport(bk){
+  var box=$("people-import-choice");if(!box)return;
+  var np=(bk.people||[]).length,nm=(bk.mpSaved||[]).length;
+  var cp=migratePeople().length,cm=mpLoadRecords().length;
+  var bits=[];
+  if(bk.people)bits.push("已算紀錄 "+cp+" 筆換成 "+np+" 筆");
+  if(bk.mpSaved)bits.push("神豬紀錄 "+cm+" 筆換成 "+nm+" 筆");
+  function finish(map,okText){
+    box.innerHTML="";
+    var ok=writeKeysOrRollback(map);
+    if(ok){peopleAdding=false;peopleEditingId=null;peopleDeletingId=null;}
+    renderPeople();renderMpSaved();
+    peopleJsonMsg(ok?okText:"✗ 匯入失敗：這台裝置存不下（空間滿了或無痕模式），原本的紀錄沒有變動。",!ok);
+  }
+  function run(replace){
+    if(replace){
+      var map={};
+      if(bk.people)map[PEOPLE_KEY]=bk.people;
+      if(bk.mpSaved)map[MP_LS_KEY]=bk.mpSaved;
+      if(bk.oldSaved)map[OLD_SAVED_KEY]=bk.oldSaved;
+      finish(map,"✓ 已用備份取代："+(bk.people?np+" 筆已算紀錄":"")+(bk.people&&bk.mpSaved?"＋":"")+(bk.mpSaved?nm+" 筆神豬紀錄":"")+"。");
+    }else{
+      var r=mergeBackup(bk);
+      finish(r.map,"✓ 合併完成：新增 "+r.added+" 筆已算紀錄"+(r.mpAdded?"＋"+r.mpAdded+" 筆神豬紀錄":"")
+        +(r.skipped?"，"+r.skipped+" 筆本來就有、沒有重複加":"")+"。");
+    }
+  }
+  if(!cp&&!cm){run(false);return;}
+  box.innerHTML='<div class="card" style="margin:8px 0;border:2px solid #c9862b"><p style="margin:0 0 6px"><b>備份檔裡有 '
+    +np+" 筆已算紀錄"+(nm?"、"+nm+" 筆神豬紀錄":"")+"，要怎麼匯入？</b></p>"
+    +'<p class="note" style="margin:0 0 4px"><b>合併</b>：現在的都留著，只加進沒有的。</p>'
+    +'<p class="note" style="margin:0 0 8px"><b>全部取代</b>：'+(bits.join("、")||"換成備份檔的內容")+"，現在的會不見。</p>"
+    +'<div class="flexbtns"><button type="button" class="btn" data-imp="merge">合併（建議）</button>'
+    +'<button type="button" class="btn2" data-imp="replace" style="color:#b3261e;border-color:#e0a08a">全部取代</button>'
+    +'<button type="button" class="btn2" data-imp="cancel">取消</button></div></div>';
+  box.querySelectorAll("[data-imp]").forEach(function(btn){
+    btn.addEventListener("click",function(){
+      var w=btn.getAttribute("data-imp");
+      if(w==="cancel"){box.innerHTML="";peopleJsonMsg("已取消匯入，紀錄沒有變動。");return;}
+      run(w==="replace");
+    });
+  });
+}
 function personEditHTML(person){
   var isNew=!person;
   var p=person||normalizePerson({});
@@ -5591,7 +5675,7 @@ function renderPeople(){
     +'<button class="btn2" type="button" id="people-export-json" style="background:#1b5e3c;color:#fff;border-color:#1b5e3c">📤 匯出全部 JSON</button>'
     +'<label class="btn2" style="display:inline-flex;align-items:center;cursor:pointer;margin:0">📥 匯入 JSON<input type="file" id="people-import-json" accept=".json,application/json" style="display:none"></label>'
     +'<span id="people-json-msg" class="note" role="status" style="font-weight:700;color:#1b5e3c"></span>'
-    +'<span class="note">分析成功會自動存進來；點一位選要去哪個盤，直接帶入排，編輯可補姓名、生辰、性別、生肖。</span></div>';
+    +'<span class="note">分析成功會自動存進來；點一位選要去哪個盤，直接帶入排，編輯可補姓名、生辰、性別、生肖。</span></div><div id="people-import-choice"></div>';
   if(peopleAdding)html+=personEditHTML(null);
   if(!list.length&&!peopleAdding)
     html+='<p class="note">尚無已算紀錄。去任一分頁分析一次，結果出來就會自動存進來，'
@@ -5614,7 +5698,8 @@ function renderPeople(){
       +'<button class="btn2" type="button" data-people-go="xianxian" data-id="'+esc(p.id)+'">神豬鑑定</button>'
       +'<button class="btn2" type="button" data-people-edit-btn="'+esc(p.id)+'">編輯</button>'
       +'<button class="btn2 people-del" type="button" data-people-del="'+esc(p.id)+'">'
-      +(peopleDeletingId===p.id?"確定刪除？再按一次":"刪除")+"</button></div>";
+      +(peopleDeletingId===p.id?"確定刪除？再按一次":"刪除")+"</button></div>"
+      +(peopleDelFailId===p.id?'<p class="err" role="alert">刪除失敗：這台裝置的瀏覽器不讓存，這筆還在。請關掉 App 重開再試。</p>':"");
     if(peopleEditingId===p.id)h+=personEditHTML(p);
     return h+"</div>";
   }).join("");
@@ -5650,22 +5735,12 @@ function wirePeopleList(box){
     var file=e.target.files&&e.target.files[0];if(!file)return;
     var reader=new FileReader();
     reader.onload=function(){
-      var msgText="";
-      try{
-        var d=JSON.parse(String(reader.result||""));
-        if(!d||typeof d!=="object"||(!Array.isArray(d.people)&&!Array.isArray(d.mpSaved)&&!Array.isArray(d.oldSaved))){
-          msgText="✗ 這不是有效的嫻嫻算算 JSON 備份檔。";
-        }else{
-          if(Array.isArray(d.people))localStorage.setItem(PEOPLE_KEY,JSON.stringify(d.people));
-          if(Array.isArray(d.mpSaved))localStorage.setItem(MP_LS_KEY,JSON.stringify(d.mpSaved));
-          if(Array.isArray(d.oldSaved))localStorage.setItem(OLD_SAVED_KEY,JSON.stringify(d.oldSaved));
-          if(typeof mpRenderSaved==="function")try{mpRenderSaved();}catch(err){}
-          msgText="✓ 已成功匯入 "+((Array.isArray(d.people)?d.people.length:0))+" 筆已算紀錄"+((Array.isArray(d.mpSaved)&&d.mpSaved.length)?"＋"+d.mpSaved.length+" 筆神豬紀錄":"")+"！";
-        }
-      }catch(ex){msgText="✗ 讀取 JSON 檔失敗，請確認檔案格式。";}
+      var bk=null,readable=true;
+      try{bk=parseBackup(String(reader.result||""));}catch(ex){readable=false;}
       e.target.value="";
-      renderPeople();
-      var jm=$("people-json-msg");if(jm)jm.textContent=msgText;
+      var old=$("people-import-choice");if(old)old.innerHTML="";
+      if(!bk){peopleJsonMsg(readable?"✗ 這不是有效的嫻嫻算算 JSON 備份檔，或裡面沒有紀錄。":"✗ 讀取 JSON 檔失敗，請確認檔案格式。",true);return;}
+      peopleJsonMsg("");askImport(bk);
     };
     reader.readAsText(file,"utf-8");
   });
@@ -5686,8 +5761,9 @@ function wirePeopleList(box){
   box.querySelectorAll("[data-people-del]").forEach(function(btn){
     btn.addEventListener("click",function(){
       var id=btn.getAttribute("data-people-del");
+      peopleDelFailId=null;
       if(peopleDeletingId!==id){peopleDeletingId=id;renderPeople();return;}
-      storePeople(migratePeople().filter(function(p){return p.id!==id;}));
+      if(!storePeople(migratePeople().filter(function(p){return p.id!==id;})))peopleDelFailId=id;
       peopleDeletingId=null;peopleEditingId=null;renderPeople();
     });
   });
@@ -14255,7 +14331,12 @@ box.querySelectorAll("[data-mp-del]").forEach(function(btn){
 btn.addEventListener("click",function(){
 var list2=mpLoadRecords();
 list2.splice(Number(btn.getAttribute("data-mp-del")),1);
-mpStoreRecords(list2);
+if(!mpStoreRecords(list2)){
+var failMsg=btn.parentNode.querySelector(".mp-del-fail");
+if(!failMsg){failMsg=document.createElement("span");failMsg.className="err mp-del-fail";failMsg.setAttribute("role","alert");btn.parentNode.appendChild(failMsg);}
+failMsg.textContent="刪除失敗：這台裝置的瀏覽器不讓存，這筆還在。請關掉 App 重開再試。";
+return;
+}
 renderMpSaved();
 if(mpState)renderMpResults(); /* 目前結果若剛被刪，狀態改回尚未存檔 */
 });
@@ -15347,8 +15428,8 @@ function init(){
 }
 if(typeof document!=="undefined"&&document.getElementById("form-bz"))init();
 </script>
-<!-- standalone124 -->
-<div id="app-ver-pill" aria-label="版本" style="position:fixed;top:calc(4px + env(safe-area-inset-top,0px));right:8px;z-index:7999;padding:2px 7px;border-radius:999px;background:rgba(255,253,248,.92);border:1px solid rgba(110,95,75,.28);color:#5c5042;font-size:10.5px;font-weight:700;letter-spacing:.3px;pointer-events:none;font-family:ui-monospace,Consolas,sans-serif;box-shadow:0 1px 4px rgba(0,0,0,.08)">v5</div>
+<!-- standalone128 -->
+<div id="app-ver-pill" aria-label="版本" style="position:fixed;top:calc(4px + env(safe-area-inset-top,0px));right:8px;z-index:7999;padding:2px 7px;border-radius:999px;background:rgba(255,253,248,.92);border:1px solid rgba(110,95,75,.28);color:#5c5042;font-size:10.5px;font-weight:700;letter-spacing:.3px;pointer-events:none;font-family:ui-monospace,Consolas,sans-serif;box-shadow:0 1px 4px rgba(0,0,0,.08)">v6</div>
 <style>@media print{#app-ver-pill{display:none!important}}</style>
 </body>
 </html>
