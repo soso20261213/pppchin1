@@ -1384,6 +1384,7 @@ html.gate-open #gate-lock-btn{display:block}
 <script>
 (function(){try{if(localStorage.getItem("xian-apps-gate-v1")==="9228d90da73a7e612b0a88642a52cfcabf49f406476a3cbd0bce8132e3232ad1"||localStorage.getItem("xian-apps-share-v1:xian-xian-suan-suan")==="acad7e1b30c2f328c137fc64b438e0cb763a4f1c68685fec1c98ee4fec3ea682")document.documentElement.classList.add("gate-open");}catch(e){}})();
 </script>
+<meta name="app-version" content="v3">
 </head>
 <body>
 <div id="gate" role="dialog" aria-modal="true" aria-label="密碼門">
@@ -15300,5 +15301,7 @@ function init(){
 if(typeof document!=="undefined"&&document.getElementById("form-bz"))init();
 </script>
 <!-- standalone124 -->
+<div id="app-ver-pill" aria-label="版本" style="position:fixed;left:10px;bottom:10px;z-index:7999;padding:3px 8px;border-radius:999px;background:rgba(255,253,248,.88);border:1px solid rgba(110,95,75,.28);color:#5c5042;font-size:11px;font-weight:700;letter-spacing:.3px;pointer-events:none;font-family:ui-monospace,Consolas,sans-serif;box-shadow:0 1px 4px rgba(0,0,0,.08)">v3</div>
+<style>@media print{#app-ver-pill{display:none!important}}</style>
 </body>
 </html>
