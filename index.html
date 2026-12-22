@@ -5588,6 +5588,9 @@ function renderPeople(){
   refreshPeopleUI();
   var html='<div class="flexbtns" style="margin:2px 0 8px">'
     +'<button class="btn2" type="button" id="people-add">＋新增紀錄</button>'
+    +'<button class="btn2" type="button" id="people-export-json" style="background:#1b5e3c;color:#fff;border-color:#1b5e3c">📤 匯出全部 JSON</button>'
+    +'<label class="btn2" style="display:inline-flex;align-items:center;cursor:pointer;margin:0">📥 匯入 JSON<input type="file" id="people-import-json" accept=".json,application/json" style="display:none"></label>'
+    +'<span id="people-json-msg" class="note" role="status" style="font-weight:700;color:#1b5e3c"></span>'
     +'<span class="note">分析成功會自動存進來；點一位選要去哪個盤，直接帶入排，編輯可補姓名、生辰、性別、生肖。</span></div>';
   if(peopleAdding)html+=personEditHTML(null);
   if(!list.length&&!peopleAdding)
@@ -5622,6 +5625,50 @@ function wirePeopleList(box){
   var add=$("people-add");
   if(add)add.addEventListener("click",function(){
     peopleAdding=!peopleAdding;peopleEditingId=null;renderPeople();});
+  var exp=$("people-export-json");
+  if(exp)exp.addEventListener("click",function(){
+    var jm=$("people-json-msg");
+    try{
+      var today=new Date();
+      var ymd=today.getFullYear()+"-"+String(today.getMonth()+1).padStart(2,"0")+"-"+String(today.getDate()).padStart(2,"0");
+      var readKey=function(k){try{var v=JSON.parse(localStorage.getItem(k)||"[]");return Array.isArray(v)?v:[];}catch(e){return [];}};
+      var people=migratePeople();
+      var mpSaved=readKey(MP_LS_KEY);
+      var oldSaved=readKey(OLD_SAVED_KEY);
+      var payload=JSON.stringify({app:"xianxian-suansuan",exportedAt:ymd,people:people,mpSaved:mpSaved,oldSaved:oldSaved},null,2);
+      var blob=new Blob([payload],{type:"application/json;charset=utf-8"});
+      var url=URL.createObjectURL(blob);
+      var a=document.createElement("a");
+      a.href=url;a.download="嫻嫻算算備份-"+ymd+".json";
+      document.body.appendChild(a);a.click();document.body.removeChild(a);
+      setTimeout(function(){URL.revokeObjectURL(url);},1000);
+      if(jm)jm.textContent="✓ 已匯出 "+people.length+" 筆已算紀錄"+(mpSaved.length?"＋"+mpSaved.length+" 筆神豬紀錄":"")+"！";
+    }catch(ex){if(jm)jm.textContent="匯出失敗，請稍後再試。";}
+  });
+  var imp=$("people-import-json");
+  if(imp)imp.addEventListener("change",function(e){
+    var file=e.target.files&&e.target.files[0];if(!file)return;
+    var reader=new FileReader();
+    reader.onload=function(){
+      var msgText="";
+      try{
+        var d=JSON.parse(String(reader.result||""));
+        if(!d||typeof d!=="object"||(!Array.isArray(d.people)&&!Array.isArray(d.mpSaved)&&!Array.isArray(d.oldSaved))){
+          msgText="✗ 這不是有效的嫻嫻算算 JSON 備份檔。";
+        }else{
+          if(Array.isArray(d.people))localStorage.setItem(PEOPLE_KEY,JSON.stringify(d.people));
+          if(Array.isArray(d.mpSaved))localStorage.setItem(MP_LS_KEY,JSON.stringify(d.mpSaved));
+          if(Array.isArray(d.oldSaved))localStorage.setItem(OLD_SAVED_KEY,JSON.stringify(d.oldSaved));
+          if(typeof mpRenderSaved==="function")try{mpRenderSaved();}catch(err){}
+          msgText="✓ 已成功匯入 "+((Array.isArray(d.people)?d.people.length:0))+" 筆已算紀錄"+((Array.isArray(d.mpSaved)&&d.mpSaved.length)?"＋"+d.mpSaved.length+" 筆神豬紀錄":"")+"！";
+        }
+      }catch(ex){msgText="✗ 讀取 JSON 檔失敗，請確認檔案格式。";}
+      e.target.value="";
+      renderPeople();
+      var jm=$("people-json-msg");if(jm)jm.textContent=msgText;
+    };
+    reader.readAsText(file,"utf-8");
+  });
   box.querySelectorAll("[data-people-go]").forEach(function(btn){
     btn.addEventListener("click",function(){
       var person=migratePeople().filter(function(p){
@@ -15301,7 +15348,7 @@ function init(){
 if(typeof document!=="undefined"&&document.getElementById("form-bz"))init();
 </script>
 <!-- standalone124 -->
-<div id="app-ver-pill" aria-label="版本" style="position:fixed;left:10px;bottom:10px;z-index:7999;padding:3px 8px;border-radius:999px;background:rgba(255,253,248,.88);border:1px solid rgba(110,95,75,.28);color:#5c5042;font-size:11px;font-weight:700;letter-spacing:.3px;pointer-events:none;font-family:ui-monospace,Consolas,sans-serif;box-shadow:0 1px 4px rgba(0,0,0,.08)">v3</div>
+<div id="app-ver-pill" aria-label="版本" style="position:fixed;left:10px;bottom:10px;z-index:7999;padding:3px 8px;border-radius:999px;background:rgba(255,253,248,.88);border:1px solid rgba(110,95,75,.28);color:#5c5042;font-size:11px;font-weight:700;letter-spacing:.3px;pointer-events:none;font-family:ui-monospace,Consolas,sans-serif;box-shadow:0 1px 4px rgba(0,0,0,.08)">v4</div>
 <style>@media print{#app-ver-pill{display:none!important}}</style>
 </body>
 </html>
