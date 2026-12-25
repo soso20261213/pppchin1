@@ -1,6 +1,6 @@
 // 同網域的 App 共用快取空間：只清自己前綴的舊快取，不動其他 App
 const PREFIX="ba-zi-ming-pan-";
-const CACHE="ba-zi-ming-pan-standalone138";
+const CACHE="ba-zi-ming-pan-standalone139";
 const ASSETS=["./","index.html","manifest.webmanifest","icons/icon-v3-192.svg","icons/icon-v3-512.svg"];
 self.addEventListener("install",function(e){e.waitUntil(caches.open(CACHE).then(function(c){return c.addAll(ASSETS);}).then(function(){return self.skipWaiting();}));});
 self.addEventListener("activate",function(e){e.waitUntil(caches.keys().then(function(keys){return Promise.all(keys.filter(function(k){return k.startsWith(PREFIX)&&k!==CACHE;}).map(function(k){return caches.delete(k);}));}).then(function(){return self.clients.claim();}));});
