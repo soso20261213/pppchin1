@@ -20,7 +20,7 @@
 *{box-sizing:border-box}
 :root{--bg:#efe8da;--panel:#faf6ee;--panel2:#ece4d3;--line:#ddd2bf;--gold:#a86c34;--gold2:#6b4722;--txt:#2c2620;--mut:#6c6356;--red:#a04a36;--green:#1e4b40;--blue:#4a4035;--input:#ffffff;--sand:#ece4d3;--cream:#f5efe2}
 html{scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--txt);font-family:"Noto Sans TC","Noto Sans SC","PingFang TC","Microsoft JhengHei","Noto Sans CJK TC","Noto Sans CJK SC",system-ui,sans-serif;font-size:16px;line-height:1.6;padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+body{margin:0;background:var(--bg);color:var(--txt);font-family:"Noto Sans TC","Noto Sans SC","PingFang TC","Microsoft JhengHei","Noto Sans CJK TC","Noto Sans CJK SC",system-ui,sans-serif;font-size:17.5px;line-height:1.6;padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
 button,select,summary,input:not([type=checkbox],[type=radio]){min-height:2.4rem}
 .wrap{width:100%;max-width:1280px;margin:0 auto;padding:12px 14px 44px}
 @media(min-width:900px){body{font-size:20px}.wrap{padding:22px 40px 64px}
@@ -35,7 +35,7 @@ h1{font-size:1.7rem;margin:.3em 0 .05em;color:#2c2620;letter-spacing:.06em}
 .site-head h1{margin:0;font-size:1.55rem;line-height:1.25}
 .site-head .sub{margin:1px 0 0;font-size:.88em}
 .head-tools{margin-left:auto;display:flex;align-items:center;gap:7px;flex-wrap:nowrap}
-.head-btn{display:inline-flex;align-items:center;gap:5px;height:32px;min-height:32px;padding:0 12px;border-radius:999px;font-size:13.5px;font-weight:800;line-height:1;white-space:nowrap;cursor:pointer;background:#faf6ee;color:#3f362c;border:1.5px solid #ddd2bf}
+.head-btn{display:inline-flex;align-items:center;gap:5px;height:38px;min-height:38px;padding:0 14px;border-radius:999px;font-size:16px;font-weight:800;line-height:1;white-space:nowrap;cursor:pointer;background:#faf6ee;color:#3f362c;border:1.5px solid #ddd2bf}
 .head-btn:active{transform:translateY(1px)}
 .head-btn.tab-saved{border:2px solid #cbbba0;background:#f5efe2;color:#4a4035}
 .head-btn.tab-saved.on{background:#6c6356;border-color:#cbbba0;color:#fff}
@@ -46,19 +46,19 @@ h1{font-size:1.7rem;margin:.3em 0 .05em;color:#2c2620;letter-spacing:.06em}
 #export-bar-msg{display:block;text-align:right;font-size:.9em;margin-top:3px}
 #export-bar-msg:empty{display:none}
 .tabs{display:flex;flex-wrap:wrap;gap:7px;position:sticky;top:0;z-index:20;background:rgba(239,232,218,.94);padding:6px 0;margin-top:7px;border-bottom:2px solid var(--line)}
-.tabs button{flex:1 1 auto;white-space:nowrap;background:#faf6ee;color:#3f362c;border:1.5px solid var(--line);border-radius:999px;padding:5px 6px;min-height:34px;font-size:1em;cursor:pointer;font-weight:700}
+.tabs button{flex:1 1 auto;white-space:nowrap;background:#faf6ee;color:#3f362c;border:1.5px solid var(--line);border-radius:999px;padding:7px 10px;min-height:42px;font-size:1.06em;cursor:pointer;font-weight:800}
 /* 手機版表頭再壓縮：分頁不固定置頂、單行左右滑動；右上小按鈕改極簡標籤 */
 @media(max-width:768px){
 .site-head{gap:6px 8px}
-.site-head h1{font-size:1.28rem}
+.site-head h1{font-size:1.38rem}
 .site-head .sub{display:none}
-.head-tools{gap:5px}
-.head-btn{height:30px;min-height:30px;padding:0 9px;font-size:12.5px}
+.head-tools{gap:6px}
+.head-btn{height:36px;min-height:36px;padding:0 12px;font-size:15px}
 .hb-long{display:none}
 .hb-short{display:inline}
 .tabs{position:static;flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;margin-top:6px}
 .tabs::-webkit-scrollbar{display:none}
-.tabs button{flex:0 0 auto;padding:5px 15px;min-height:32px;font-size:15px}
+.tabs button{flex:0 0 auto;padding:7px 16px;min-height:42px;font-size:17.5px}
 }
 .tabs button.on{background:var(--gold);color:#ffffff;border-color:var(--gold);box-shadow:0 2px 6px rgba(64,49,28,.35)}
 .panel{display:none;padding-top:14px}
@@ -68,7 +68,7 @@ h1{font-size:1.7rem;margin:.3em 0 .05em;color:#2c2620;letter-spacing:.06em}
 .card h3{font-size:1.04rem;margin:1em 0 .35em;color:#2c2620}
 form .row{display:flex;flex-wrap:wrap;gap:9px;align-items:flex-end;margin-bottom:10px}
 .field{display:flex;flex-direction:column;gap:3px}
-.field label,.lab{font-size:.86em;color:#3f362c;font-weight:700}
+.field label,.lab{font-size:.94em;color:#3f362c;font-weight:700}
 input[type=number],input[type=text],select,textarea{background:#ffffff;border:2.5px solid #d2c2a7;border-radius:10px;color:var(--txt);padding:7px 9px;font-size:1em;font-weight:700;width:100%}
 input::placeholder,textarea::placeholder{font-size:.75em;color:#7d7160;font-weight:400;opacity:1}
 input:focus,select:focus,textarea:focus{outline:3px solid #cbbba0;outline-offset:1px;border-color:#d2c2a7}
@@ -79,10 +79,10 @@ select{width:auto;max-width:100%}
 .chk input{width:20px;height:20px;accent-color:var(--gold)}
 .lny-tag{display:inline-block;background:#ece4d3;border:1.5px solid #cbbba0;color:#3f362c;border-radius:999px;padding:2px 10px;font-weight:800;font-size:.92em}
 .seg{display:inline-flex;align-self:flex-start;border:1.5px solid #cbbba0;border-radius:999px;overflow:hidden;background:var(--input)}
-.seg button{background:transparent;color:#3f362c;border:0;padding:8px 15px;font-size:1em;cursor:pointer;font-weight:700}
+.seg button{background:transparent;color:#3f362c;border:0;padding:9px 16px;font-size:1.05em;cursor:pointer;font-weight:700}
 .seg button.on{background:var(--gold);color:#ffffff}
-.btn{background:var(--gold);color:#ffffff;border:0;border-radius:999px;padding:10px 28px;font-size:1.05em;font-weight:800;cursor:pointer;box-shadow:0 2px 6px rgba(64,49,28,.35)}
-.btn2{background:#faf6ee;color:var(--gold2);border:1.5px solid #cbbba0;border-radius:999px;padding:8px 17px;font-size:.98em;font-weight:700;cursor:pointer}
+.btn{background:var(--gold);color:#ffffff;border:0;border-radius:999px;padding:12px 28px;font-size:1.14em;font-weight:800;cursor:pointer;box-shadow:0 2px 6px rgba(64,49,28,.35)}
+.btn2{background:#faf6ee;color:var(--gold2);border:1.5px solid #cbbba0;border-radius:999px;padding:9px 18px;font-size:1.05em;font-weight:700;cursor:pointer}
 .btn:active,.btn2:active,.tabs button:active{transform:translateY(1px)}
 .copy-msg{display:none;font-size:1.12em;font-weight:800;border-radius:12px;padding:12px 14px;margin:10px 0;line-height:1.45}
 .copy-msg.ok{display:block;background:#edf2ec;color:#1e4b40;border:1.5px solid #c2d0c3}
@@ -1450,7 +1450,7 @@ html.gate-open #gate-lock-btn{display:block}
 <script>
 (function(){try{if(localStorage.getItem("xian-apps-gate-v1")==="9228d90da73a7e612b0a88642a52cfcabf49f406476a3cbd0bce8132e3232ad1"||localStorage.getItem("xian-apps-share-v1:xian-xian-suan-suan")==="acad7e1b30c2f328c137fc64b438e0cb763a4f1c68685fec1c98ee4fec3ea682")document.documentElement.classList.add("gate-open");}catch(e){}})();
 </script>
-<meta name="app-version" content="v14">
+<meta name="app-version" content="v15">
 <style id="xian-editorial-polish">
 body{
   background:#f4efe5;
@@ -1620,7 +1620,7 @@ if(!document.documentElement.classList.contains("gate-open"))input.focus();
 <div class="site-title">
 <h1><img class="site-brand-ic" src="icons/icon-192-v3.png" alt="嫻"><span class="green">嫻嫻</span><span class="red">算算</span></h1>
 <p class="sub">輸入出生年月日時，馬上排盤。</p>
-<div class="ver-row"><span id="app-ver-pill" aria-label="版本">v14</span><button id="gate-lock-btn" type="button">鎖定</button></div>
+<div class="ver-row"><span id="app-ver-pill" aria-label="版本">v15</span><button id="gate-lock-btn" type="button">鎖定</button></div>
 </div>
 <div class="head-tools">
 <button class="head-btn" type="button" id="site-info-btn" aria-label="本站說明"><span class="hb-long">ⓘ 說明</span><span class="hb-short" aria-hidden="true">ⓘ</span></button>
