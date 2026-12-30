@@ -1454,7 +1454,7 @@ html.gate-open #gate-lock-btn{display:block}
 <script>
 (function(){try{if(localStorage.getItem("xian-apps-gate-v1")==="9228d90da73a7e612b0a88642a52cfcabf49f406476a3cbd0bce8132e3232ad1"||localStorage.getItem("xian-apps-share-v1:xian-xian-suan-suan")==="acad7e1b30c2f328c137fc64b438e0cb763a4f1c68685fec1c98ee4fec3ea682")document.documentElement.classList.add("gate-open");}catch(e){}})();
 </script>
-<meta name="app-version" content="v19">
+<meta name="app-version" content="v20">
 <style id="xian-editorial-polish">
 body{
   background:#f4efe5;
@@ -1630,21 +1630,66 @@ input:focus,select:focus,textarea:focus{
   #navToggle,#navBackdrop,.side-nav,.mobile-topbar{display:none!important}
   .wrap,body.nav-closed .wrap{display:block!important;max-width:none!important;padding:0!important}
   .main-col,body.nav-closed .main-col{padding:0!important;max-width:none!important}
-  .wx-filter{display:none!important}
-  .wx-part-card{break-inside:avoid}
+  .wx-filter,.wx-qbox,.wx-qchips,.wx-qact{display:none!important}
+  .wx-part-card,.wx-qres,.wx-emo-item{break-inside:avoid}
 }
-/* ===== 五行部位對照頁（v19） ===== */
+/* ===== 五行部位對照與互動查詢頁（v20） ===== */
+.wx-qbox{display:flex;gap:8px;align-items:center;margin:6px 0 10px}
+.wx-qbox input{flex:1;min-width:0}
+.wx-qbox button{flex:0 0 auto;min-height:42px;padding:0 14px}
+.wx-qgroup{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:0 0 8px}
+.wx-qlab{font-size:.86em;font-weight:800;color:#6c6356;white-space:nowrap;margin-right:2px}
+.wx-qchips{display:flex;flex-wrap:wrap;gap:6px}
+.wx-qchips button{border:1.5px solid #d8ccb8;background:#fdfbf6;color:#3f362c;border-radius:999px;padding:5px 12px;min-height:36px;font-size:.9em;font-weight:800;cursor:pointer;white-space:nowrap;transition:all .14s}
+.wx-qchips button:hover{border-color:#276354;color:#1e4b40}
+.wx-qchips button.on{background:linear-gradient(180deg,#276354 0%,#1a473c 100%);border-color:#15382f;color:#fff}
+.wx-qres{margin-top:12px;border:2px solid #d8ccb8;border-radius:16px;overflow:hidden;background:#fffdf9;box-shadow:0 4px 14px rgba(64,49,28,.08)}
+.wx-qres-hd{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;padding:12px 16px;font-weight:900;font-size:1.12em}
+.wx-qres.wx-c-wood .wx-qres-hd{background:#5c9942;color:#fff}
+.wx-qres.wx-c-fire .wx-qres-hd{background:#c61a14;color:#fff}
+.wx-qres.wx-c-earth .wx-qres-hd{background:#bd8c08;color:#fff}
+.wx-qres.wx-c-metal .wx-qres-hd{background:#edeae2;color:#231e18;border-bottom:1px solid #d8ccb8}
+.wx-qres.wx-c-water .wx-qres-hd{background:#23211e;color:#fff}
+.wx-qres-body{padding:14px 16px;display:flex;flex-direction:column;gap:10px}
+.wx-qres-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+@media(max-width:720px){.wx-qres-grid{grid-template-columns:1fr}}
+.wx-qpanel{border-radius:12px;padding:11px 13px;line-height:1.68;font-size:.95em}
+.wx-qpanel h3{margin:0 0 5px!important;padding:0!important;background:none!important;border:0!important;font-size:1.02em!important;line-height:1.35}
+.wx-qpanel p{margin:3px 0}
+.wx-qpanel.hurt{background:#fdf2ef;border:1.5px solid #e6c2b8}
+.wx-qpanel.hurt h3{color:#8f161b!important}
+.wx-qpanel.cure{background:#edf4ef;border:1.5px solid #bdd4c5}
+.wx-qpanel.cure h3{color:#1e4b40!important}
+.wx-qact{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px}
+.wx-qact button{border:1.5px solid #276354;background:#fff;color:#1e4b40;border-radius:999px;padding:5px 14px;min-height:36px;font-size:.9em;font-weight:800;cursor:pointer}
+.wx-qact button:hover{background:#edf4ef}
+.wx-qempty{padding:14px;border-radius:12px;background:#faf6ee;border:1px dashed #cbbba0;color:#6c6356;font-weight:700;text-align:center}
+.wx-emo-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(270px,100%),1fr));gap:10px;margin-top:8px}
+.wx-emo-item{text-align:left;border:1.5px solid #dfd5c3;border-radius:14px;padding:11px 13px;background:#fffdf9;cursor:pointer;font:inherit;color:#2c2620;display:flex;flex-direction:column;gap:4px;transition:all .14s}
+.wx-emo-item:hover{border-color:#276354;background:#f7faf8}
+.wx-emo-item.on{border-color:#1a473c;background:#edf4ef;box-shadow:0 2px 10px rgba(26,71,60,.16)}
+.wx-emo-top{display:flex;align-items:center;justify-content:space-between;gap:6px;font-weight:900;font-size:1.02em;color:#1e4b40}
+.wx-emo-rule{font-size:.8em;padding:2px 8px;border-radius:999px;background:#e9e1d2;color:#3f362c;font-weight:800;white-space:nowrap}
+.wx-emo-item.on .wx-emo-rule{background:#1e4b40;color:#fff}
+.wx-emo-hurt{font-size:.88em;font-weight:800;color:#8f161b}
+.wx-emo-sub{font-size:.88em;color:#554c42;line-height:1.55}
 .wx-tbl-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;border:1px solid #d8ccb8;border-radius:12px;background:#fff;margin:10px 0 6px}
 .wx-ref-tbl{width:100%;min-width:680px;border-collapse:collapse;margin:0;font-size:.94em;text-align:center}
 .wx-ref-tbl th,.wx-ref-tbl td{border:1px solid rgba(44,38,32,.22);padding:9px 7px;text-align:center;vertical-align:middle;white-space:nowrap}
 .wx-ref-tbl thead th{background:#e5e1d8;color:#231e18;font-weight:900}
 .wx-ref-tbl th:first-child,.wx-ref-tbl td:first-child{position:sticky;left:0;z-index:2;font-weight:900;min-width:3.2em}
 .wx-ref-tbl thead th:first-child{z-index:3}
+.wx-ref-tbl tbody tr{cursor:pointer;transition:filter .12s}
+.wx-ref-tbl tbody tr:hover{filter:brightness(1.06)}
+.wx-ref-tbl tbody tr.wx-row-sel td{outline:2.5px solid #276354;outline-offset:-2px}
 .wx-ref-tbl tr.wx-row-wood td{background:#66a34a;color:#111;font-weight:700}
 .wx-ref-tbl tr.wx-row-fire td{background:#c61a14;color:#fff;font-weight:700}
 .wx-ref-tbl tr.wx-row-earth td{background:#bd8c08;color:#111;font-weight:700}
 .wx-ref-tbl tr.wx-row-metal td{background:#ffffff;color:#111;font-weight:700}
 .wx-ref-tbl tr.wx-row-water td{background:#181818;color:#fff;font-weight:700}
+.wx-part-emo{background:#edf4ef;border:1px solid #c2d6c8;border-radius:10px;padding:7px 10px;font-size:.88em;line-height:1.55;color:#1f3d34}
+.wx-part-emo b{color:#8f161b}
+.wx-part-emo strong{color:#1e4b40}
 .wx-filter{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 12px}
 .wx-filter button{border:1.5px solid #d8ccb8;background:#fdfbf6;color:#3f362c;border-radius:999px;padding:6px 14px;min-height:38px;font-size:.94em;font-weight:800;cursor:pointer;white-space:nowrap}
 .wx-filter button.on{background:linear-gradient(180deg,#276354 0%,#1a473c 100%);border-color:#15382f;color:#fff}
@@ -1725,7 +1770,7 @@ if(!document.documentElement.classList.contains("gate-open"))input.focus();
 <div class="site-title">
 <h1><img class="site-brand-ic" src="icons/icon-192-v4.png" alt="嫻"><span class="green">嫻嫻</span><span class="red">算算</span></h1>
 <p class="sub">輸入出生年月日時，馬上排盤。</p>
-<div class="ver-row"><span id="app-ver-pill" aria-label="版本">v19</span><button id="gate-lock-btn" type="button">鎖定</button></div>
+<div class="ver-row"><span id="app-ver-pill" aria-label="版本">v20</span><button id="gate-lock-btn" type="button">鎖定</button></div>
 </div>
 </header>
 <nav class="tabs" id="tabs">
@@ -1747,25 +1792,87 @@ if(!document.documentElement.classList.contains("gate-open"))input.focus();
 <div class="mobile-topbar">
 <span class="mobile-brand"><img class="site-brand-ic" src="icons/icon-192-v4.png" alt="嫻"><span class="green">嫻嫻</span><span class="red">算算</span></span>
 <span class="mobile-cur-tab" id="mobile-cur-tab">神豬鑑定</span>
-<span class="mobile-ver">v19</span>
+<span class="mobile-ver">v20</span>
 </div>
 <span class="export-msg" id="export-bar-msg" role="status"></span>
 
 <section class="panel" id="panel-wuxing">
 <div class="card">
-<h2>五行對應總表（五臟・五腑・五官・五體）</h2>
-<p class="note" style="margin:0 0 6px">手機可左右滑動看完整 13 欄，最左側「五行」固定不動方便對照。</p>
+<h2>五行部位・情緒對治互動查詢</h2>
+<p class="note" style="margin:0 0 8px">輸入任何身體部位、情緒、症狀、味道或生肖，或直接點下方按鈕／總表任一列，立刻查對應五行、臟腑傷損與中醫「情志相勝」化解法。</p>
+<div class="wx-qbox">
+<input type="text" id="wx-q-input" placeholder="輸入關鍵字查詢（例：生氣、心悸、眼睛、胃、恐懼、咳嗽、酸、兔、甲…）" autocomplete="off" aria-label="查詢五行部位或情緒">
+<button type="button" class="btn2" id="wx-q-clear">清除</button>
+</div>
+<div class="wx-qgroup">
+<span class="wx-qlab">查情緒對治：</span>
+<div class="wx-qchips" id="wx-q-emos">
+<button type="button" class="on" data-wx-pick="wood">😠 生氣／怒</button>
+<button type="button" data-wx-pick="fire">😄 亢奮／喜</button>
+<button type="button" data-wx-pick="earth">🤔 焦慮／思</button>
+<button type="button" data-wx-pick="metal">😢 難過／悲</button>
+<button type="button" data-wx-pick="water">😨 害怕／恐</button>
+</div>
+</div>
+<div class="wx-qgroup">
+<span class="wx-qlab">查身體部位：</span>
+<div class="wx-qchips" id="wx-q-parts">
+<button type="button" data-wx-pick="wood">🌳 肝膽・目筋</button>
+<button type="button" data-wx-pick="fire">🔥 心小腸・舌脈</button>
+<button type="button" data-wx-pick="earth">⛰️ 脾胃・口肉</button>
+<button type="button" data-wx-pick="metal">⚔️ 肺大腸・鼻皮毛</button>
+<button type="button" data-wx-pick="water">💧 腎膀胱・耳骨</button>
+</div>
+</div>
+<div id="wx-q-result" aria-live="polite"></div>
+</div>
+
+<div class="card">
+<h2>中醫情志療法・五志相勝速查（情緒對治）</h2>
+<p class="note" style="margin:0 0 6px">依五行相剋原理，用另一種情緒制衡過旺情緒（點任一張卡片立即看完整解析與部位對照）。</p>
+<div class="wx-emo-grid" id="wx-emo-grid">
+<button type="button" class="wx-emo-item on" data-wx-pick="wood">
+<div class="wx-emo-top"><span>以悲勝怒</span><span class="wx-emo-rule">金剋木</span></div>
+<div class="wx-emo-hurt">怒傷肝（木）｜肺主悲（金）</div>
+<div class="wx-emo-sub">暴怒、火氣大時，透過悲傷感動或大哭一場宣洩，能讓怒火降溫冷靜。</div>
+</button>
+<button type="button" class="wx-emo-item" data-wx-pick="fire">
+<div class="wx-emo-top"><span>以恐勝喜</span><span class="wx-emo-rule">水剋火</span></div>
+<div class="wx-emo-hurt">喜傷心（火）｜腎主恐（水）</div>
+<div class="wx-emo-sub">過度亢奮、大喜心悸睡不著時，適度冷靜敬畏、提醒風險可讓心神安定。</div>
+</button>
+<button type="button" class="wx-emo-item" data-wx-pick="earth">
+<div class="wx-emo-top"><span>以怒勝思</span><span class="wx-emo-rule">木剋土</span></div>
+<div class="wx-emo-hurt">思傷脾（土）｜肝主怒（木）</div>
+<div class="wx-emo-sub">胡思亂想、鑽牛角尖卡住時，果斷表態、運動流汗抒發能打破思慮鬱結。</div>
+</button>
+<button type="button" class="wx-emo-item" data-wx-pick="metal">
+<div class="wx-emo-top"><span>以喜勝悲</span><span class="wx-emo-rule">火剋金</span></div>
+<div class="wx-emo-hurt">悲傷肺（金）｜心主喜（火）</div>
+<div class="wx-emo-sub">長期悲傷憂鬱、胸悶嘆氣時，看喜劇、曬太陽與開朗親友聊天可驅散低落。</div>
+</button>
+<button type="button" class="wx-emo-item" data-wx-pick="water">
+<div class="wx-emo-top"><span>以思勝恐</span><span class="wx-emo-rule">土剋水</span></div>
+<div class="wx-emo-hurt">恐傷腎（水）｜脾主思（土）</div>
+<div class="wx-emo-sub">害怕驚恐、焦慮慌張時，冷靜寫下問題、理性分析事實與步驟就不慌了。</div>
+</button>
+</div>
+</div>
+
+<div class="card">
+<h2>五行對應總表（13 欄核對表・點任一列可互動查詢）</h2>
+<p class="note" style="margin:0 0 6px">手機可左右滑動核對完整 13 欄，最左側「五行」固定不動；點任一列立即連動上方解析。</p>
 <div class="wx-tbl-wrap">
-<table class="wx-ref-tbl" aria-label="五行對應總表">
+<table class="wx-ref-tbl" id="wx-ref-tbl" aria-label="五行對應總表">
 <thead>
 <tr><th>五行</th><th>五向</th><th>五味</th><th>五色</th><th>五氣</th><th>五季</th><th>五臟</th><th>五腑</th><th>五官</th><th>五體</th><th>五志</th><th>生肖</th><th>干支</th></tr>
 </thead>
 <tbody>
-<tr class="wx-row-wood"><td>木</td><td>東</td><td>酸</td><td>青</td><td>風</td><td>春</td><td>肝</td><td>膽</td><td>目</td><td>筋</td><td>怒</td><td>虎兔</td><td>甲乙</td></tr>
-<tr class="wx-row-fire"><td>火</td><td>南</td><td>苦</td><td>紅</td><td>熱</td><td>夏</td><td>心</td><td>小腸</td><td>舌</td><td>脈</td><td>喜</td><td>蛇馬</td><td>丙丁</td></tr>
-<tr class="wx-row-earth"><td>土</td><td>中央</td><td>甘</td><td>黃</td><td>濕</td><td>長夏</td><td>脾</td><td>胃</td><td>口</td><td>肉</td><td>思</td><td>牛龍羊狗</td><td>戊己</td></tr>
-<tr class="wx-row-metal"><td>金</td><td>西</td><td>辛</td><td>白</td><td>燥</td><td>秋</td><td>肺</td><td>大腸</td><td>鼻</td><td>皮毛</td><td>悲</td><td>猴雞</td><td>庚辛</td></tr>
-<tr class="wx-row-water"><td>水</td><td>北</td><td>鹹</td><td>黑</td><td>寒</td><td>冬</td><td>腎</td><td>膀胱</td><td>耳</td><td>骨</td><td>恐</td><td>豬鼠</td><td>壬癸</td></tr>
+<tr class="wx-row-wood wx-row-sel" data-wx-pick="wood"><td>木</td><td>東</td><td>酸</td><td>青</td><td>風</td><td>春</td><td>肝</td><td>膽</td><td>目</td><td>筋</td><td>怒</td><td>虎兔</td><td>甲乙</td></tr>
+<tr class="wx-row-fire" data-wx-pick="fire"><td>火</td><td>南</td><td>苦</td><td>紅</td><td>熱</td><td>夏</td><td>心</td><td>小腸</td><td>舌</td><td>脈</td><td>喜</td><td>蛇馬</td><td>丙丁</td></tr>
+<tr class="wx-row-earth" data-wx-pick="earth"><td>土</td><td>中央</td><td>甘</td><td>黃</td><td>濕</td><td>長夏</td><td>脾</td><td>胃</td><td>口</td><td>肉</td><td>思</td><td>牛龍羊狗</td><td>戊己</td></tr>
+<tr class="wx-row-metal" data-wx-pick="metal"><td>金</td><td>西</td><td>辛</td><td>白</td><td>燥</td><td>秋</td><td>肺</td><td>大腸</td><td>鼻</td><td>皮毛</td><td>悲</td><td>猴雞</td><td>庚辛</td></tr>
+<tr class="wx-row-water" data-wx-pick="water"><td>水</td><td>北</td><td>鹹</td><td>黑</td><td>寒</td><td>冬</td><td>腎</td><td>膀胱</td><td>耳</td><td>骨</td><td>恐</td><td>豬鼠</td><td>壬癸</td></tr>
 </tbody>
 </table>
 </div>
@@ -1793,6 +1900,7 @@ if(!document.documentElement.classList.contains("gate-open"))input.focus();
 <div class="wx-part-tag"><b>五官</b>目（眼睛）</div>
 <div class="wx-part-tag"><b>五體</b>筋（筋膜／指甲）</div>
 </div>
+<div class="wx-part-emo"><b>怒傷肝</b>（生氣易胸悶、肝氣鬱結、血壓升）｜<strong>以悲勝怒（金剋木）</strong>：大哭宣洩、放慢節奏讓怒火冷靜。</div>
 <div class="wx-part-meta">方位：東｜味：酸｜色：青綠｜季：春｜氣：風｜情志：怒</div>
 <p class="wx-part-desc">木主疏泄與舒展，對應肝膽代謝、眼睛視力與全身筋絡彈性。木偏弱或過旺時，常見眼睛乾澀、肩頸筋緊、易怒煩躁或睡眠淺；保養重點在早睡養肝、少熬夜生氣、多伸展並吃深綠色蔬果。</p>
 </div>
@@ -1807,6 +1915,7 @@ if(!document.documentElement.classList.contains("gate-open"))input.focus();
 <div class="wx-part-tag"><b>五官</b>舌（舌頭）</div>
 <div class="wx-part-tag"><b>五體</b>脈（血脈／循環）</div>
 </div>
+<div class="wx-part-emo"><b>喜傷心</b>（過度亢奮易心悸、失眠、心神不寧）｜<strong>以恐勝喜（水剋火）</strong>：提醒風險、冷靜沉澱讓心神穩住。</div>
 <div class="wx-part-meta">方位：南｜味：苦｜色：紅｜季：夏｜氣：熱｜情志：喜</div>
 <p class="wx-part-desc">火主血脈與神志，對應心臟循環、小腸吸收、舌頭口腔與精神睡眠。火旺易心悸失眠、口乾舌破、血壓波動；火弱則手腳偏涼、精神不濟。保養重點在情緒平穩、少操勞熬夜與適度有氧運動。</p>
 </div>
@@ -1821,6 +1930,7 @@ if(!document.documentElement.classList.contains("gate-open"))input.focus();
 <div class="wx-part-tag"><b>五官</b>口（口腔／唇）</div>
 <div class="wx-part-tag"><b>五體</b>肉（肌肉／四肢）</div>
 </div>
+<div class="wx-part-emo"><b>思傷脾</b>（過度操心易胃口差、脹氣消化不良）｜<strong>以怒勝思（木剋土）</strong>：果斷表態、運動流汗打破鑽牛角尖。</div>
 <div class="wx-part-meta">方位：中央｜味：甘｜色：黃｜季：長夏｜氣：濕｜情志：思</div>
 <p class="wx-part-desc">土主運化與吸收，對應脾胃消化、口腔嘴唇與四肢肌肉氣力。思慮過多或愛吃冰冷油膩容易傷土，常見脹氣、胃口差、身體沉重或水腫。保養重點在三餐定時溫熱、少生冷甜膩與放寬心少鑽牛角尖。</p>
 </div>
@@ -1835,6 +1945,7 @@ if(!document.documentElement.classList.contains("gate-open"))input.focus();
 <div class="wx-part-tag"><b>五官</b>鼻（鼻子／呼吸）</div>
 <div class="wx-part-tag"><b>五體</b>皮毛（皮膚／毛髮）</div>
 </div>
+<div class="wx-part-emo"><b>悲傷肺</b>（長期憂傷易氣短胸悶、乾咳疲累）｜<strong>以喜勝悲（火剋金）</strong>：看喜劇、曬太陽、找親友聊聊溫暖心氣。</div>
 <div class="wx-part-meta">方位：西｜味：辛｜色：白｜季：秋｜氣：燥｜情志：悲</div>
 <p class="wx-part-desc">金主呼吸與排濁，對應肺部氣管、鼻腔過敏、大腸排便與皮膚毛髮。金弱或受燥氣影響時，常見鼻塞乾咳、皮膚乾燥發癢、排便不順或情緒低落。保養重點在深呼吸運動、多喝溫水保濕與吃白色潤肺食材。</p>
 </div>
@@ -1849,6 +1960,7 @@ if(!document.documentElement.classList.contains("gate-open"))input.focus();
 <div class="wx-part-tag"><b>五官</b>耳（耳朵／聽力）</div>
 <div class="wx-part-tag"><b>五體</b>骨（骨骼／牙齒）</div>
 </div>
+<div class="wx-part-emo"><b>恐傷腎</b>（長期驚慌恐懼易腳軟腰痠、頻尿耳鳴）｜<strong>以思勝恐（土剋水）</strong>：冷靜列出事實與對策，看清就不慌。</div>
 <div class="wx-part-meta">方位：北｜味：鹹｜色：黑｜季：冬｜氣：寒｜情志：恐</div>
 <p class="wx-part-desc">水主藏精與水液代謝，對應腎臟膀胱泌尿、腰膝骨骼牙齒、聽力耳鳴與生殖內分泌。過度勞累或受寒易腰痠畏冷、頻尿水腫、疲倦耳鳴。保養重點在腰腳保暖、飲食少過鹹、適度吃黑色食材與充足休息。</p>
 </div>
@@ -15429,7 +15541,7 @@ function exportBuildCleanCSS(rawCssList,checkedIds){
     else if(id==="out-xz")want.xz=true;
     else if(id==="out-nm")want.nm=true;
   });
-  var dropRe=/(#xian-gate|#gate\b|\.gate-open|\.gate-card|\.gate-err|\.gate-note|#gate-lock-btn|#navToggle|#navBackdrop|\.side-nav|\.main-col|\.mobile-topbar|\.mobile-brand|\.mobile-cur-tab|\.mobile-ver|\.nav-open|\.nav-closed|\.wx-tbl-wrap|\.wx-ref-tbl|\.wx-row-|\.wx-filter|\.wx-parts-grid|\.wx-part-|\.tabs\b|\.picker\b|\.pk-grid|\.pickbtn|\.pickwrap|\.zw-modal|\.modal-|\.saved-|\.people-|\.export-toolbar|\.export-bar|\.export-checks|\.export-actions|\.export-page-btn|\.head-btn|\.head-tools|\.site-head|\.ver-row|#app-ver-pill|\.seg\b|\.dst-hint|\.clear-tab-btn|\.flexbtns|\.btn\b|\.btn2\b|\bform\b|\binput\b|\bselect\b|\btextarea\b|\bbutton\b|\.zw-year-pills|\.zw-year-pill|\.zw-topic-bar|\.zw-topic-hint|\.zw-howto|\.zw-center-hint|\.zw-op-hint|\.zw-detail|#zw-detail|\.copy-msg|\.nm-pick|\.nm-trial|\.nm-combo-filter|\.dir-cell|\.dir-legend|:(hover|active|focus-visible|focus)\b)/;
+  var dropRe=/(#xian-gate|#gate\b|\.gate-open|\.gate-card|\.gate-err|\.gate-note|#gate-lock-btn|#navToggle|#navBackdrop|\.side-nav|\.main-col|\.mobile-topbar|\.mobile-brand|\.mobile-cur-tab|\.mobile-ver|\.nav-open|\.nav-closed|\.wx-tbl-wrap|\.wx-ref-tbl|\.wx-row-|\.wx-filter|\.wx-parts-grid|\.wx-part-|\.wx-qbox|\.wx-qgroup|\.wx-qlab|\.wx-qchips|\.wx-qres|\.wx-qpanel|\.wx-qact|\.wx-qempty|\.wx-emo-|\.tabs\b|\.picker\b|\.pk-grid|\.pickbtn|\.pickwrap|\.zw-modal|\.modal-|\.saved-|\.people-|\.export-toolbar|\.export-bar|\.export-checks|\.export-actions|\.export-page-btn|\.head-btn|\.head-tools|\.site-head|\.ver-row|#app-ver-pill|\.seg\b|\.dst-hint|\.clear-tab-btn|\.flexbtns|\.btn\b|\.btn2\b|\bform\b|\binput\b|\bselect\b|\btextarea\b|\bbutton\b|\.zw-year-pills|\.zw-year-pill|\.zw-topic-bar|\.zw-topic-hint|\.zw-howto|\.zw-center-hint|\.zw-op-hint|\.zw-detail|#zw-detail|\.copy-msg|\.nm-pick|\.nm-trial|\.nm-combo-filter|\.dir-cell|\.dir-legend|:(hover|active|focus-visible|focus)\b)/;
   function keepSelector(sel){
     if(!sel||dropRe.test(sel))return false;
     var hasMp=/\.mp-(?!impact\b)/.test(sel);
@@ -16281,8 +16393,145 @@ if(typeof document!=="undefined"&&document.getElementById("form-bz"))init();
       });
     });
   }
+  var WX_INTERACTIVE={
+    wood:{
+      cls:"wx-c-wood",name:"木",title:"木｜肝膽・目（眼睛）・筋",badge:"東・酸・青・風・春・虎兔・甲乙",
+      zang:"肝",fu:"膽",guan:"目（眼睛）",ti:"筋（筋膜／指甲）",zhi:"怒",
+      hurtTitle:"怒傷肝（怒火傷的是「肝」）",
+      hurtText:"生氣、發怒直接損傷屬「木」的肝臟，容易導致肝氣鬱結、胸悶、頭痛、眼睛乾紅或血壓升高。對應症狀常見肩頸筋緊、易怒煩躁、淺眠多夢。",
+      cureTitle:"以悲勝怒（用悲傷化解怒火）",
+      cureRule:"金剋木：肝屬木主怒；肺屬金主悲",
+      cureText:"因為「金剋木」，中醫情志療法認為過度憤怒（木旺）時，可以透過「悲傷／感動宣洩」（金）來克制與疏導；這也是為什麼大哭一場、看感人片段或深呼吸放慢節奏，往往能讓暴怒的情緒冷靜下來。",
+      cureTarget:"metal",cureTargetLabel:"金（肺・悲）",
+      nurtureTarget:"water",nurtureTargetLabel:"水（腎・水生木）",
+      care:"早睡養肝、少熬夜動怒、適度拉筋伸展、多吃深綠色蔬果，酸味適量即可。",
+      keys:"木 東 酸 青 綠 風 春 肝 膽 目 眼 眼睛 視力 筋 筋膜 指甲 肩頸 抽筋 怒 生氣 發怒 暴怒 煩躁 脾氣 胸悶 鬱結 血壓 虎 兔 甲 乙 哭 悲勝怒"
+    },
+    fire:{
+      cls:"wx-c-fire",name:"火",title:"火｜心・小腸・舌・脈（血脈）",badge:"南・苦・紅・熱・夏・蛇馬・丙丁",
+      zang:"心",fu:"小腸",guan:"舌（舌頭）",ti:"脈（血脈／心血管）",zhi:"喜",
+      hurtTitle:"喜傷心（「心」對應的是「喜」）",
+      hurtText:"在五行中「心屬火，主喜」。平常愉悅有助循環，但過度亢奮、大喜過望或長期處在高度刺激狀態才會「喜傷心」，導致心神不寧、心悸、失眠或注意力渙散。",
+      cureTitle:"以恐勝喜（用冷靜敬畏收斂亢奮）",
+      cureRule:"水剋火：心屬火主喜；腎屬水主恐",
+      cureText:"因為「水剋火」，當情緒過度激動、得意忘形或興奮睡不著（火旺）時，透過「冷靜敬畏／提醒風險」（水）——例如提醒自己後果、用冷水洗臉、靜坐深呼吸沉澱——能讓浮躁的心神迅速穩下來。",
+      cureTarget:"water",cureTargetLabel:"水（腎・恐）",
+      nurtureTarget:"wood",nurtureTargetLabel:"木（肝・木生火）",
+      care:"情緒平穩戒大起大落、減少熬夜與過量咖啡因、適度有氧運動促進血脈循環。",
+      keys:"火 南 苦 紅 熱 夏 心 心臟 小腸 舌 舌頭 口破 脈 血脈 血管 循環 喜 開心 亢奮 興奮 大喜 激動 心悸 失眠 睡不著 心神不寧 蛇 馬 丙 丁 恐勝喜"
+    },
+    earth:{
+      cls:"wx-c-earth",name:"土",title:"土｜脾胃・口（嘴唇）・肉（肌肉）",badge:"中央・甘・黃・濕・長夏・牛龍羊狗・戊己",
+      zang:"脾",fu:"胃",guan:"口（口腔／嘴唇）",ti:"肉（肌肉／四肢）",zhi:"思",
+      hurtTitle:"思傷脾（思慮過度最傷脾胃）",
+      hurtText:"在五行中「脾屬土，主思」。過度操心、胡思亂想或邊吃飯邊煩惱，會困住屬「土」的脾胃運化功能，容易出現胃口差、胃脹氣、消化不良、四肢無力或身體沉重水腫。",
+      cureTitle:"以怒勝思（用果斷宣洩打破思慮打結）",
+      cureRule:"木剋土：脾屬土主思；肝屬木主怒",
+      cureText:"因為「木剋土」，當人一直鑽牛角尖、想太多停不下來（土鬱）時，需要一點「木」的疏泄與果斷力量——例如乾脆起身運動流汗、果斷說出想法、大聲唱歌抒發，就能把卡住的思緒衝開。",
+      cureTarget:"wood",cureTargetLabel:"木（肝・怒）",
+      nurtureTarget:"fire",nurtureTargetLabel:"火（心・火生土）",
+      care:"三餐定時吃溫熱食物、少冰飲甜膩油炸、減少過度操心，飯後輕鬆散步助運化。",
+      keys:"土 中央 甘 甜 黃 濕 長夏 脾 胃 腸胃 消化 脹氣 胃痛 胃口 口 嘴 嘴唇 肉 肌肉 四肢 水腫 疲倦 思 思慮 焦慮 操心 多慮 鑽牛角尖 牛 龍 羊 狗 戊 己 怒勝思"
+    },
+    metal:{
+      cls:"wx-c-metal",name:"金",title:"金｜肺・大腸・鼻・皮毛（皮膚毛髮）",badge:"西・辛・白・燥・秋・猴雞・庚辛",
+      zang:"肺",fu:"大腸",guan:"鼻（鼻子／呼吸）",ti:"皮毛（皮膚／毛髮）",zhi:"悲",
+      hurtTitle:"悲傷肺（長期悲傷耗損肺氣）",
+      hurtText:"在五行中「肺屬金，主悲」。長期悲傷、憂鬱寡歡或壓抑委屈，會耗損屬「金」的肺氣，常見胸悶氣短、常嘆氣、乾咳過敏、皮膚乾燥發癢或大腸排便不順。",
+      cureTitle:"以喜勝悲（用溫暖愉悅驅散憂鬱）",
+      cureRule:"火剋金：肺屬金主悲；心屬火主喜",
+      cureText:"因為「火剋金」，當陷入悲傷低落、提不起勁（金鬱）時，透過「喜悅與溫暖」（火）——例如看輕鬆喜劇、曬太陽、和開朗親友聊天或做讓自己開心的事——能以溫煦之氣化開憂鬱。",
+      cureTarget:"fire",cureTargetLabel:"火（心・喜）",
+      nurtureTarget:"earth",nurtureTargetLabel:"土（脾・土生金）",
+      care:"多做腹式深呼吸、補充足夠溫水保濕、秋冬防燥，可適量攝取梨子、銀耳、山藥等白色潤肺食材。",
+      keys:"金 西 辛 辣 白 燥 秋 肺 氣管 呼吸 咳嗽 乾咳 氣短 大腸 便秘 排便 鼻 鼻子 過敏 鼻塞 皮毛 皮膚 乾燥 毛髮 悲 悲傷 難過 憂鬱 委屈 嘆氣 哭 猴 雞 庚 辛 喜勝悲"
+    },
+    water:{
+      cls:"wx-c-water",name:"水",title:"水｜腎・膀胱・耳（聽力）・骨（牙齒）",badge:"北・鹹・黑・寒・冬・豬鼠・壬癸",
+      zang:"腎",fu:"膀胱",guan:"耳（耳朵／聽力）",ti:"骨（骨骼／牙齒／腰膝）",zhi:"恐",
+      hurtTitle:"恐傷腎（過度恐懼耗傷腎精）",
+      hurtText:"在五行中「腎屬水，主恐」。長期處在害怕、驚嚇或過度緊繃狀態，會耗傷屬「水」的腎氣與腎精，常見心慌腳軟、腰痠畏冷、頻尿水腫、耳鳴掉髮或精力透支。",
+      cureTitle:"以思勝恐（用理性思考安撫恐懼）",
+      cureRule:"土剋水：腎屬水主恐；脾屬土主思",
+      cureText:"因為「土剋水」，當感到莫名害怕、驚慌失措（水寒動盪）時，透過「理性思考分析」（土）——把擔心的事條列寫下來、查清楚事實、一步步擬定具體對策——看清脈絡後恐懼自然退去。",
+      cureTarget:"earth",cureTargetLabel:"土（脾・思）",
+      nurtureTarget:"metal",nurtureTargetLabel:"金（肺・金生水）",
+      care:"注意腰腹與雙腳保暖、飲食少過鹹重口味、充足睡眠不透支體力，可適量吃黑芝麻、黑豆等黑色食材。",
+      keys:"水 北 鹹 黑 寒 冬 腎 腎臟 膀胱 泌尿 頻尿 水腫 耳 耳朵 聽力 耳鳴 骨 骨骼 牙齒 腰痠 掉髮 畏冷 恐 恐懼 害怕 驚嚇 緊張 慌張 豬 鼠 壬 癸 思勝恐"
+    }
+  };
+  var wxOrder=["wood","fire","earth","metal","water"];
+  var wxResBox=document.getElementById("wx-q-result");
+  var wxQInput=document.getElementById("wx-q-input");
+  var wxQClear=document.getElementById("wx-q-clear");
+  function wxCardHtml(k,matchNote){
+    var d=WX_INTERACTIVE[k];if(!d)return "";
+    return '<div class="wx-qres '+d.cls+'">'+
+      '<div class="wx-qres-hd"><span>'+d.title+(matchNote?' <small style="font-weight:700;opacity:.9">（'+matchNote+'）</small>':'')+'</span><span class="wx-part-badge">'+d.badge+'</span></div>'+
+      '<div class="wx-qres-body">'+
+        '<div class="wx-qres-grid">'+
+          '<div class="wx-qpanel hurt"><h3>臟腑對應：'+d.hurtTitle+'</h3><p>'+d.hurtText+'</p></div>'+
+          '<div class="wx-qpanel cure"><h3>情緒對治：'+d.cureTitle+'</h3><p><b>五行原理：</b>'+d.cureRule+'。</p><p><b>化解方式：</b>'+d.cureText+'</p></div>'+
+        '</div>'+
+        '<div class="wx-part-tags">'+
+          '<div class="wx-part-tag"><b>五臟</b>'+d.zang+'</div>'+
+          '<div class="wx-part-tag"><b>五腑</b>'+d.fu+'</div>'+
+          '<div class="wx-part-tag"><b>五官</b>'+d.guan+'</div>'+
+          '<div class="wx-part-tag"><b>五體</b>'+d.ti+'</div>'+
+        '</div>'+
+        '<p class="wx-part-desc"><b>日常保養：</b>'+d.care+'</p>'+
+        '<div class="wx-qact">'+
+          '<button type="button" data-wx-pick="'+d.cureTarget+'">👉 查看化解方：'+d.cureTargetLabel+'</button>'+
+          '<button type="button" data-wx-pick="'+d.nurtureTarget+'">🌱 查看滋養方：'+d.nurtureTargetLabel+'</button>'+
+        '</div>'+
+      '</div></div>';
+  }
+  function wxSelectKey(k,fromSearch){
+    if(!WX_INTERACTIVE[k]||!wxResBox)return;
+    if(!fromSearch&&wxQInput)wxQInput.value="";
+    wxResBox.innerHTML=wxCardHtml(k,"");
+    document.querySelectorAll("#panel-wuxing [data-wx-pick]").forEach(function(el){
+      var hit=el.getAttribute("data-wx-pick")===k;
+      if(el.tagName==="TR")el.classList.toggle("wx-row-sel",hit);
+      else if(el.closest("#wx-q-emos")||el.closest("#wx-q-parts")||el.closest("#wx-emo-grid"))el.classList.toggle("on",hit);
+    });
+  }
+  function wxRunSearch(){
+    if(!wxQInput||!wxResBox)return;
+    var q=wxQInput.value.trim();
+    if(!q){wxSelectKey("wood",true);return;}
+    var tokens=q.split(/[\s、,，/]+/).filter(Boolean);
+    var hits=wxOrder.filter(function(k){
+      var hay=WX_INTERACTIVE[k].keys+" "+WX_INTERACTIVE[k].hurtTitle+" "+WX_INTERACTIVE[k].cureTitle+" "+WX_INTERACTIVE[k].hurtText+" "+WX_INTERACTIVE[k].cureText;
+      return tokens.every(function(tk){return hay.indexOf(tk)>=0;});
+    });
+    if(!hits.length){
+      wxResBox.innerHTML='<div class="wx-qempty">找不到「'+q.replace(/[&<>"']/g,"")+'」的五行對應，試試輸入：生氣、失眠、眼睛、肝、胃、焦慮、咳嗽、腰痠、恐懼、酸、兔、甲。</div>';
+      return;
+    }
+    wxResBox.innerHTML=hits.map(function(k){return wxCardHtml(k,"符合「"+q.replace(/[&<>"']/g,"")+"」");}).join("");
+    document.querySelectorAll("#panel-wuxing [data-wx-pick]").forEach(function(el){
+      var hit=hits.indexOf(el.getAttribute("data-wx-pick"))>=0;
+      if(el.tagName==="TR")el.classList.toggle("wx-row-sel",hit);
+      else if(el.closest("#wx-q-emos")||el.closest("#wx-q-parts")||el.closest("#wx-emo-grid"))el.classList.toggle("on",hit);
+    });
+  }
+  var wxPanel=document.getElementById("panel-wuxing");
+  if(wxPanel){
+    wxPanel.addEventListener("click",function(e){
+      var pick=e.target.closest("[data-wx-pick]");
+      if(!pick)return;
+      wxSelectKey(pick.getAttribute("data-wx-pick"),false);
+      if(pick.closest("#wx-ref-tbl")||pick.closest("#wx-emo-grid")){
+        wxResBox.scrollIntoView({behavior:"smooth",block:"nearest"});
+      }
+    });
+    if(wxQInput)wxQInput.addEventListener("input",wxRunSearch);
+    if(wxQClear)wxQClear.addEventListener("click",function(){wxQInput.value="";wxSelectKey("wood",true);wxQInput.focus();});
+    wxSelectKey("wood",true);
+  }
 })();
 </script>
-<!-- standalone144 -->
+<!-- standalone145 -->
 </body>
 </html>
