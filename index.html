@@ -1454,7 +1454,7 @@ html.gate-open #gate-lock-btn{display:block}
 <script>
 (function(){try{if(localStorage.getItem("xian-apps-gate-v1")==="9228d90da73a7e612b0a88642a52cfcabf49f406476a3cbd0bce8132e3232ad1"||localStorage.getItem("xian-apps-share-v1:xian-xian-suan-suan")==="acad7e1b30c2f328c137fc64b438e0cb763a4f1c68685fec1c98ee4fec3ea682")document.documentElement.classList.add("gate-open");}catch(e){}})();
 </script>
-<meta name="app-version" content="v21">
+<meta name="app-version" content="v22">
 <style id="xian-editorial-polish">
 body{
   background:#f4efe5;
@@ -1569,21 +1569,21 @@ input:focus,select:focus,textarea:focus{
 .pname{color:#1e4b40!important}
 </style>
 <style id="xian-side-nav">
-/* ===== v18 左側導覽＋手機最窄漢堡收合 ===== */
-.wrap{display:grid;grid-template-columns:220px minmax(0,1fr);align-items:start;max-width:1440px;margin:0 auto;padding:0}
+/* ===== v22 左側導覽（電腦正常寬度 260px＋手機最窄不換行 138px 漢堡預設收合） ===== */
+.wrap{display:grid;grid-template-columns:260px minmax(0,1fr);align-items:start;max-width:1480px;margin:0 auto;padding:0}
 #navToggle{position:fixed;top:calc(10px + env(safe-area-inset-top,0px));left:10px;z-index:55;width:44px;height:44px;min-height:44px;border-radius:12px;border:1.5px solid #d8ccb8;background:#fdfbf6;color:#2b231d;font-size:22px;font-weight:800;line-height:1;display:flex;align-items:center;justify-content:center;box-shadow:0 2px 10px rgba(64,49,28,.14);cursor:pointer;padding:0}
 #navToggle:active{transform:translateY(1px)}
 #navBackdrop{display:none}
-.side-nav{position:sticky;top:0;height:100dvh;overflow-y:auto;overflow-x:hidden;display:flex;flex-direction:column;gap:10px;padding:calc(64px + env(safe-area-inset-top,0px)) 14px calc(18px + env(safe-area-inset-bottom,0px));background:rgba(253,251,246,.94);border-right:1px solid #dfd5c3;box-shadow:2px 0 12px rgba(64,49,28,.05)}
+.side-nav{position:sticky;top:0;height:100dvh;overflow-y:auto;overflow-x:hidden;display:flex;flex-direction:column;gap:12px;padding:calc(66px + env(safe-area-inset-top,0px)) 18px calc(20px + env(safe-area-inset-bottom,0px));background:rgba(253,251,246,.94);border-right:1px solid #dfd5c3;box-shadow:2px 0 12px rgba(64,49,28,.05)}
 .side-nav .site-head{display:flex;flex-direction:column;align-items:flex-start;gap:4px}
-.side-nav .site-head h1{font-size:1.42rem;gap:8px;white-space:nowrap}
-.side-nav .site-brand-ic{width:34px;height:34px;border-radius:9px}
-.side-nav .site-head .sub{display:block;font-size:.76em;line-height:1.4;margin:2px 0 0}
+.side-nav .site-head h1{font-size:1.52rem;gap:9px;white-space:nowrap}
+.side-nav .site-brand-ic{width:38px;height:38px;border-radius:10px}
+.side-nav .site-head .sub{display:block;font-size:.82em;line-height:1.45;margin:2px 0 0}
 .side-nav .ver-row{margin-top:4px;flex-wrap:wrap;gap:6px}
-.side-nav .tabs{position:static!important;display:flex!important;flex-direction:column!important;flex-wrap:nowrap!important;overflow:visible!important;margin:4px 0 0!important;padding:6px!important;gap:5px!important;width:100%}
-.side-nav .tabs button{flex:none!important;width:100%!important;text-align:left!important;padding:10px 14px!important;min-height:44px!important;font-size:.95em!important;white-space:nowrap!important}
-.side-nav .head-tools{margin:6px 0 0;padding-top:12px;border-top:1px solid #dfd5c3;display:flex;flex-direction:column;align-items:stretch;gap:7px;width:100%}
-.side-nav .head-btn{width:100%;justify-content:flex-start;height:40px;min-height:40px;padding:0 12px;font-size:15.5px;white-space:nowrap}
+.side-nav .tabs{position:static!important;display:flex!important;flex-direction:column!important;flex-wrap:nowrap!important;overflow:visible!important;margin:4px 0 0!important;padding:7px!important;gap:6px!important;width:100%}
+.side-nav .tabs button{flex:none!important;width:100%!important;text-align:left!important;padding:11px 16px!important;min-height:46px!important;font-size:1em!important;white-space:nowrap!important}
+.side-nav .head-tools{margin:6px 0 0;padding-top:14px;border-top:1px solid #dfd5c3;display:flex;flex-direction:column;align-items:stretch;gap:8px;width:100%}
+.side-nav .head-btn{width:100%;justify-content:flex-start;height:42px;min-height:42px;padding:0 14px;font-size:16px;white-space:nowrap}
 .side-nav .head-btn.tab-saved.on{background:linear-gradient(180deg,#276354 0%,#1a473c 100%)!important;border-color:#15382f!important;color:#ffffff!important;box-shadow:0 3px 10px rgba(26,71,60,.28)!important}
 .side-nav .head-btn.tab-saved .tab-count{margin-left:auto}
 .main-col{min-width:0;width:100%;max-width:1180px;margin:0 auto;padding:20px 34px 64px}
@@ -1610,7 +1610,7 @@ input:focus,select:focus,textarea:focus{
   .main-col>.mobile-topbar{margin:0 -12px 6px}
   .panel{padding-top:8px}
   #zw-detail,#nm-pick,.nm-pick-panel,#nm-combo-lists{scroll-margin-top:68px}
-  .side-nav{position:fixed;left:0;top:0;z-index:50;width:min(132px,68vw);height:100dvh;padding:calc(58px + env(safe-area-inset-top,0px)) 6px calc(14px + env(safe-area-inset-bottom,0px));gap:8px;background:#f8f4ec;border-right:1px solid #d8ccb8;box-shadow:4px 0 24px rgba(45,35,24,.24);transform:translateX(-106%);transition:transform .22s ease;pointer-events:none}
+  .side-nav{position:fixed;left:0;top:0;z-index:50;width:min(138px,68vw);height:100dvh;padding:calc(58px + env(safe-area-inset-top,0px)) 6px calc(14px + env(safe-area-inset-bottom,0px));gap:8px;background:#f8f4ec;border-right:1px solid #d8ccb8;box-shadow:4px 0 24px rgba(45,35,24,.24);transform:translateX(-106%);transition:transform .22s ease;pointer-events:none}
   body.nav-open .side-nav{transform:translateX(0);pointer-events:auto}
   body.nav-open #navBackdrop{display:block;position:fixed;inset:0;z-index:45;background:rgba(30,20,10,.42)}
   body.nav-open{overflow:hidden}
@@ -1691,15 +1691,15 @@ if(!document.documentElement.classList.contains("gate-open"))input.focus();
 <div class="site-title">
 <h1><img class="site-brand-ic" src="icons/icon-192-v4.png" alt="嫻"><span class="green">嫻嫻</span><span class="red">算算</span></h1>
 <p class="sub">輸入出生年月日時，馬上排盤。</p>
-<div class="ver-row"><span id="app-ver-pill" aria-label="版本">v21</span><button id="gate-lock-btn" type="button">鎖定</button></div>
+<div class="ver-row"><span id="app-ver-pill" aria-label="版本">v22</span><button id="gate-lock-btn" type="button">鎖定</button></div>
 </div>
 </header>
 <nav class="tabs" id="tabs">
-<button data-tab="xianxian" class="on">神豬鑑定</button>
+<button data-tab="xianxian">神豬鑑定</button>
 <button data-tab="bazi">八字排盤</button>
 <button data-tab="hepan">雙人合盤</button>
 <button data-tab="ziwei">紫微斗數</button>
-<button data-tab="xingzuo">星座論述</button>
+<button data-tab="xingzuo" class="on">星座論述</button>
 <button data-tab="name">姓名分析</button>
 </nav>
 <div class="head-tools">
@@ -1711,8 +1711,8 @@ if(!document.documentElement.classList.contains("gate-open"))input.focus();
 <div class="main-col">
 <div class="mobile-topbar">
 <span class="mobile-brand"><img class="site-brand-ic" src="icons/icon-192-v4.png" alt="嫻"><span class="green">嫻嫻</span><span class="red">算算</span></span>
-<span class="mobile-cur-tab" id="mobile-cur-tab">神豬鑑定</span>
-<span class="mobile-ver">v21</span>
+<span class="mobile-cur-tab" id="mobile-cur-tab">星座論述</span>
+<span class="mobile-ver">v22</span>
 </div>
 <span class="export-msg" id="export-bar-msg" role="status"></span>
 
@@ -1738,7 +1738,7 @@ if(!document.documentElement.classList.contains("gate-open"))input.focus();
 <div id="out-zw"></div>
 </section>
 
-<section class="panel" id="panel-xingzuo">
+<section class="panel on" id="panel-xingzuo">
 <div class="card"><h2>星座論述（太陽・月亮・上升）</h2><div id="form-xz"></div></div>
 <div id="out-xz"></div>
 </section>
@@ -1785,7 +1785,7 @@ if(!document.documentElement.classList.contains("gate-open"))input.focus();
 <div id="out-nm"></div>
 </section>
 
-<section class="panel on" id="panel-xianxian">
+<section class="panel" id="panel-xianxian">
 <div class="card"><h2>嫻嫻派・多人關係與貴人雷達</h2>
 <details id="mp-saved-box-top"><summary><span>★ 已存紀錄</span><span class="saved-count mp-saved-count">0 筆</span><span class="saved-hint">點開看 ▾</span></summary>
 <details class="note-fold"><summary>說明 ▾</summary><p class="note">關掉重開是乾淨畫面，這一組不會自己跑回來；要看舊的從「★ 已存紀錄」載入。按清除本頁清目前這一組。全新一組按分析自動存成新一筆（不跳問）；載入舊紀錄後有修正，按分析會問「蓋過上一筆，還是存成新的一筆」，改字當下不會動到已存紀錄；完全沒改不重複存。點一筆看摘要，可載入重新分析或刪除；只存這台裝置，不上傳，清除瀏覽器資料會一併刪掉。下方也有同一個入口，上下是同一份紀錄。</p><button class="btn2" type="button" data-close="details">收合</button></details>
@@ -16128,6 +16128,6 @@ if(typeof document!=="undefined"&&document.getElementById("form-bz"))init();
   });
 })();
 </script>
-<!-- standalone146 -->
+<!-- standalone147 -->
 </body>
 </html>
