@@ -1454,7 +1454,7 @@ html.gate-open #gate-lock-btn{display:block}
 <script>
 (function(){try{if(localStorage.getItem("xian-apps-gate-v1")==="9228d90da73a7e612b0a88642a52cfcabf49f406476a3cbd0bce8132e3232ad1"||localStorage.getItem("xian-apps-share-v1:xian-xian-suan-suan")==="acad7e1b30c2f328c137fc64b438e0cb763a4f1c68685fec1c98ee4fec3ea682")document.documentElement.classList.add("gate-open");}catch(e){}})();
 </script>
-<meta name="app-version" content="v18">
+<meta name="app-version" content="v19">
 <style id="xian-editorial-polish">
 body{
   background:#f4efe5;
@@ -1630,7 +1630,41 @@ input:focus,select:focus,textarea:focus{
   #navToggle,#navBackdrop,.side-nav,.mobile-topbar{display:none!important}
   .wrap,body.nav-closed .wrap{display:block!important;max-width:none!important;padding:0!important}
   .main-col,body.nav-closed .main-col{padding:0!important;max-width:none!important}
+  .wx-filter{display:none!important}
+  .wx-part-card{break-inside:avoid}
 }
+/* ===== 五行部位對照頁（v19） ===== */
+.wx-tbl-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;border:1px solid #d8ccb8;border-radius:12px;background:#fff;margin:10px 0 6px}
+.wx-ref-tbl{width:100%;min-width:680px;border-collapse:collapse;margin:0;font-size:.94em;text-align:center}
+.wx-ref-tbl th,.wx-ref-tbl td{border:1px solid rgba(44,38,32,.22);padding:9px 7px;text-align:center;vertical-align:middle;white-space:nowrap}
+.wx-ref-tbl thead th{background:#e5e1d8;color:#231e18;font-weight:900}
+.wx-ref-tbl th:first-child,.wx-ref-tbl td:first-child{position:sticky;left:0;z-index:2;font-weight:900;min-width:3.2em}
+.wx-ref-tbl thead th:first-child{z-index:3}
+.wx-ref-tbl tr.wx-row-wood td{background:#66a34a;color:#111;font-weight:700}
+.wx-ref-tbl tr.wx-row-fire td{background:#c61a14;color:#fff;font-weight:700}
+.wx-ref-tbl tr.wx-row-earth td{background:#bd8c08;color:#111;font-weight:700}
+.wx-ref-tbl tr.wx-row-metal td{background:#ffffff;color:#111;font-weight:700}
+.wx-ref-tbl tr.wx-row-water td{background:#181818;color:#fff;font-weight:700}
+.wx-filter{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 12px}
+.wx-filter button{border:1.5px solid #d8ccb8;background:#fdfbf6;color:#3f362c;border-radius:999px;padding:6px 14px;min-height:38px;font-size:.94em;font-weight:800;cursor:pointer;white-space:nowrap}
+.wx-filter button.on{background:linear-gradient(180deg,#276354 0%,#1a473c 100%);border-color:#15382f;color:#fff}
+.wx-parts-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(320px,100%),1fr));gap:12px}
+.wx-part-card{background:#fffdf9;border:1.5px solid #dfd5c3;border-radius:16px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 2px 8px rgba(64,49,28,.06)}
+.wx-part-card[hidden]{display:none}
+.wx-part-hd{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 14px;font-weight:900;font-size:1.08em}
+.wx-part-card.wx-c-wood .wx-part-hd{background:#5c9942;color:#fff}
+.wx-part-card.wx-c-fire .wx-part-hd{background:#c61a14;color:#fff}
+.wx-part-card.wx-c-earth .wx-part-hd{background:#bd8c08;color:#fff}
+.wx-part-card.wx-c-metal .wx-part-hd{background:#edeae2;color:#231e18;border-bottom:1px solid #d8ccb8}
+.wx-part-card.wx-c-water .wx-part-hd{background:#23211e;color:#fff}
+.wx-part-badge{font-size:.82em;padding:2px 10px;border-radius:999px;background:rgba(255,255,255,.22);font-weight:800;white-space:nowrap}
+.wx-part-card.wx-c-metal .wx-part-badge{background:#fff;border:1px solid #cfc6b5;color:#3f362c}
+.wx-part-body{padding:12px 14px 14px;display:flex;flex-direction:column;gap:8px}
+.wx-part-tags{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+.wx-part-tag{background:#f5efe2;border:1px solid #e3dac8;border-radius:10px;padding:6px 10px;font-size:.92em;line-height:1.4}
+.wx-part-tag b{color:#2b231d;margin-right:4px}
+.wx-part-meta{font-size:.86em;color:#6c6356;line-height:1.55;padding:6px 10px;background:#faf6ee;border-radius:10px;border:1px dashed #dfd5c3}
+.wx-part-desc{margin:0;font-size:.95em;line-height:1.68;color:#2c2620}
 </style>
 </head>
 <body>
@@ -1691,11 +1725,12 @@ if(!document.documentElement.classList.contains("gate-open"))input.focus();
 <div class="site-title">
 <h1><img class="site-brand-ic" src="icons/icon-192-v4.png" alt="嫻"><span class="green">嫻嫻</span><span class="red">算算</span></h1>
 <p class="sub">輸入出生年月日時，馬上排盤。</p>
-<div class="ver-row"><span id="app-ver-pill" aria-label="版本">v18</span><button id="gate-lock-btn" type="button">鎖定</button></div>
+<div class="ver-row"><span id="app-ver-pill" aria-label="版本">v19</span><button id="gate-lock-btn" type="button">鎖定</button></div>
 </div>
 </header>
 <nav class="tabs" id="tabs">
 <button data-tab="xianxian" class="on">神豬鑑定</button>
+<button data-tab="wuxing">五行部位</button>
 <button data-tab="bazi">八字排盤</button>
 <button data-tab="hepan">雙人合盤</button>
 <button data-tab="ziwei">紫微斗數</button>
@@ -1712,9 +1747,117 @@ if(!document.documentElement.classList.contains("gate-open"))input.focus();
 <div class="mobile-topbar">
 <span class="mobile-brand"><img class="site-brand-ic" src="icons/icon-192-v4.png" alt="嫻"><span class="green">嫻嫻</span><span class="red">算算</span></span>
 <span class="mobile-cur-tab" id="mobile-cur-tab">神豬鑑定</span>
-<span class="mobile-ver">v18</span>
+<span class="mobile-ver">v19</span>
 </div>
 <span class="export-msg" id="export-bar-msg" role="status"></span>
+
+<section class="panel" id="panel-wuxing">
+<div class="card">
+<h2>五行對應總表（五臟・五腑・五官・五體）</h2>
+<p class="note" style="margin:0 0 6px">手機可左右滑動看完整 13 欄，最左側「五行」固定不動方便對照。</p>
+<div class="wx-tbl-wrap">
+<table class="wx-ref-tbl" aria-label="五行對應總表">
+<thead>
+<tr><th>五行</th><th>五向</th><th>五味</th><th>五色</th><th>五氣</th><th>五季</th><th>五臟</th><th>五腑</th><th>五官</th><th>五體</th><th>五志</th><th>生肖</th><th>干支</th></tr>
+</thead>
+<tbody>
+<tr class="wx-row-wood"><td>木</td><td>東</td><td>酸</td><td>青</td><td>風</td><td>春</td><td>肝</td><td>膽</td><td>目</td><td>筋</td><td>怒</td><td>虎兔</td><td>甲乙</td></tr>
+<tr class="wx-row-fire"><td>火</td><td>南</td><td>苦</td><td>紅</td><td>熱</td><td>夏</td><td>心</td><td>小腸</td><td>舌</td><td>脈</td><td>喜</td><td>蛇馬</td><td>丙丁</td></tr>
+<tr class="wx-row-earth"><td>土</td><td>中央</td><td>甘</td><td>黃</td><td>濕</td><td>長夏</td><td>脾</td><td>胃</td><td>口</td><td>肉</td><td>思</td><td>牛龍羊狗</td><td>戊己</td></tr>
+<tr class="wx-row-metal"><td>金</td><td>西</td><td>辛</td><td>白</td><td>燥</td><td>秋</td><td>肺</td><td>大腸</td><td>鼻</td><td>皮毛</td><td>悲</td><td>猴雞</td><td>庚辛</td></tr>
+<tr class="wx-row-water"><td>水</td><td>北</td><td>鹹</td><td>黑</td><td>寒</td><td>冬</td><td>腎</td><td>膀胱</td><td>耳</td><td>骨</td><td>恐</td><td>豬鼠</td><td>壬癸</td></tr>
+</tbody>
+</table>
+</div>
+<p class="note" style="margin:6px 0 0">※ 五體依傳統《黃帝內經》正確對應整理：肝主筋（木）、心主脈（火）、脾主肉（土）、肺主皮毛（金）、腎主骨（水）。</p>
+</div>
+
+<div class="card">
+<h2>五行代表身體部位與簡短說明</h2>
+<div class="wx-filter" id="wx-filter" role="group" aria-label="篩選五行">
+<button type="button" class="on" data-wx-f="all">全部五行</button>
+<button type="button" data-wx-f="wood">木・肝膽</button>
+<button type="button" data-wx-f="fire">火・心小腸</button>
+<button type="button" data-wx-f="earth">土・脾胃</button>
+<button type="button" data-wx-f="metal">金・肺大腸</button>
+<button type="button" data-wx-f="water">水・腎膀胱</button>
+</div>
+<div class="wx-parts-grid" id="wx-parts-grid">
+
+<article class="wx-part-card wx-c-wood" data-wx="wood">
+<div class="wx-part-hd"><span>木｜肝膽・目・筋</span><span class="wx-part-badge">甲乙・虎兔</span></div>
+<div class="wx-part-body">
+<div class="wx-part-tags">
+<div class="wx-part-tag"><b>五臟</b>肝</div>
+<div class="wx-part-tag"><b>五腑</b>膽</div>
+<div class="wx-part-tag"><b>五官</b>目（眼睛）</div>
+<div class="wx-part-tag"><b>五體</b>筋（筋膜／指甲）</div>
+</div>
+<div class="wx-part-meta">方位：東｜味：酸｜色：青綠｜季：春｜氣：風｜情志：怒</div>
+<p class="wx-part-desc">木主疏泄與舒展，對應肝膽代謝、眼睛視力與全身筋絡彈性。木偏弱或過旺時，常見眼睛乾澀、肩頸筋緊、易怒煩躁或睡眠淺；保養重點在早睡養肝、少熬夜生氣、多伸展並吃深綠色蔬果。</p>
+</div>
+</article>
+
+<article class="wx-part-card wx-c-fire" data-wx="fire">
+<div class="wx-part-hd"><span>火｜心・小腸・舌・脈</span><span class="wx-part-badge">丙丁・蛇馬</span></div>
+<div class="wx-part-body">
+<div class="wx-part-tags">
+<div class="wx-part-tag"><b>五臟</b>心</div>
+<div class="wx-part-tag"><b>五腑</b>小腸</div>
+<div class="wx-part-tag"><b>五官</b>舌（舌頭）</div>
+<div class="wx-part-tag"><b>五體</b>脈（血脈／循環）</div>
+</div>
+<div class="wx-part-meta">方位：南｜味：苦｜色：紅｜季：夏｜氣：熱｜情志：喜</div>
+<p class="wx-part-desc">火主血脈與神志，對應心臟循環、小腸吸收、舌頭口腔與精神睡眠。火旺易心悸失眠、口乾舌破、血壓波動；火弱則手腳偏涼、精神不濟。保養重點在情緒平穩、少操勞熬夜與適度有氧運動。</p>
+</div>
+</article>
+
+<article class="wx-part-card wx-c-earth" data-wx="earth">
+<div class="wx-part-hd"><span>土｜脾胃・口・肉</span><span class="wx-part-badge">戊己・牛龍羊狗</span></div>
+<div class="wx-part-body">
+<div class="wx-part-tags">
+<div class="wx-part-tag"><b>五臟</b>脾</div>
+<div class="wx-part-tag"><b>五腑</b>胃</div>
+<div class="wx-part-tag"><b>五官</b>口（口腔／唇）</div>
+<div class="wx-part-tag"><b>五體</b>肉（肌肉／四肢）</div>
+</div>
+<div class="wx-part-meta">方位：中央｜味：甘｜色：黃｜季：長夏｜氣：濕｜情志：思</div>
+<p class="wx-part-desc">土主運化與吸收，對應脾胃消化、口腔嘴唇與四肢肌肉氣力。思慮過多或愛吃冰冷油膩容易傷土，常見脹氣、胃口差、身體沉重或水腫。保養重點在三餐定時溫熱、少生冷甜膩與放寬心少鑽牛角尖。</p>
+</div>
+</article>
+
+<article class="wx-part-card wx-c-metal" data-wx="metal">
+<div class="wx-part-hd"><span>金｜肺・大腸・鼻・皮毛</span><span class="wx-part-badge">庚辛・猴雞</span></div>
+<div class="wx-part-body">
+<div class="wx-part-tags">
+<div class="wx-part-tag"><b>五臟</b>肺</div>
+<div class="wx-part-tag"><b>五腑</b>大腸</div>
+<div class="wx-part-tag"><b>五官</b>鼻（鼻子／呼吸）</div>
+<div class="wx-part-tag"><b>五體</b>皮毛（皮膚／毛髮）</div>
+</div>
+<div class="wx-part-meta">方位：西｜味：辛｜色：白｜季：秋｜氣：燥｜情志：悲</div>
+<p class="wx-part-desc">金主呼吸與排濁，對應肺部氣管、鼻腔過敏、大腸排便與皮膚毛髮。金弱或受燥氣影響時，常見鼻塞乾咳、皮膚乾燥發癢、排便不順或情緒低落。保養重點在深呼吸運動、多喝溫水保濕與吃白色潤肺食材。</p>
+</div>
+</article>
+
+<article class="wx-part-card wx-c-water" data-wx="water">
+<div class="wx-part-hd"><span>水｜腎・膀胱・耳・骨</span><span class="wx-part-badge">壬癸・豬鼠</span></div>
+<div class="wx-part-body">
+<div class="wx-part-tags">
+<div class="wx-part-tag"><b>五臟</b>腎</div>
+<div class="wx-part-tag"><b>五腑</b>膀胱</div>
+<div class="wx-part-tag"><b>五官</b>耳（耳朵／聽力）</div>
+<div class="wx-part-tag"><b>五體</b>骨（骨骼／牙齒）</div>
+</div>
+<div class="wx-part-meta">方位：北｜味：鹹｜色：黑｜季：冬｜氣：寒｜情志：恐</div>
+<p class="wx-part-desc">水主藏精與水液代謝，對應腎臟膀胱泌尿、腰膝骨骼牙齒、聽力耳鳴與生殖內分泌。過度勞累或受寒易腰痠畏冷、頻尿水腫、疲倦耳鳴。保養重點在腰腳保暖、飲食少過鹹、適度吃黑色食材與充足休息。</p>
+</div>
+</article>
+
+</div>
+<p class="note" style="margin:12px 0 0">※ 本頁為傳統五行與身體部位基礎對照，方便搭配八字或姓名五行參考；健康問題請以專業醫師診斷為準。</p>
+</div>
+</section>
 
 <section class="panel" id="panel-bazi">
 <div class="card"><h2>輸入出生資料</h2><div id="form-bz"></div></div>
@@ -15286,7 +15429,7 @@ function exportBuildCleanCSS(rawCssList,checkedIds){
     else if(id==="out-xz")want.xz=true;
     else if(id==="out-nm")want.nm=true;
   });
-  var dropRe=/(#xian-gate|#gate\b|\.gate-open|\.gate-card|\.gate-err|\.gate-note|#gate-lock-btn|#navToggle|#navBackdrop|\.side-nav|\.main-col|\.mobile-topbar|\.mobile-brand|\.mobile-cur-tab|\.mobile-ver|\.nav-open|\.nav-closed|\.tabs\b|\.picker\b|\.pk-grid|\.pickbtn|\.pickwrap|\.zw-modal|\.modal-|\.saved-|\.people-|\.export-toolbar|\.export-bar|\.export-checks|\.export-actions|\.export-page-btn|\.head-btn|\.head-tools|\.site-head|\.ver-row|#app-ver-pill|\.seg\b|\.dst-hint|\.clear-tab-btn|\.flexbtns|\.btn\b|\.btn2\b|\bform\b|\binput\b|\bselect\b|\btextarea\b|\bbutton\b|\.zw-year-pills|\.zw-year-pill|\.zw-topic-bar|\.zw-topic-hint|\.zw-howto|\.zw-center-hint|\.zw-op-hint|\.zw-detail|#zw-detail|\.copy-msg|\.nm-pick|\.nm-trial|\.nm-combo-filter|\.dir-cell|\.dir-legend|:(hover|active|focus-visible|focus)\b)/;
+  var dropRe=/(#xian-gate|#gate\b|\.gate-open|\.gate-card|\.gate-err|\.gate-note|#gate-lock-btn|#navToggle|#navBackdrop|\.side-nav|\.main-col|\.mobile-topbar|\.mobile-brand|\.mobile-cur-tab|\.mobile-ver|\.nav-open|\.nav-closed|\.wx-tbl-wrap|\.wx-ref-tbl|\.wx-row-|\.wx-filter|\.wx-parts-grid|\.wx-part-|\.tabs\b|\.picker\b|\.pk-grid|\.pickbtn|\.pickwrap|\.zw-modal|\.modal-|\.saved-|\.people-|\.export-toolbar|\.export-bar|\.export-checks|\.export-actions|\.export-page-btn|\.head-btn|\.head-tools|\.site-head|\.ver-row|#app-ver-pill|\.seg\b|\.dst-hint|\.clear-tab-btn|\.flexbtns|\.btn\b|\.btn2\b|\bform\b|\binput\b|\bselect\b|\btextarea\b|\bbutton\b|\.zw-year-pills|\.zw-year-pill|\.zw-topic-bar|\.zw-topic-hint|\.zw-howto|\.zw-center-hint|\.zw-op-hint|\.zw-detail|#zw-detail|\.copy-msg|\.nm-pick|\.nm-trial|\.nm-combo-filter|\.dir-cell|\.dir-legend|:(hover|active|focus-visible|focus)\b)/;
   function keepSelector(sel){
     if(!sel||dropRe.test(sel))return false;
     var hasMp=/\.mp-(?!impact\b)/.test(sel);
@@ -16126,8 +16269,20 @@ if(typeof document!=="undefined"&&document.getElementById("form-bz"))init();
       }
     }
   });
+  var wxFilter=document.getElementById("wx-filter");
+  if(wxFilter){
+    wxFilter.addEventListener("click",function(e){
+      var b=e.target.closest("button[data-wx-f]");
+      if(!b)return;
+      var val=b.getAttribute("data-wx-f");
+      wxFilter.querySelectorAll("button").forEach(function(x){x.classList.toggle("on",x===b);});
+      document.querySelectorAll("#wx-parts-grid .wx-part-card").forEach(function(c){
+        c.hidden=(val!=="all"&&c.getAttribute("data-wx")!==val);
+      });
+    });
+  }
 })();
 </script>
-<!-- standalone143 -->
+<!-- standalone144 -->
 </body>
 </html>
