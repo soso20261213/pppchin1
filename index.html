@@ -1454,7 +1454,7 @@ html.gate-open #gate-lock-btn{display:block}
 <script>
 (function(){try{if(localStorage.getItem("xian-apps-gate-v1")==="9228d90da73a7e612b0a88642a52cfcabf49f406476a3cbd0bce8132e3232ad1"||localStorage.getItem("xian-apps-share-v1:xian-xian-suan-suan")==="acad7e1b30c2f328c137fc64b438e0cb763a4f1c68685fec1c98ee4fec3ea682")document.documentElement.classList.add("gate-open");}catch(e){}})();
 </script>
-<meta name="app-version" content="v17">
+<meta name="app-version" content="v18">
 <style id="xian-editorial-polish">
 body{
   background:#f4efe5;
@@ -1568,6 +1568,70 @@ input:focus,select:focus,textarea:focus{
 /* 人名維持安全墨玉深綠，絕不用紅字 */
 .pname{color:#1e4b40!important}
 </style>
+<style id="xian-side-nav">
+/* ===== v18 左側導覽＋手機最窄漢堡收合 ===== */
+.wrap{display:grid;grid-template-columns:220px minmax(0,1fr);align-items:start;max-width:1440px;margin:0 auto;padding:0}
+#navToggle{position:fixed;top:calc(10px + env(safe-area-inset-top,0px));left:10px;z-index:55;width:44px;height:44px;min-height:44px;border-radius:12px;border:1.5px solid #d8ccb8;background:#fdfbf6;color:#2b231d;font-size:22px;font-weight:800;line-height:1;display:flex;align-items:center;justify-content:center;box-shadow:0 2px 10px rgba(64,49,28,.14);cursor:pointer;padding:0}
+#navToggle:active{transform:translateY(1px)}
+#navBackdrop{display:none}
+.side-nav{position:sticky;top:0;height:100dvh;overflow-y:auto;overflow-x:hidden;display:flex;flex-direction:column;gap:10px;padding:calc(64px + env(safe-area-inset-top,0px)) 14px calc(18px + env(safe-area-inset-bottom,0px));background:rgba(253,251,246,.94);border-right:1px solid #dfd5c3;box-shadow:2px 0 12px rgba(64,49,28,.05)}
+.side-nav .site-head{display:flex;flex-direction:column;align-items:flex-start;gap:4px}
+.side-nav .site-head h1{font-size:1.42rem;gap:8px;white-space:nowrap}
+.side-nav .site-brand-ic{width:34px;height:34px;border-radius:9px}
+.side-nav .site-head .sub{display:block;font-size:.76em;line-height:1.4;margin:2px 0 0}
+.side-nav .ver-row{margin-top:4px;flex-wrap:wrap;gap:6px}
+.side-nav .tabs{position:static!important;display:flex!important;flex-direction:column!important;flex-wrap:nowrap!important;overflow:visible!important;margin:4px 0 0!important;padding:6px!important;gap:5px!important;width:100%}
+.side-nav .tabs button{flex:none!important;width:100%!important;text-align:left!important;padding:10px 14px!important;min-height:44px!important;font-size:.95em!important;white-space:nowrap!important}
+.side-nav .head-tools{margin:6px 0 0;padding-top:12px;border-top:1px solid #dfd5c3;display:flex;flex-direction:column;align-items:stretch;gap:7px;width:100%}
+.side-nav .head-btn{width:100%;justify-content:flex-start;height:40px;min-height:40px;padding:0 12px;font-size:15.5px;white-space:nowrap}
+.side-nav .head-btn.tab-saved.on{background:linear-gradient(180deg,#276354 0%,#1a473c 100%)!important;border-color:#15382f!important;color:#ffffff!important;box-shadow:0 3px 10px rgba(26,71,60,.28)!important}
+.side-nav .head-btn.tab-saved .tab-count{margin-left:auto}
+.main-col{min-width:0;width:100%;max-width:1180px;margin:0 auto;padding:20px 34px 64px}
+.mobile-topbar{display:none}
+#export-bar-msg{text-align:left;margin:0 0 6px}
+#zw-detail,#nm-pick,.nm-pick-panel,#nm-combo-lists{scroll-margin-top:18px}
+@media(min-width:900px){
+  body.nav-closed .wrap{grid-template-columns:0 minmax(0,1fr)}
+  body.nav-closed .side-nav{visibility:hidden;padding-left:0;padding-right:0;border-right:none;overflow:hidden;box-shadow:none}
+  body.nav-closed .main-col{padding-top:62px}
+}
+/* ===== 手機最窄款漢堡抽屜（寬度 132px，字不換行、單指好點） ===== */
+@media(max-width:899.98px){
+  .wrap{display:block;max-width:none;padding:0}
+  #navToggle{top:calc(6px + env(safe-area-inset-top,0px));left:8px;width:42px;height:42px;min-height:42px;font-size:21px}
+  .mobile-topbar{display:flex;align-items:center;gap:8px;position:sticky;top:0;z-index:35;min-height:calc(54px + env(safe-area-inset-top,0px));padding:calc(6px + env(safe-area-inset-top,0px)) 12px 6px 58px;background:rgba(248,244,236,.95);backdrop-filter:blur(8px);border-bottom:1px solid #dfd5c3}
+  .mobile-brand{display:inline-flex;align-items:center;gap:6px;font-family:"Noto Serif TC","DFKai-SB",serif;font-weight:900;font-size:1.18rem;letter-spacing:.05em;white-space:nowrap}
+  .mobile-brand .site-brand-ic{width:28px;height:28px;border-radius:8px;box-shadow:0 2px 6px rgba(143,22,27,.2)}
+  .mobile-brand .green{color:#1e4b40}
+  .mobile-brand .red{color:#8f161b}
+  .mobile-cur-tab{margin-left:auto;padding:2px 10px;border-radius:999px;background:#e9e1d2;border:1px solid #d8ccb8;color:#1e4b40;font-size:13.5px;font-weight:800;white-space:nowrap}
+  .mobile-ver{padding:1px 7px;border-radius:999px;background:#f2e6d6;color:#8f161b;border:1px solid #dfc5b8;font-size:11.5px;font-weight:800;font-family:ui-monospace,Consolas,sans-serif;white-space:nowrap}
+  .main-col{padding:0 12px 44px;max-width:none}
+  .main-col>.mobile-topbar{margin:0 -12px 6px}
+  .panel{padding-top:8px}
+  #zw-detail,#nm-pick,.nm-pick-panel,#nm-combo-lists{scroll-margin-top:68px}
+  .side-nav{position:fixed;left:0;top:0;z-index:50;width:min(132px,68vw);height:100dvh;padding:calc(58px + env(safe-area-inset-top,0px)) 6px calc(14px + env(safe-area-inset-bottom,0px));gap:8px;background:#f8f4ec;border-right:1px solid #d8ccb8;box-shadow:4px 0 24px rgba(45,35,24,.24);transform:translateX(-106%);transition:transform .22s ease;pointer-events:none}
+  body.nav-open .side-nav{transform:translateX(0);pointer-events:auto}
+  body.nav-open #navBackdrop{display:block;position:fixed;inset:0;z-index:45;background:rgba(30,20,10,.42)}
+  body.nav-open{overflow:hidden}
+  .side-nav .site-head{order:3;margin-top:auto;padding-top:8px;border-top:1px solid #dfd5c3;width:100%}
+  .side-nav .site-head h1,.side-nav .site-head .sub{display:none!important}
+  .side-nav .ver-row{width:100%;justify-content:space-between;gap:4px;margin-top:0}
+  .side-nav #gate-lock-btn{padding:0 9px;font-size:12px}
+  .side-nav .tabs{order:1;margin:0!important;padding:4px!important;gap:4px!important;border-radius:12px!important}
+  .side-nav .tabs button{padding:9px 8px!important;min-height:42px!important;font-size:16px!important;text-align:center!important;border-radius:9px!important}
+  .side-nav .head-tools{order:2;margin-top:2px;padding-top:8px;gap:6px}
+  .side-nav .head-btn{height:38px;min-height:38px;padding:0 8px;font-size:14px;gap:4px;border-radius:10px}
+  .side-nav .head-btn.tab-saved .tab-count{font-size:11px;padding:0 6px}
+  .hb-long{display:none!important}
+  .hb-short{display:inline!important}
+}
+@media print{
+  #navToggle,#navBackdrop,.side-nav,.mobile-topbar{display:none!important}
+  .wrap,body.nav-closed .wrap{display:block!important;max-width:none!important;padding:0!important}
+  .main-col,body.nav-closed .main-col{padding:0!important;max-width:none!important}
+}
+</style>
 </head>
 <body>
 <div id="gate" role="dialog" aria-modal="true" aria-label="密碼門">
@@ -1620,19 +1684,16 @@ if(!document.documentElement.classList.contains("gate-open"))input.focus();
 })();
 </script>
 <div class="wrap">
+<button type="button" id="navToggle" aria-label="開關導覽選單" aria-expanded="true">☰</button>
+<div id="navBackdrop" aria-hidden="true"></div>
+<aside class="side-nav" id="sideNav" aria-label="主要導覽">
 <header class="site-head">
 <div class="site-title">
 <h1><img class="site-brand-ic" src="icons/icon-192-v4.png" alt="嫻"><span class="green">嫻嫻</span><span class="red">算算</span></h1>
 <p class="sub">輸入出生年月日時，馬上排盤。</p>
-<div class="ver-row"><span id="app-ver-pill" aria-label="版本">v17</span><button id="gate-lock-btn" type="button">鎖定</button></div>
-</div>
-<div class="head-tools">
-<button class="head-btn" type="button" id="site-info-btn" aria-label="本站說明"><span class="hb-long">ⓘ 說明</span><span class="hb-short" aria-hidden="true">ⓘ</span></button>
-<button class="head-btn tab-saved" type="button" id="saved-tab-btn" data-tab="saved" aria-label="已算紀錄">📋 紀錄 <span class="saved-count tab-count" id="saved-tab-count">0</span></button>
-<button class="head-btn head-export" type="button" id="export-all-btn" aria-label="匯出分析，預覽後列印／存 PDF（預設只勾目前分頁）"><span class="hb-long">🖨️ 匯出 / 存 PDF</span><span class="hb-short" aria-hidden="true">🖨️ PDF</span></button>
+<div class="ver-row"><span id="app-ver-pill" aria-label="版本">v18</span><button id="gate-lock-btn" type="button">鎖定</button></div>
 </div>
 </header>
-<span class="export-msg" id="export-bar-msg" role="status"></span>
 <nav class="tabs" id="tabs">
 <button data-tab="xianxian" class="on">神豬鑑定</button>
 <button data-tab="bazi">八字排盤</button>
@@ -1641,6 +1702,19 @@ if(!document.documentElement.classList.contains("gate-open"))input.focus();
 <button data-tab="xingzuo">星座論述</button>
 <button data-tab="name">姓名分析</button>
 </nav>
+<div class="head-tools">
+<button class="head-btn tab-saved" type="button" id="saved-tab-btn" data-tab="saved" aria-label="已算紀錄">📋 紀錄 <span class="saved-count tab-count" id="saved-tab-count">0</span></button>
+<button class="head-btn head-export" type="button" id="export-all-btn" aria-label="匯出分析，預覽後列印／存 PDF（預設只勾目前分頁）"><span class="hb-long">🖨️ 匯出 / 存 PDF</span><span class="hb-short" aria-hidden="true">🖨️ PDF</span></button>
+<button class="head-btn" type="button" id="site-info-btn" aria-label="本站說明"><span class="hb-long">ⓘ 說明</span><span class="hb-short" aria-hidden="true">ⓘ 說明</span></button>
+</div>
+</aside>
+<div class="main-col">
+<div class="mobile-topbar">
+<span class="mobile-brand"><img class="site-brand-ic" src="icons/icon-192-v4.png" alt="嫻"><span class="green">嫻嫻</span><span class="red">算算</span></span>
+<span class="mobile-cur-tab" id="mobile-cur-tab">神豬鑑定</span>
+<span class="mobile-ver">v18</span>
+</div>
+<span class="export-msg" id="export-bar-msg" role="status"></span>
 
 <section class="panel" id="panel-bazi">
 <div class="card"><h2>輸入出生資料</h2><div id="form-bz"></div></div>
@@ -1797,6 +1871,7 @@ if(!document.documentElement.classList.contains("gate-open"))input.focus();
 <ol class="num" id="glossary"></ol>
 <button class="btn2" type="button" data-close="details">收合說明</button>
 </details>
+</div>
 </div>
 <div id="export-back" hidden role="dialog" aria-modal="true" aria-label="匯出預覽">
 <div class="export-toolbar"><div class="export-toolbar-in">
@@ -9095,6 +9170,11 @@ function switchTab(name){
   if(curP)shareCapture(curP);
   document.querySelectorAll("#tabs button, #saved-tab-btn").forEach(function(b){
     b.classList.toggle("on",b.getAttribute("data-tab")===name);});
+  var mct=$("mobile-cur-tab");
+  if(mct){
+    var activeBtn=document.querySelector('#tabs button[data-tab="'+name+'"]');
+    mct.textContent=activeBtn?activeBtn.textContent:(name==="saved"?"已算紀錄":"");
+  }
   document.querySelectorAll(".panel").forEach(function(p){
     p.classList.toggle("on",p.id==="panel-"+name);});
   var targetP=TAB_SHARE[name];
@@ -15206,7 +15286,7 @@ function exportBuildCleanCSS(rawCssList,checkedIds){
     else if(id==="out-xz")want.xz=true;
     else if(id==="out-nm")want.nm=true;
   });
-  var dropRe=/(#xian-gate|#gate\b|\.gate-open|\.gate-card|\.gate-err|\.gate-note|#gate-lock-btn|\.tabs\b|\.picker\b|\.pk-grid|\.pickbtn|\.pickwrap|\.zw-modal|\.modal-|\.saved-|\.people-|\.export-toolbar|\.export-bar|\.export-checks|\.export-actions|\.export-page-btn|\.head-btn|\.head-tools|\.site-head|\.ver-row|#app-ver-pill|\.seg\b|\.dst-hint|\.clear-tab-btn|\.flexbtns|\.btn\b|\.btn2\b|\bform\b|\binput\b|\bselect\b|\btextarea\b|\bbutton\b|\.zw-year-pills|\.zw-year-pill|\.zw-topic-bar|\.zw-topic-hint|\.zw-howto|\.zw-center-hint|\.zw-op-hint|\.zw-detail|#zw-detail|\.copy-msg|\.nm-pick|\.nm-trial|\.nm-combo-filter|\.dir-cell|\.dir-legend|:(hover|active|focus-visible|focus)\b)/;
+  var dropRe=/(#xian-gate|#gate\b|\.gate-open|\.gate-card|\.gate-err|\.gate-note|#gate-lock-btn|#navToggle|#navBackdrop|\.side-nav|\.main-col|\.mobile-topbar|\.mobile-brand|\.mobile-cur-tab|\.mobile-ver|\.nav-open|\.nav-closed|\.tabs\b|\.picker\b|\.pk-grid|\.pickbtn|\.pickwrap|\.zw-modal|\.modal-|\.saved-|\.people-|\.export-toolbar|\.export-bar|\.export-checks|\.export-actions|\.export-page-btn|\.head-btn|\.head-tools|\.site-head|\.ver-row|#app-ver-pill|\.seg\b|\.dst-hint|\.clear-tab-btn|\.flexbtns|\.btn\b|\.btn2\b|\bform\b|\binput\b|\bselect\b|\btextarea\b|\bbutton\b|\.zw-year-pills|\.zw-year-pill|\.zw-topic-bar|\.zw-topic-hint|\.zw-howto|\.zw-center-hint|\.zw-op-hint|\.zw-detail|#zw-detail|\.copy-msg|\.nm-pick|\.nm-trial|\.nm-combo-filter|\.dir-cell|\.dir-legend|:(hover|active|focus-visible|focus)\b)/;
   function keepSelector(sel){
     if(!sel||dropRe.test(sel))return false;
     var hasMp=/\.mp-(?!impact\b)/.test(sel);
@@ -16004,6 +16084,50 @@ function init(){
 }
 if(typeof document!=="undefined"&&document.getElementById("form-bz"))init();
 </script>
-<!-- standalone142 -->
+<script>
+(function(){
+  var KEY="pppchin1-nav-open";
+  var btn=document.getElementById("navToggle");
+  var backdrop=document.getElementById("navBackdrop");
+  var side=document.getElementById("sideNav");
+  if(!btn||!backdrop||!side)return;
+  function isMobile(){return window.innerWidth<900;}
+  function apply(open,persist){
+    document.body.classList.toggle("nav-open",open);
+    document.body.classList.toggle("nav-closed",!open);
+    btn.setAttribute("aria-expanded",open?"true":"false");
+    btn.textContent=open?"✕":"☰";
+    if(persist!==false&&!isMobile()){
+      try{localStorage.setItem(KEY,open?"1":"0");}catch(e){}
+    }
+  }
+  var saved=null;
+  try{saved=localStorage.getItem(KEY);}catch(e){}
+  apply(isMobile()?false:(saved===null?true:saved==="1"),false);
+  btn.addEventListener("click",function(){
+    apply(!document.body.classList.contains("nav-open"),true);
+  });
+  backdrop.addEventListener("click",function(){apply(false,false);});
+  side.addEventListener("click",function(e){
+    if(isMobile()&&e.target.closest("button"))apply(false,false);
+  });
+  document.addEventListener("keydown",function(e){
+    if(e.key==="Escape"&&isMobile()&&document.body.classList.contains("nav-open"))apply(false,false);
+  });
+  var lastMob=isMobile();
+  window.addEventListener("resize",function(){
+    var m=isMobile();
+    if(m!==lastMob){
+      lastMob=m;
+      if(m)apply(false,false);
+      else{
+        var s=null;try{s=localStorage.getItem(KEY);}catch(e){}
+        apply(s===null?true:s==="1",false);
+      }
+    }
+  });
+})();
+</script>
+<!-- standalone143 -->
 </body>
 </html>
