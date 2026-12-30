@@ -1,7 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="192" height="192" viewBox="0 0 512 512">
-<rect width="512" height="512" fill="#a83c2a"/>
-<circle cx="256" cy="228" r="196" fill="none" stroke="#d9a84e" stroke-width="10"/>
-<circle cx="256" cy="228" r="178" fill="none" stroke="#f7ead9" stroke-width="3"/>
-<text x="256" y="330" text-anchor="middle" font-family="'Noto Serif TC','Noto Serif CJK TC','PMingLiU',serif" font-size="250" font-weight="700" fill="#fdf6ea">嫻</text>
-<text x="256" y="482" text-anchor="middle" font-family="'Noto Serif TC','Noto Serif CJK TC','PMingLiU',serif" font-size="56" font-weight="700" fill="#f3d9a4" letter-spacing="14">算算</text>
-</svg>
