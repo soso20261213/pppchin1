@@ -1447,6 +1447,99 @@ body.export-printing::after,body:has(>#export-doc)::after,body:has(#export-back:
 .play-radar-pill.on .sc{background:#fff!important;color:#1e4b40!important}
 @media(prefers-reduced-motion:reduce){.play-flip-inner,.play-thermo-fill,.play-meter-fill,.play-char-tile,.play-wheel-cell{transition:none!important}.play-shaking,.play-float-p,.play-bubble-box{animation:none!important}}
 @media print{.play-zone,.play-prebar{display:none!important}}
+/* ===== v24 隊友鑑定（原神豬鑑定）易讀直覺版面重設：拉開方向按鈕、輸入框、下拉選單與輔助連結的視覺層次 ===== */
+#panel-xianxian .mp-hero{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:6px 12px;border-bottom:1.5px solid var(--line);padding-bottom:10px;margin-bottom:12px}
+#panel-xianxian .mp-hero h2{border:0!important;padding:0!important;margin:0!important;font-size:1.28rem;color:#2c2620}
+#panel-xianxian .mp-hero-sub{margin:0;font-size:.86em;color:#6c6356;font-weight:700}
+#panel-xianxian .mp-top-tools{display:flex;flex-wrap:wrap;gap:8px;align-items:flex-start;margin:0 0 12px}
+#panel-xianxian .mp-top-tools>details{margin:0;flex:1 1 220px}
+#panel-xianxian .mp-step-box{background:#faf6ee;border:1px solid #dfd4c0;border-radius:16px;padding:14px 16px;margin:0 0 14px}
+#panel-xianxian .mp-step-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px}
+#panel-xianxian .mp-step-title{display:inline-flex;align-items:center;gap:8px;font-weight:900;font-size:1.02em;color:#2c2620}
+#panel-xianxian .mp-step-num{display:inline-flex;align-items:center;justify-content:center;width:1.55em;height:1.55em;border-radius:999px;background:#a86c34;color:#fff;font-size:.86em;font-weight:900;flex-shrink:0}
+#panel-xianxian .mp-mode-row{display:block;margin:0}
+#panel-xianxian .mp-mode-actions{display:inline-flex;gap:8px;align-items:center}
+#panel-xianxian .mp-clear-all{background:transparent;color:#9a4430;border:1px solid #d9b8aa;border-radius:8px;padding:4px 12px;min-height:2rem;font-size:.86em;font-weight:800;cursor:pointer}
+#panel-xianxian .mp-clear-all:hover{background:#fdf3ef}
+#panel-xianxian .mp-clear-all.armed{background:var(--red);color:#fff;border-color:var(--red)}
+/* 步驟 1 方向選擇：獨立軟底卡片網格，徹底區隔於白色輸入欄 */
+#panel-xianxian #mp-mode{display:grid;grid-template-columns:repeat(auto-fill,minmax(108px,1fr));gap:8px;border:0!important;background:transparent!important;border-radius:0!important;overflow:visible!important;width:100%}
+#panel-xianxian #mp-mode button{background:#efe7d8;color:#3f362c;border:1.5px solid #e2d6c1;border-radius:11px;padding:9px 8px;min-height:2.55rem;font-size:.96em;font-weight:800;text-align:center;transition:background .15s,border-color .15s,color .15s,box-shadow .15s}
+#panel-xianxian #mp-mode button:hover{background:#e7dcc7;border-color:#cbb898}
+#panel-xianxian #mp-mode button.on{background:#a86c34;color:#fff;border-color:#8d5724;box-shadow:0 3px 8px rgba(168,108,52,.28)}
+#panel-xianxian #mp-mode button.on::before{content:"✓ ";font-weight:900}
+/* 步驟 2 左右雙欄：我方(深綠標) vs 對方(陶土標) */
+#panel-xianxian .mp-cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:14px;margin:0 0 14px;align-items:stretch}
+@media(max-width:860px){#panel-xianxian .mp-cols{grid-template-columns:1fr}}
+#panel-xianxian .mp-col{border:1.5px solid #dfd4c0;border-radius:16px;padding:15px 16px;background:#f7f1e5;border-top:4px solid #a86c34}
+#panel-xianxian .mp-col.owner{background:#fbfaf6;border-color:#cfd8d2;border-top:4px solid #1e4b40}
+#panel-xianxian .mp-col-head{display:flex;align-items:center;gap:8px;margin:0 0 12px}
+#panel-xianxian .mp-col-head h3{margin:0!important;padding:0!important;background:none!important;border:0!important;font-size:1.05rem;color:#2c2620}
+#panel-xianxian .mp-role-pill{display:inline-block;border-radius:6px;padding:2px 9px;font-size:.78em;font-weight:900;letter-spacing:.04em;color:#fff;background:#a86c34;flex-shrink:0}
+#panel-xianxian .mp-col.owner .mp-role-pill{background:#1e4b40}
+/* 對方每人獨立白色卡片 */
+#panel-xianxian .mp-emp{background:#ffffff;border:1px solid #dfd4c0;border-radius:13px;padding:13px 14px;margin:0 0 11px;box-shadow:0 2px 6px rgba(64,49,28,.05)}
+#panel-xianxian .mp-emp:first-of-type{border-top:1px solid #dfd4c0;padding-top:13px;margin-top:0}
+#panel-xianxian .mp-emp-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px;padding-bottom:6px;border-bottom:1px dashed #e6dccb}
+#panel-xianxian .mp-emp-head b{color:#2c2620;font-size:.98em;display:inline-flex;align-items:center;gap:6px}
+#panel-xianxian .mp-emp-head b::before{content:"";display:inline-block;width:7px;height:7px;border-radius:999px;background:#a86c34}
+#panel-xianxian .mp-del{background:transparent;color:#9a4430;border:0;border-radius:6px;padding:3px 8px;min-height:1.9rem;font-size:.86em;font-weight:800;cursor:pointer}
+#panel-xianxian .mp-del:hover{background:#fdf0ec}
+/* 輸入欄 vs 複姓勾選：拉開外觀 */
+#panel-xianxian .mp-name-row{display:flex;flex-wrap:wrap;gap:8px 10px;align-items:flex-end}
+#panel-xianxian .mp-name-row .mp-fullname{flex:1 1 11em}
+#panel-xianxian .mp-name-row label:not(.mp-double-chk){font-size:.86em;color:#5a4f42;font-weight:800;margin-bottom:2px}
+#panel-xianxian input[type=text],#panel-xianxian input[type=number]{background:#ffffff;border:1.5px solid #bfa98a;border-radius:10px;box-shadow:inset 0 1px 3px rgba(44,38,32,.07);padding:8px 11px;font-weight:800;color:#231e18}
+#panel-xianxian input[type=text]:focus,#panel-xianxian input[type=number]:focus{border-color:#a86c34;box-shadow:0 0 0 3px rgba(168,108,52,.18);outline:none}
+#panel-xianxian .mp-double-chk{display:inline-flex;align-items:center;gap:5px;background:transparent;border:0;border-radius:8px;padding:6px 4px;min-height:2.45rem;font-size:.9em;font-weight:800;color:#5a4f42;cursor:pointer}
+#panel-xianxian .mp-double-chk:hover{color:#2c2620}
+/* 選填進階收納區 */
+#panel-xianxian .mp-opt-group{margin-top:11px;padding:10px 12px;border-radius:11px;background:#f5efe4;border:1px solid #e6dccb}
+#panel-xianxian .mp-opt-cap{font-size:.76em;font-weight:900;color:#7a6b58;letter-spacing:.05em;margin-bottom:7px;display:flex;align-items:center;gap:6px}
+#panel-xianxian .mp-opt-cap::after{content:"";flex:1;height:1px;background:#e2d6c1}
+/* 下拉選單：淡暖米底，與純白輸入框清楚分開 */
+#panel-xianxian select{background:#fbf8f2;border:1.5px solid #cbb99e;border-radius:10px;padding:7px 10px;font-weight:800;color:#2c2620}
+#panel-xianxian select:focus{border-color:#a86c34;box-shadow:0 0 0 3px rgba(168,108,52,.16);outline:none}
+/* 家庭身分：深綠系獨立小標籤，區隔於陶土方向鈕 */
+#panel-xianxian .mp-gen{margin:0 0 9px}
+#panel-xianxian .mp-gen .lab{display:block;font-size:.86em;font-weight:800;color:#4a3f33;margin-bottom:5px}
+#panel-xianxian .mp-gen .mp-gen-sub{display:block;font-size:.78em;font-weight:600;color:#756757;margin-top:1px}
+#panel-xianxian .mp-gen .seg{display:flex;flex-wrap:wrap;gap:6px;border:0!important;background:transparent!important;border-radius:0!important;overflow:visible!important;margin-top:6px;padding:0!important}
+#panel-xianxian .mp-gen .seg button{background:#ffffff;color:#4a3f33;border:1px solid #d5c6ae;border-radius:8px;padding:5px 11px;min-height:2.05rem;font-size:.86em;font-weight:800}
+#panel-xianxian .mp-gen .seg button:hover{border-color:#1e4b40;color:#1e4b40}
+#panel-xianxian .mp-gen .seg button.on{background:#1e4b40;color:#fff;border-color:#1e4b40}
+/* 第二身分 */
+#panel-xianxian .mp-gen2{margin:0 0 9px;display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px}
+#panel-xianxian .mp-gen2 .lab{font-size:.86em;color:#4a3f33}
+#panel-xianxian .mp-gen2-hint{font-size:.78em;color:#756757;font-weight:600}
+/* 農曆年次 + 生肖並排 */
+#panel-xianxian .mp-zodiac{margin-top:0}
+#panel-xianxian .mp-zodiac-row{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px}
+#panel-xianxian .mp-zodiac-row .lab{flex:1 1 100%;font-size:.86em;color:#4a3f33}
+#panel-xianxian .mp-zodiac-arrow{color:#9a8872;font-weight:900;font-size:.92em}
+#panel-xianxian input.mp-year-input{width:8.6em;flex:1 1 7.6em;min-width:7.2em;max-width:10.5em;padding:7px 9px}
+#panel-xianxian .mp-zodiac-sel{min-width:6.2em;flex:0 0 auto}
+#panel-xianxian .mp-zodiac-hint{font-size:.8em;color:#1e4b40;font-weight:700;margin-top:5px}
+/* 精確查生肖：低調文字展開連結，不再長得像膠囊按鈕 */
+#panel-xianxian details.mp-age-fold{margin:7px 0 0}
+#panel-xianxian details.mp-age-fold>summary{background:transparent;border:0;border-radius:0;padding:3px 2px;font-size:.84em;font-weight:800;color:#754b22;text-decoration:underline;text-decoration-style:dashed;text-underline-offset:4px}
+#panel-xianxian details.mp-age-fold[open]>summary{margin-bottom:6px;text-decoration-style:solid}
+#panel-xianxian .mp-age-lookup{background:#ffffff;border:1px solid #dfd4c0;border-radius:10px;padding:10px;margin-top:2px;gap:7px}
+#panel-xianxian .mp-age-kind{border:1px solid #cbbba0;border-radius:8px;background:#f5efe4}
+#panel-xianxian .mp-age-kind button{padding:5px 10px;font-size:.86em;min-height:2rem}
+#panel-xianxian .mp-age-go{background:#1e4b40;color:#fff;border:0;border-radius:8px;padding:6px 14px;min-height:2.2rem;font-size:.9em}
+/* 新增對象虛線卡按鈕 */
+#panel-xianxian #mp-add{width:100%;border:2px dashed #bfa47c;background:#fdfaf4;color:#6b4722;border-radius:12px;padding:10px 14px;font-size:.98em;font-weight:800}
+#panel-xianxian #mp-add:hover{background:#f5ebd9;border-color:#a86c34}
+/* 開始分析主行動區 */
+#panel-xianxian .mp-submit-wrap{display:flex;flex-direction:column;align-items:center;gap:6px;margin:14px 0 6px}
+#panel-xianxian .mp-submit-wrap .btn{width:100%;max-width:340px;padding:13px 28px;font-size:1.14em;background:linear-gradient(180deg,#b6783d,#945a25);box-shadow:0 4px 12px rgba(148,90,37,.3)}
+#panel-xianxian .mp-submit-wrap .btn:hover{filter:brightness(1.04)}
+@media(max-width:640px){
+  #panel-xianxian #mp-mode{grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+  #panel-xianxian #mp-mode button{padding:8px 4px;font-size:.88em}
+  #panel-xianxian .mp-step-box,#panel-xianxian .mp-col{padding:12px}
+}
 </style>
 <style>
 /* 密碼門兩把鑰匙：家人密碼六套共用記住鍵、分享密碼只記本套；未解鎖擋住內容、已解鎖不閃現密碼門 */
@@ -1536,7 +1629,7 @@ html.gate-open #gate-lock-btn{display:block}
 <script>
 (function(){try{if(localStorage.getItem("xian-apps-gate-v1")==="9228d90da73a7e612b0a88642a52cfcabf49f406476a3cbd0bce8132e3232ad1"||localStorage.getItem("xian-apps-share-v1:xian-xian-suan-suan")==="acad7e1b30c2f328c137fc64b438e0cb763a4f1c68685fec1c98ee4fec3ea682")document.documentElement.classList.add("gate-open");}catch(e){}})();
 </script>
-<meta name="app-version" content="v23">
+<meta name="app-version" content="v24">
 <style id="xian-editorial-polish">
 body{
   background:#f4efe5;
@@ -1773,11 +1866,11 @@ if(!document.documentElement.classList.contains("gate-open"))input.focus();
 <div class="site-title">
 <h1><img class="site-brand-ic" src="icons/icon-192-v4.png" alt="嫻"><span class="green">嫻嫻</span><span class="red">算算</span></h1>
 <p class="sub">輸入出生年月日時，馬上排盤。</p>
-<div class="ver-row"><span id="app-ver-pill" aria-label="版本">v23</span><button id="gate-lock-btn" type="button">鎖定</button></div>
+<div class="ver-row"><span id="app-ver-pill" aria-label="版本">v24</span><button id="gate-lock-btn" type="button">鎖定</button></div>
 </div>
 </header>
 <nav class="tabs" id="tabs">
-<button data-tab="xianxian">神豬鑑定</button>
+<button data-tab="xianxian">隊友鑑定</button>
 <button data-tab="bazi">八字排盤</button>
 <button data-tab="hepan">雙人合盤</button>
 <button data-tab="ziwei">紫微斗數</button>
@@ -1794,7 +1887,7 @@ if(!document.documentElement.classList.contains("gate-open"))input.focus();
 <div class="mobile-topbar">
 <span class="mobile-brand"><img class="site-brand-ic" src="icons/icon-192-v4.png" alt="嫻"><span class="green">嫻嫻</span><span class="red">算算</span></span>
 <span class="mobile-cur-tab" id="mobile-cur-tab">星座論述</span>
-<span class="mobile-ver">v23</span>
+<span class="mobile-ver">v24</span>
 </div>
 <span class="export-msg" id="export-bar-msg" role="status"></span>
 
@@ -1874,12 +1967,12 @@ if(!document.documentElement.classList.contains("gate-open"))input.focus();
 
 <section class="panel" id="panel-xianxian">
 <div class="play-prebar export-hide" data-no-term="1" data-play-pre="xianxian"></div>
-<div class="card"><h2>嫻嫻派・多人關係與貴人雷達</h2>
-<details id="mp-saved-box-top"><summary><span>★ 已存紀錄</span><span class="saved-count mp-saved-count">0 筆</span><span class="saved-hint">點開看 ▾</span></summary>
+<div class="card"><div class="mp-hero"><h2>隊友鑑定・多人關係與貴人雷達</h2><p class="mp-hero-sub">選方向 → 填姓名 → 一鍵看清誰是神隊友</p></div>
+<div class="mp-top-tools"><details id="mp-saved-box-top"><summary><span>★ 已存紀錄</span><span class="saved-count mp-saved-count">0 筆</span><span class="saved-hint">點開看 ▾</span></summary>
 <details class="note-fold"><summary>說明 ▾</summary><p class="note">關掉重開是乾淨畫面，這一組不會自己跑回來；要看舊的從「★ 已存紀錄」載入。按清除本頁清目前這一組。全新一組按分析自動存成新一筆（不跳問）；載入舊紀錄後有修正，按分析會問「蓋過上一筆，還是存成新的一筆」，改字當下不會動到已存紀錄；完全沒改不重複存。點一筆看摘要，可載入重新分析或刪除；只存這台裝置，不上傳，清除瀏覽器資料會一併刪掉。下方也有同一個入口，上下是同一份紀錄。</p><button class="btn2" type="button" data-close="details">收合</button></details>
 <div id="mp-saved-list-top"></div>
 <button class="btn2" type="button" data-close="details">收合</button></details>
-<details><summary>使用說明（點開）</summary><p class="note" id="mp-intro">先選方向（預設朋友）：家庭／親戚／朋友／同學／男女朋友／同事／合夥人／雇傭關係（夫妻在家庭裡面選；親戚自己一個方向（叔伯姑舅姨、堂表兄弟姊妹、姪甥等其他親屬）；選家庭時，每位家庭成員可再選自己父母／公婆（夫家父母）／岳父母（妻家父母）／子女／哥哥姐姐／弟弟妹妹／夫妻；沒選身分、或按「清除輩份」，就不論輩份、用不論輩份講法（沒有輩份緩和、照實講）（地格為主、人格為輔；天格是祖上、由姓氏決定，只列出不參與、三才也不算）；沒填生肖只是少看生肖關係，名字與身分照算，都不用硬填。親戚照實講不修飾；兄弟姐妹要分長幼（哥哥姐姐／弟弟妹妹），我剋弟妹是長兄長姊管得住、弟妹剋我是有主見偶爾頂嘴，兄姊剋我是威嚴、我剋兄姊是頂撞，生肖則照實講。總評照兩步算：第一步先看這位成員名字本身吉兇——尾數格局（四格尾數陰陽五行、81數吉凶、十位數能量層級、代表數差異、四格尾數生剋、同尾數重複與三格同五行優缺點一起核算；天格不參與，所以不算三才）＋生肖姓名學字根，字根看他自己名字合不合他自己生肖、含在名字本身裡，不再兩邊交叉另算，天格只列出不參與、三才不算，第二步再看跟命主合不合（五格生剋＋生肖關係），總覽排序與每位「與命主關係」用同一個契合度總分（55～95分）排，不再另算合計百分比；名字本身先看清，不另外混進排序分數。沒填生肖的，字根先算中間、不加不扣，契合度總分改照拆格五行與靈數算。名單多人時，我與某位成員相剋需要通關，系統會自動找名單中人格五行合通關的人，在拆格比較下方顯示他是你們的天然潤滑劑；兩邊都有填生肖時，「與命主關係」會照雙方當年太歲狀態（犯太歲／合太歲／平順）補一句今年相處提醒。細節在下方「嫻嫻派是什麼？」；欄位與分析重點會跟著方向變（最多 20 人，可逐一分析，結果出來後也能隨時再加，要換另一組人按結果上下都有的「重新算另一組」清空對方重填（命主可保留、也可一起清空）；分析成功自動存檔，紀錄含方向）；生肖選填，填了多看名字字根合不合自己生肖（第一步）與兩人生肖關係（第二步），「農曆年次」那格打出生年次（國曆或民國都可以打，自動判斷）就自動換生肖帶入下拉，下拉可自己改或選不填；只知道歲數、或1、2月出生要精確判定，點「歲數／月日精確查生肖」展開輸入歲數（虛歲）或月日查詢帶入（農曆新年前出生算前一年）。每位想問的人可再加「第二身分」（選填，例：夫妻又是同事），結果主身分、第二身分分開兩段判定、各照該身分規則與權重，不混成一個分數，總覽排序照主身分分數，隊友編號主或第二身分任一是隊友就標、依總覽順序編號。按「開始分析」直接出結果，輸入區會收合成摘要。結果照兩步看，版面只留主旨、細節預設收合：先看「名字本身」，主旨直接給百分比加判定一句話就好，嫻嫻派主要是看與命主的合比，所以第一步詳細資料（四格各一句主旨、字根主旨、拆字生肖姓名學逐字判讀（字根、名一／名二位置、高敏感字根）、五格卡、81數理、尾數核算與深度解析）預設收合、需要再點開，外格格局為凶仍會直接特別註明（外格是夫妻宮，會影響婚姻，要特別留意經營）（尾數格局判人格、地格、外格、總格四格尾數陰陽五行，天格只列不參與、三才不算；拆字生肖姓名學看名字字根合不合自己的生肖（高敏感字根、十二生肖喜忌字根、名一／名二位置），沒填生肖字根先算中間），命主自己也先看一次（命主自己名字不算進成員總分）；再看「與命主關係」，頂部先給契合度總分（55～95分，照方向動態配權重：同事／合夥人／雇傭關係五行50%／靈數30%／生肖20%，男女朋友／家庭／親戚40%／20%／40%，朋友／同學45%／25%／30%，沒填齊雙方生肖改五行60%／靈數40%、生肖不計；拆格相生加三合六合落在82～95分、拆格平穩70～81分、拆格相剋加六沖六害55～68分定調高磨合挑戰組；五行部分照拆格兩格生剋一起算，不只看人格），再看判定一句話、四塊卡片（總評、生肖關係、互補與雷點、實務建議，用雙方拆格五行（照身分主格輔格，朋友／同學／同事／手足是外格＋人格）與生肖照方向情境講），「拆格比較」只寫各格主旨（哪一格、看什麼、合或磨一句話，一格不好不代表全盤不好，兩格合起來才是判定），兩邊數字、五行關係、逐格解讀收合在「拆格數字與逐格解讀」，用最直白的話講，生我剋我我剋我生都照身份解讀（我剋子女員工是合理管教、我剋弟弟妹妹是長兄長姊管得住、我剋父母公婆岳父母是以下犯上、我剋哥哥姐姐是弟妹頂撞、我剋親戚夫妻朋友合夥人是強勢壓人，父母公婆岳父母剋我是管教權威、哥哥姐姐剋我是兄姊威嚴、弟弟妹妹剋我是有主見偶爾頂嘴、子女員工剋我是不服管）；姓名怎麼算的（分層細節、五格、生肖、通關）在下方「分析解釋」，點開跳對話框看，關閉回原文。</p><button class="btn2" type="button" data-close="details">收合</button></details>
+<details><summary>使用說明（點開）</summary><p class="note" id="mp-intro">先選方向（預設朋友）：家庭／親戚／朋友／同學／男女朋友／同事／合夥人／雇傭關係（夫妻在家庭裡面選；親戚自己一個方向（叔伯姑舅姨、堂表兄弟姊妹、姪甥等其他親屬）；選家庭時，每位家庭成員可再選自己父母／公婆（夫家父母）／岳父母（妻家父母）／子女／哥哥姐姐／弟弟妹妹／夫妻；沒選身分、或按「清除輩份」，就不論輩份、用不論輩份講法（沒有輩份緩和、照實講）（地格為主、人格為輔；天格是祖上、由姓氏決定，只列出不參與、三才也不算）；沒填生肖只是少看生肖關係，名字與身分照算，都不用硬填。親戚照實講不修飾；兄弟姐妹要分長幼（哥哥姐姐／弟弟妹妹），我剋弟妹是長兄長姊管得住、弟妹剋我是有主見偶爾頂嘴，兄姊剋我是威嚴、我剋兄姊是頂撞，生肖則照實講。總評照兩步算：第一步先看這位成員名字本身吉兇——尾數格局（四格尾數陰陽五行、81數吉凶、十位數能量層級、代表數差異、四格尾數生剋、同尾數重複與三格同五行優缺點一起核算；天格不參與，所以不算三才）＋生肖姓名學字根，字根看他自己名字合不合他自己生肖、含在名字本身裡，不再兩邊交叉另算，天格只列出不參與、三才不算，第二步再看跟命主合不合（五格生剋＋生肖關係），總覽排序與每位「與命主關係」用同一個契合度總分（55～95分）排，不再另算合計百分比；名字本身先看清，不另外混進排序分數。沒填生肖的，字根先算中間、不加不扣，契合度總分改照拆格五行與靈數算。名單多人時，我與某位成員相剋需要通關，系統會自動找名單中人格五行合通關的人，在拆格比較下方顯示他是你們的天然潤滑劑；兩邊都有填生肖時，「與命主關係」會照雙方當年太歲狀態（犯太歲／合太歲／平順）補一句今年相處提醒。細節在下方「嫻嫻派是什麼？」；欄位與分析重點會跟著方向變（最多 20 人，可逐一分析，結果出來後也能隨時再加，要換另一組人按結果上下都有的「重新算另一組」清空對方重填（命主可保留、也可一起清空）；分析成功自動存檔，紀錄含方向）；生肖選填，填了多看名字字根合不合自己生肖（第一步）與兩人生肖關係（第二步），「農曆年次」那格打出生年次（國曆或民國都可以打，自動判斷）就自動換生肖帶入下拉，下拉可自己改或選不填；只知道歲數、或1、2月出生要精確判定，點「歲數／月日精確查生肖」展開輸入歲數（虛歲）或月日查詢帶入（農曆新年前出生算前一年）。每位想問的人可再加「第二身分」（選填，例：夫妻又是同事），結果主身分、第二身分分開兩段判定、各照該身分規則與權重，不混成一個分數，總覽排序照主身分分數，隊友編號主或第二身分任一是隊友就標、依總覽順序編號。按「開始分析」直接出結果，輸入區會收合成摘要。結果照兩步看，版面只留主旨、細節預設收合：先看「名字本身」，主旨直接給百分比加判定一句話就好，嫻嫻派主要是看與命主的合比，所以第一步詳細資料（四格各一句主旨、字根主旨、拆字生肖姓名學逐字判讀（字根、名一／名二位置、高敏感字根）、五格卡、81數理、尾數核算與深度解析）預設收合、需要再點開，外格格局為凶仍會直接特別註明（外格是夫妻宮，會影響婚姻，要特別留意經營）（尾數格局判人格、地格、外格、總格四格尾數陰陽五行，天格只列不參與、三才不算；拆字生肖姓名學看名字字根合不合自己的生肖（高敏感字根、十二生肖喜忌字根、名一／名二位置），沒填生肖字根先算中間），命主自己也先看一次（命主自己名字不算進成員總分）；再看「與命主關係」，頂部先給契合度總分（55～95分，照方向動態配權重：同事／合夥人／雇傭關係五行50%／靈數30%／生肖20%，男女朋友／家庭／親戚40%／20%／40%，朋友／同學45%／25%／30%，沒填齊雙方生肖改五行60%／靈數40%、生肖不計；拆格相生加三合六合落在82～95分、拆格平穩70～81分、拆格相剋加六沖六害55～68分定調高磨合挑戰組；五行部分照拆格兩格生剋一起算，不只看人格），再看判定一句話、四塊卡片（總評、生肖關係、互補與雷點、實務建議，用雙方拆格五行（照身分主格輔格，朋友／同學／同事／手足是外格＋人格）與生肖照方向情境講），「拆格比較」只寫各格主旨（哪一格、看什麼、合或磨一句話，一格不好不代表全盤不好，兩格合起來才是判定），兩邊數字、五行關係、逐格解讀收合在「拆格數字與逐格解讀」，用最直白的話講，生我剋我我剋我生都照身份解讀（我剋子女員工是合理管教、我剋弟弟妹妹是長兄長姊管得住、我剋父母公婆岳父母是以下犯上、我剋哥哥姐姐是弟妹頂撞、我剋親戚夫妻朋友合夥人是強勢壓人，父母公婆岳父母剋我是管教權威、哥哥姐姐剋我是兄姊威嚴、弟弟妹妹剋我是有主見偶爾頂嘴、子女員工剋我是不服管）；姓名怎麼算的（分層細節、五格、生肖、通關）在下方「分析解釋」，點開跳對話框看，關閉回原文。</p><button class="btn2" type="button" data-close="details">收合</button></details></div>
 <div id="mp-summary" style="display:none"></div>
 <div id="form-mp"></div>
 <details id="mp-about"><summary>嫻嫻派是什麼？（點開）</summary>
@@ -1939,7 +2032,7 @@ if(!document.documentElement.classList.contains("gate-open"))input.focus();
 
 <section class="panel" id="panel-saved">
 <div class="card saved-card"><h2 class="saved-h2"><span>已算紀錄</span><span class="saved-count" id="saved-panel-count">0 筆</span></h2>
-<details class="note-fold"><summary>說明 ▾</summary><p class="note">全 App 通用：關掉重開／重新整理是乾淨畫面，各分頁資料欄空白、不帶回上次輸入與結果；要看舊的用「快速帶入」選紀錄。按各頁「清除本頁」清那一頁，紀錄不刪。全新資料按分析自動存成新一筆（不跳問）；帶入／沿用舊資料後有修正，按分析會問「蓋過上一筆，還是存成新的一筆」，改字當下不會動到已存紀錄；完全沒改直接分析不重複存。輸入區上方「快速帶入」可選一筆帶入、「清除本頁」清空這一頁目前填的資料與結果（不刪紀錄）；下方每筆也能編輯、刪除、或一鍵帶入各分頁。只存這台裝置，不上傳；清除瀏覽器資料會一併刪掉。（神豬鑑定的「已存紀錄」是整組分析紀錄，跟這裡分開。）</p><button class="btn2" type="button" data-close="details">收合</button></details>
+<details class="note-fold"><summary>說明 ▾</summary><p class="note">全 App 通用：關掉重開／重新整理是乾淨畫面，各分頁資料欄空白、不帶回上次輸入與結果；要看舊的用「快速帶入」選紀錄。按各頁「清除本頁」清那一頁，紀錄不刪。全新資料按分析自動存成新一筆（不跳問）；帶入／沿用舊資料後有修正，按分析會問「蓋過上一筆，還是存成新的一筆」，改字當下不會動到已存紀錄；完全沒改直接分析不重複存。輸入區上方「快速帶入」可選一筆帶入、「清除本頁」清空這一頁目前填的資料與結果（不刪紀錄）；下方每筆也能編輯、刪除、或一鍵帶入各分頁。只存這台裝置，不上傳；清除瀏覽器資料會一併刪掉。（隊友鑑定的「已存紀錄」是整組分析紀錄，跟這裡分開。）</p><button class="btn2" type="button" data-close="details">收合</button></details>
 <div id="saved-list"></div></div>
 </section>
 
@@ -6155,7 +6248,7 @@ function askImport(bk){
   var cp=migratePeople().length,cm=mpLoadRecords().length;
   var bits=[];
   if(bk.people)bits.push("已算紀錄 "+cp+" 筆換成 "+np+" 筆");
-  if(bk.mpSaved)bits.push("神豬紀錄 "+cm+" 筆換成 "+nm+" 筆");
+  if(bk.mpSaved)bits.push("隊友鑑定紀錄 "+cm+" 筆換成 "+nm+" 筆");
   function finish(map,okText){
     box.innerHTML="";
     var ok=writeKeysOrRollback(map);
@@ -6169,16 +6262,16 @@ function askImport(bk){
       if(bk.people)map[PEOPLE_KEY]=bk.people;
       if(bk.mpSaved)map[MP_LS_KEY]=bk.mpSaved;
       if(bk.oldSaved)map[OLD_SAVED_KEY]=bk.oldSaved;
-      finish(map,"✓ 已用備份取代："+(bk.people?np+" 筆已算紀錄":"")+(bk.people&&bk.mpSaved?"＋":"")+(bk.mpSaved?nm+" 筆神豬紀錄":"")+"。");
+      finish(map,"✓ 已用備份取代："+(bk.people?np+" 筆已算紀錄":"")+(bk.people&&bk.mpSaved?"＋":"")+(bk.mpSaved?nm+" 筆隊友鑑定紀錄":"")+"。");
     }else{
       var r=mergeBackup(bk);
-      finish(r.map,"✓ 合併完成：新增 "+r.added+" 筆已算紀錄"+(r.mpAdded?"＋"+r.mpAdded+" 筆神豬紀錄":"")
+      finish(r.map,"✓ 合併完成：新增 "+r.added+" 筆已算紀錄"+(r.mpAdded?"＋"+r.mpAdded+" 筆隊友鑑定紀錄":"")
         +(r.skipped?"，"+r.skipped+" 筆本來就有、沒有重複加":"")+"。");
     }
   }
   if(!cp&&!cm){run(false);return;}
   box.innerHTML='<div class="card" style="margin:8px 0;border:2px solid #c9862b"><p style="margin:0 0 6px"><b>備份檔裡有 '
-    +np+" 筆已算紀錄"+(nm?"、"+nm+" 筆神豬紀錄":"")+"，要怎麼匯入？</b></p>"
+    +np+" 筆已算紀錄"+(nm?"、"+nm+" 筆隊友鑑定紀錄":"")+"，要怎麼匯入？</b></p>"
     +'<p class="note" style="margin:0 0 4px"><b>合併</b>：現在的都留著，只加進沒有的。</p>'
     +'<p class="note" style="margin:0 0 8px"><b>全部取代</b>：'+(bits.join("、")||"換成備份檔的內容")+"，現在的會不見。</p>"
     +'<div class="flexbtns"><button type="button" class="btn" data-imp="merge">合併（建議）</button>'
@@ -6262,7 +6355,7 @@ function renderPeople(){
       +'<button class="btn2" type="button" data-people-go="name" data-id="'+esc(p.id)+'">姓名分析</button>'
       +'<button class="btn2" type="button" data-people-go="hepanA" data-id="'+esc(p.id)+'">合盤第一人</button>'
       +'<button class="btn2" type="button" data-people-go="hepanB" data-id="'+esc(p.id)+'">合盤第二人</button>'
-      +'<button class="btn2" type="button" data-people-go="xianxian" data-id="'+esc(p.id)+'">神豬鑑定</button>'
+      +'<button class="btn2" type="button" data-people-go="xianxian" data-id="'+esc(p.id)+'">隊友鑑定</button>'
       +'<button class="btn2" type="button" data-people-edit-btn="'+esc(p.id)+'">編輯</button>'
       +'<button class="btn2 people-del" type="button" data-people-del="'+esc(p.id)+'">'
       +(peopleDeletingId===p.id?"確定刪除？再按一次":"刪除")+"</button></div>"
@@ -6294,7 +6387,7 @@ function wirePeopleList(box){
       a.href=url;a.download="嫻嫻算算備份-"+ymd+".json";
       document.body.appendChild(a);a.click();document.body.removeChild(a);
       setTimeout(function(){URL.revokeObjectURL(url);},1000);
-      if(jm)jm.textContent="✓ 已匯出 "+people.length+" 筆已算紀錄"+(mpSaved.length?"＋"+mpSaved.length+" 筆神豬紀錄":"")+"！";
+      if(jm)jm.textContent="✓ 已匯出 "+people.length+" 筆已算紀錄"+(mpSaved.length?"＋"+mpSaved.length+" 筆隊友鑑定紀錄":"")+"！";
     }catch(ex){if(jm)jm.textContent="匯出失敗，請稍後再試。";}
   });
   var imp=$("people-import-json");
@@ -11705,7 +11798,7 @@ function nmRulesHTML(){
     return "<li><b>屬"+z+"</b>：喜用字根 "+r.yiText+"；忌用字根 "+r.jiText+"（"+r.why+"）。</li>";
   }).join("");
   return '<details><summary>姓名分析方法與規則說明（點開）</summary><ol class="num">'
-    +"<li>四派一起看：熊崎氏姓名學（五格剖象＋81靈動數；判讀與算分看人格、地格、外格、總格四格，天格只列出，三才配置在最下方「81靈數格局與性格底色」裡的81靈數與三才解析解說助力或內耗、不另外加扣）、拆字生肖姓名學（高敏感字根＋十二生肖喜忌字根＋名一／名二位置，只看名一、名二，不看姓氏）、八字姓名學（依八字喜用五行補偏救弊）、紫微斗數姓名學（依紫微命宮主星特質與五行局，對照名字五行是否呼應）。命主（我）與對方、朋友與朋友合不合，另有「神豬鑑定」分頁，以命主（我）為準、先看命主主要要的東西再拆重點兩格比較（不用每格都全部比一次，其他格第一步看名字本身與81數理），用我生我剋分析，並附每位四塊卡片（總評、生肖關係、互補與雷點、實務建議）；生肖選填，填了加看生肖關係（六合、三合半合、<button type=\"button\" class=\"term term-xing\" data-term=\"相沖\" aria-label=\"點開看相沖說明\">相沖</button>、<button type=\"button\" class=\"term term-xing\" data-term=\"相害\" aria-label=\"點開看相害說明\">相害</button>、<button type=\"button\" class=\"term term-xing\" data-term=\"相刑\" aria-label=\"點開看相刑說明\">相刑</button>、<button type=\"button\" class=\"term term-xing\" data-term=\"相破\" aria-label=\"點開看相破說明\">相破</button>、<button type=\"button\" class=\"term term-xing\" data-term=\"自刑\" aria-label=\"點開看自刑說明\">自刑</button>、同生肖），總評照兩步算：先看成員名字本身吉兇（尾數格局＋生肖姓名學字根，字根看自己名字合不合自己生肖、含在名字本身裡，不再兩邊交叉另算）、再看跟命主合（五格生剋＋生肖關係）；不看八字、紫微。結果出來後可隨時再加想問的名字，接續編號併入結果與總覽排序。</li>"
+    +"<li>四派一起看：熊崎氏姓名學（五格剖象＋81靈動數；判讀與算分看人格、地格、外格、總格四格，天格只列出，三才配置在最下方「81靈數格局與性格底色」裡的81靈數與三才解析解說助力或內耗、不另外加扣）、拆字生肖姓名學（高敏感字根＋十二生肖喜忌字根＋名一／名二位置，只看名一、名二，不看姓氏）、八字姓名學（依八字喜用五行補偏救弊）、紫微斗數姓名學（依紫微命宮主星特質與五行局，對照名字五行是否呼應）。命主（我）與對方、朋友與朋友合不合，另有「隊友鑑定」分頁，以命主（我）為準、先看命主主要要的東西再拆重點兩格比較（不用每格都全部比一次，其他格第一步看名字本身與81數理），用我生我剋分析，並附每位四塊卡片（總評、生肖關係、互補與雷點、實務建議）；生肖選填，填了加看生肖關係（六合、三合半合、<button type=\"button\" class=\"term term-xing\" data-term=\"相沖\" aria-label=\"點開看相沖說明\">相沖</button>、<button type=\"button\" class=\"term term-xing\" data-term=\"相害\" aria-label=\"點開看相害說明\">相害</button>、<button type=\"button\" class=\"term term-xing\" data-term=\"相刑\" aria-label=\"點開看相刑說明\">相刑</button>、<button type=\"button\" class=\"term term-xing\" data-term=\"相破\" aria-label=\"點開看相破說明\">相破</button>、<button type=\"button\" class=\"term term-xing\" data-term=\"自刑\" aria-label=\"點開看自刑說明\">自刑</button>、同生肖），總評照兩步算：先看成員名字本身吉兇（尾數格局＋生肖姓名學字根，字根看自己名字合不合自己生肖、含在名字本身裡，不再兩邊交叉另算）、再看跟命主合（五格生剋＋生肖關係）；不看八字、紫微。結果出來後可隨時再加想問的名字，接續編號併入結果與總覽排序。</li>"
     +"<li>結果先給簡單重點：拆字亮點與提醒（逐字字根，含葷素同字、有門守庫、雙口口舌等，生肖填了再對照喜忌字根）；有喜用再加一條八字喜用對照。外格格局為凶會在最下方81靈數論述裡特別註明：外格也是夫妻宮，會影響婚姻，要特別留意經營。81靈數格局與性格底色兩條論述移到卡片最下方折疊、預設收合，報告不重複。簡單重點下方是實務派綜合報告，照兩段寫：生肖拆字與位置對應（只看名一21～40歲情緒感情、名二41歲後財庫事業與下肢婦科，不看姓氏，逐字字根對生肖判加分扣分，陽邊好陰邊破與葷素同字點反差；逐字拆字只在報告出現一份，名字與紫微對照不再重複）、實務綜合建議（先講最需要注意的一點，再給2～3句）。報告與81靈數解析嚴格用系統已算好的五格數值、尾數五行與三才配置解讀，不重算筆畫；熊崎式姓名學（剖象圖、生剋對照、五格短解）在實務派綜合報告之後、八字姓名學之前直接展開；81靈數詳解（人格核心、地格基礎感情、外格人際、總格中晚年串聯，重複尾數放大，女性帶21、23、29、33、39事業強但感情重主導權，三才配置解說助力或內耗）併入最下方「81靈數格局與性格底色」折疊，細節也在下方逐字五行與字義卡片和「名字與紫微對照」裡。</li>"
     +"<li>筆畫用康熙字典筆畫，部首要還原：氵作水4畫、忄作心4畫、扌作手4畫、艹作艸6畫、辶作辵7畫、阝在左作阜8畫、阝在右作邑7畫、犭作犬4畫、礻作示5畫、衤作衣6畫、月作肉6畫、王旁作玉5畫。每個字可手動修正筆畫，修正後即時重算；查不到的字會明說，請自己填，不亂猜。</li>"
     +"<li>五格公式：天格＝單姓＋1（假設數）或複姓相加；人格＝姓末字＋名首字；地格＝名字相加（單名＋1假設數）；外格＝天格＋地格－人格；總格＝全部相加。超過81減80查81數理。</li>"
@@ -11837,7 +11930,7 @@ function mpSetGen2(scopeEl,val){
   if(sel)sel.value=mpNormGen2(val);
 }
 function mpGenPickerHTML(){
-  return '<div class="mp-gen"><span class="lab">家庭身分（選填；自己父母／公婆是夫家父母／岳父母是妻家父母；兄弟姐妹請分長幼；按清除輩份就不論輩份；親戚請在方向選「親戚」）</span><br>'
+  return '<div class="mp-gen"><span class="lab">家庭身分（選填）<span class="mp-gen-sub">父母／公婆(夫家)／岳父母(妻家)／手足分長幼；親戚請在上方選「親戚」</span></span>'
     +'<span class="seg seg-wrap mp-gen-seg">'
     +'<button type="button" data-v="parents">自己父母</button>'
     +'<button type="button" data-v="inlawsH">公婆</button>'
@@ -11867,15 +11960,16 @@ function mpLetter(i){return String.fromCharCode(65+i);} /*最多20位，A到T*/
 var MP_ZODIAC_HINT=""; /* 預設不顯示提示，當使用者會打；不會打自己展開「歲數／月日精確查生肖」。打了年次才顯示換算結果。 */
 function mpZodiacPickerHTML(id){
   var yearId=id?id.replace(/zodiac$/,"year"):"";
-  return '<div class="mp-zodiac"><div class="mp-zodiac-row"><span class="lab">農曆年次</span>'
+  return '<div class="mp-zodiac"><div class="mp-zodiac-row"><span class="lab">出生年／生肖</span>'
     +'<input type="number" class="mp-year-input"'+(yearId?' id="'+yearId+'"':"")
-    +' inputmode="numeric" min="1" placeholder="例：1990／79" aria-label="農曆年次，國曆或民國都可以打，自動換生肖">'
+    +' inputmode="numeric" min="1" placeholder="例 1990 或 79" aria-label="農曆年次，國曆或民國都可以打，自動換生肖">'
+    +'<span class="mp-zodiac-arrow" aria-hidden="true">→</span>'
     +'<select class="mp-zodiac-sel"'+(id?' id="'+id+'"':"")+' aria-label="生肖（可自己改，可選不填）">'
-    +'<option value="">不填</option>'
+    +'<option value="">生肖不填</option>'
     +SHENGXIAO.map(function(z){return '<option value="'+z+'">屬'+z+"</option>";}).join("")
     +"</select></div>"
     +'<div class="mp-zodiac-hint" role="status">'+MP_ZODIAC_HINT+"</div>"
-    +'<details class="mp-age-fold"><summary>歲數／月日精確查生肖 ▾</summary>'
+    +'<details class="mp-age-fold"><summary>只知道歲數或 1、2 月生？點此精確查生肖 ▾</summary>'
     +'<div class="mp-age-lookup">'
     +'<span class="mp-age-kind"><button type="button" data-kind="year" class="on">出生年</button>'
     +'<button type="button" data-kind="age">歲數</button></span>'
@@ -11982,7 +12076,9 @@ function mpZodiacOf(scopeEl){
 }
 function mpFormHTML(){
   return '<form id="form-mp-inner" autocomplete="off">'
-    +'<div class="mp-mode-row"><span class="lab mp-mode-lab">方向選擇</span>'
+    +'<div class="mp-step-box mp-mode-row">'
+    +'<div class="mp-step-head"><span class="mp-step-title mp-mode-lab"><span class="mp-step-num">1</span>選擇關係方向</span>'
+    +'<span class="mp-mode-actions"><button class="btn2" type="button" id="mp-example" style="display:none" aria-label="一鍵帶入範例資料直接看結果，不用打字">範例</button> <button class="mp-clear-all" type="button" id="mp-clear-all" aria-label="清除隊友鑑定目前填的資料與結果，不刪已存紀錄">清除本頁</button></span></div>'
     +'<span class="seg seg-wrap" id="mp-mode" role="group" aria-label="方向選擇（預設朋友）"><button type="button" data-v="family">家庭</button>'
     +'<button type="button" data-v="relative">親戚</button>'
     +'<button type="button" data-v="friend">朋友</button>'
@@ -11991,31 +12087,32 @@ function mpFormHTML(){
     +'<button type="button" data-v="colleague">同事</button>'
     +'<button type="button" data-v="partner">合夥人</button>'
     +'<button type="button" data-v="staff">雇傭關係</button></span>'
-    +'<span class="mp-mode-actions"><button class="btn2" type="button" id="mp-example" style="display:none" aria-label="一鍵帶入範例資料直接看結果，不用打字">範例</button> <button class="btn2 mp-clear-all" type="button" id="mp-clear-all" aria-label="清除神豬鑑定目前填的資料與結果，不刪已存紀錄">清除本頁</button></span>'
     +'<span class="mp-clear-msg" id="mp-clear-msg" role="status"></span></div>'
     +'<div class="mp-cols">'
-    +'<div class="mp-col owner"><h3 id="mp-self-title">我姓名</h3>'
-    +'<div class="mp-name-row"><div class="field mp-fullname"><label for="mp-owner-name">全名（姓＋名同一格）</label>'
+    +'<div class="mp-col owner"><div class="mp-col-head"><span class="mp-role-pill">2A 我方</span><h3 id="mp-self-title">我姓名</h3></div>'
+    +'<div class="mp-name-row"><div class="field mp-fullname"><label for="mp-owner-name">全名（必填，姓＋名同一格）</label>'
     +'<input type="text" id="mp-owner-name" placeholder="例：朱肉丸" autocomplete="off"></div>'
     +'<label class="mp-double-chk"><input type="checkbox" id="mp-owner-double">複姓</label></div>'
-    +mpZodiacPickerHTML("mp-owner-zodiac")
-    +"<details class=\"note-fold\"><summary>說明 ▾</summary><p class=\"note\" id=\"mp-self-note\">家庭每位可選自己父母／公婆（夫家父母）／岳父母（妻家父母）／子女／哥哥姐姐／弟弟妹妹／夫妻，沒選身分或按「清除輩份」就不論輩份、用不論輩份講法（沒有輩份緩和、照實講），沒填生肖少看生肖關係；親戚在方向選「親戚」。評分依身分用該看的格局與81數理：自己父母人格（性格管教）為主、總格（長遠福氣）為輔；公婆外格（婆媳緣、夫家親友助力）為主、人格為輔；岳父母人格（靠山份量）為主、外格（妻家親友助力）為輔；子女地格（子女宮）為主、人格為輔；哥哥姐姐／弟弟妹妹外格（手足緣）為主、人格為輔；夫妻外格（夫妻宮）為主、地格（子女家庭）為輔。名字本身尾數格局依身分看重主格、輔格（其他兩格也一起看），與命主關係只拆主格輔格比，不用每格都全部比一次。</p></details></div>"
-    +'<div class="mp-col"><h3 id="mp-other-title">想問的名字</h3><div id="mp-others"></div>'
+    +'<div class="mp-opt-group"><div class="mp-opt-cap">選填｜加填生肖更準</div>'
+    +mpZodiacPickerHTML("mp-owner-zodiac")+'</div>'
+    +"<details class=\"note-fold\"><summary>看本方向說明 ▾</summary><p class=\"note\" id=\"mp-self-note\">家庭每位可選自己父母／公婆（夫家父母）／岳父母（妻家父母）／子女／哥哥姐姐／弟弟妹妹／夫妻，沒選身分或按「清除輩份」就不論輩份、用不論輩份講法（沒有輩份緩和、照實講），沒填生肖少看生肖關係；親戚在方向選「親戚」。評分依身分用該看的格局與81數理：自己父母人格（性格管教）為主、總格（長遠福氣）為輔；公婆外格（婆媳緣、夫家親友助力）為主、人格為輔；岳父母人格（靠山份量）為主、外格（妻家親友助力）為輔；子女地格（子女宮）為主、人格為輔；哥哥姐姐／弟弟妹妹外格（手足緣）為主、人格為輔；夫妻外格（夫妻宮）為主、地格（子女家庭）為輔。名字本身尾數格局依身分看重主格、輔格（其他兩格也一起看），與命主關係只拆主格輔格比，不用每格都全部比一次。</p></details></div>"
+    +'<div class="mp-col others"><div class="mp-col-head"><span class="mp-role-pill">2B 對方</span><h3 id="mp-other-title">想問的名字</h3></div><div id="mp-others"></div>'
     +'<div class="flexbtns"><button class="btn2" type="button" id="mp-add">＋加一位想問的名字</button></div>'
-+'<details class="note-fold"><summary>說明 ▾</summary><p class="note" id="mp-max-note">想問的名字最多 20 人（A–T），目前 1 人。</p></details></div>'
++'<details class="note-fold"><summary>人數上限說明 ▾</summary><p class="note" id="mp-max-note">想問的名字最多 20 人（A–T），目前 1 人。</p></details></div>'
     +"</div>"
-    +'<div class="flexbtns" style="align-items:center;margin-top:6px"><button class="btn" type="submit">開始分析</button></div>'
-    +'<p class="err" id="mp-err" role="alert"></p></form>';
+    +'<div class="mp-submit-wrap"><button class="btn" type="submit">開始分析隊友契合度</button>'
+    +'<p class="err" id="mp-err" role="alert"></p></div></form>';
 }
 function mpOtherRowHTML(){
   return '<div class="mp-emp"><div class="mp-emp-head"><b class="mp-emp-label">想問的名字 A</b>'
-    +'<button class="mp-del" type="button">刪除</button></div>'
-    +'<div class="mp-name-row"><div class="field mp-fullname"><label>全名（姓＋名同一格）</label>'
+    +'<button class="mp-del" type="button">✕ 移除</button></div>'
+    +'<div class="mp-name-row"><div class="field mp-fullname"><label>全名（必填，姓＋名同一格）</label>'
     +'<input type="text" class="mp-name" placeholder="例：林小華" autocomplete="off"></div>'
     +'<label class="mp-double-chk"><input type="checkbox" class="mp-double">複姓</label></div>'
+    +'<div class="mp-opt-group"><div class="mp-opt-cap">選填｜身分與生肖</div>'
     +mpGenPickerHTML()
     +mpGen2PickerHTML()
-    +mpZodiacPickerHTML("")+"</div>";
+    +mpZodiacPickerHTML("")+"</div></div>";
 }
 function mpRenumber(){
   var L=mpLabels(),rows=document.querySelectorAll("#mp-others .mp-emp"),pair=mpIsPair(mpMode);
@@ -12115,7 +12212,7 @@ function mpUpdateSummary(){
     +"｜"+L.rowLabel+" "+others.map(function(o,i){return (mpIsPair(mpMode)?"":mpLetter(i)+" ")+o.surname+o.given+zod(o,true);}).join("、");
   $("mp-summary").innerHTML='<div class="nm-summary-bar"><span>'+esc(summary)
     +'</span><span><button type="button" class="btn2" id="mp-edit-btn">更改</button> '
-    +'<button type="button" class="btn2" data-new-target="mp" aria-label="清除神豬鑑定目前資料與結果，不刪已存紀錄">清除本頁</button></span></div>';
+    +'<button type="button" class="btn2" data-new-target="mp" aria-label="清除隊友鑑定目前資料與結果，不刪已存紀錄">清除本頁</button></span></div>';
   $("mp-summary").style.display="block";
   $("mp-edit-btn").addEventListener("click",function(){
     $("mp-summary").style.display="none";
@@ -15127,7 +15224,7 @@ function initMp(){
 }
 /* ============ 全部匯出：收集各分頁已算出的分析，預覽後原生列印存 PDF ============ */
 var EXPORT_SECTIONS=[
-  {id:"out-mp",label:"神豬鑑定",title:"嫻嫻派・多人關係與貴人雷達"},
+  {id:"out-mp",label:"隊友鑑定",title:"隊友鑑定・多人關係與貴人雷達"},
   {id:"out-bz",label:"八字排盤"},
   {id:"out-hp",label:"雙人合盤"},
   {id:"out-zw",label:"紫微斗數"},
@@ -15753,7 +15850,7 @@ function exportPersonId(secId){
 function exportBaseName(secIds){
   var secs=EXPORT_SECTIONS.filter(function(s){return secIds.indexOf(s.id)>=0;});
   if(!secs.length)secs=exportFoundSections();
-  var short={"out-mp":"神豬","out-bz":"八字","out-hp":"合盤","out-zw":"紫微","out-xz":"星座","out-nm":"姓名"};
+  var short={"out-mp":"隊友","out-bz":"八字","out-hp":"合盤","out-zw":"紫微","out-xz":"星座","out-nm":"姓名"};
   var item=secs.length===1?secs[0].label
     :(secs.length===2?short[secs[0].id]+"+"+short[secs[1].id]:"綜合分析");
   var person="";
@@ -16024,7 +16121,7 @@ if(typeof window!=="undefined"){
 if(typeof document!=="undefined"&&$("site-info-btn")){
   $("site-info-btn").addEventListener("click",function(){
     openModalHTML('<div class="modal-box"><h3 class="modal-title">本站說明</h3>'
-      +'<p class="modal-text">神豬鑑定・八字排盤・雙人合盤・紫微斗數・姓名分析。用白話講；藍色字的術語，點了就有一句白話說明，關閉回原文，不會找不到剛看的地方。免登入、免付費，資料只存在你這台裝置。關掉重開／重新整理是乾淨畫面，資料欄空白、不帶回上次輸入與結果；要看舊的去「📋 紀錄」或「★ 已存紀錄」帶入，按「清除本頁」清目前這一頁。全新資料按分析自動存成新一筆（不跳問）進「已算紀錄」（右上角「📋 紀錄」）；帶入／沿用舊資料後有修正，按分析會問「蓋過上一筆，還是存成新的一筆」，改字當下不會動到已存紀錄，完全沒改直接分析不重複存。八字／合盤／紫微／姓名分析輸入區上方「快速帶入」選一筆就能直接排盤、「清除本頁」清空這一頁目前填的資料與結果；神豬鑑定整組分析存進它的「★ 已存紀錄」（頁面上方、下方都有入口）。分析算好後，每個分頁結果標題列右邊有「🖨️ 匯出 / 列印本頁」，按了只匯出那一頁、不會混到其他分頁不同人；右上角「🖨️ 匯出 / 存 PDF」則先預覽精簡版面（總覽一頁、每位成員約一頁，長篇說明不印），預設只勾目前分頁、勾選框都標人名，確認沒混人再按「列印／存成 PDF」，在系統列印畫面選「另存為 PDF」存檔。</p>'
+      +'<p class="modal-text">隊友鑑定・八字排盤・雙人合盤・紫微斗數・姓名分析。用白話講；藍色字的術語，點了就有一句白話說明，關閉回原文，不會找不到剛看的地方。免登入、免付費，資料只存在你這台裝置。關掉重開／重新整理是乾淨畫面，資料欄空白、不帶回上次輸入與結果；要看舊的去「📋 紀錄」或「★ 已存紀錄」帶入，按「清除本頁」清目前這一頁。全新資料按分析自動存成新一筆（不跳問）進「已算紀錄」（右上角「📋 紀錄」）；帶入／沿用舊資料後有修正，按分析會問「蓋過上一筆，還是存成新的一筆」，改字當下不會動到已存紀錄，完全沒改直接分析不重複存。八字／合盤／紫微／姓名分析輸入區上方「快速帶入」選一筆就能直接排盤、「清除本頁」清空這一頁目前填的資料與結果；隊友鑑定整組分析存進它的「★ 已存紀錄」（頁面上方、下方都有入口）。分析算好後，每個分頁結果標題列右邊有「🖨️ 匯出 / 列印本頁」，按了只匯出那一頁、不會混到其他分頁不同人；右上角「🖨️ 匯出 / 存 PDF」則先預覽精簡版面（總覽一頁、每位成員約一頁，長篇說明不印），預設只勾目前分頁、勾選框都標人名，確認沒混人再按「列印／存成 PDF」，在系統列印畫面選「另存為 PDF」存檔。</p>'
       +'<button class="btn2 modal-close-btn" type="button" data-modal-close="1">關閉，回原文</button></div>',this,"本站說明");
   });
 }
@@ -16216,7 +16313,7 @@ var PLAY_PRE_QUOTES={
     "排完分析可以點點看自己的名字方塊，抽一張專屬暖心小籤喔！"
   ],
   xianxian:[
-    "神豬鑑定幫你先看清誰是神隊友、誰要保持禮貌距離，少踩雷就少生氣！",
+    "隊友鑑定幫你先看清誰是神隊友、誰要保持禮貌距離，少踩雷就少生氣！",
     "遇到高磨合組別煩惱，知道雷點在哪，就能優雅繞道、省下大半力氣。",
     "每個出現在名單裡的人都有他的功課，合得來當靠山，合不來當練功。",
     "人際關係不是全壘打，挑對相處距離，大家都能舒舒服服做自己。"
@@ -16659,7 +16756,7 @@ var PLAY_MP_TIPS={
 function playMpHTML(ownerRes,ranked,mode,L){
   var hasList=ranked&&ranked.length>0;
   return '<div class="play-zone export-hide" id="play-mp" data-no-term="1">'
-    +'<div class="play-head"><span class="play-badge">🐷 輕鬆互動小站</span>'
+    +'<div class="play-head"><span class="play-badge">🤝 輕鬆互動小站</span>'
     +'<h3 class="play-title">人際減壓雷達＆相處破冰抽卡</h3>'
     +'<span class="play-sub">方向：'+esc(L.modeLabel)+'・點名字看一句話保命心法</span></div>'
     +(hasList
@@ -16674,7 +16771,7 @@ function playMpHTML(ownerRes,ranked,mode,L){
       :'')
     +'<div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px">'
       +'<b>🃏 '+esc(L.modeLabel)+'相處減壓抽卡（少踩雷、多舒心）</b>'
-      +'<button type="button" class="play-btn" id="play-mp-tip">抽一張人際減壓卡 🐷</button>'
+      +'<button type="button" class="play-btn" id="play-mp-tip">抽一張人際減壓卡 🤝</button>'
     +'</div>'
     +'<div id="play-mp-tip-out"></div>'
   +'</div>';
@@ -16689,7 +16786,7 @@ function playWireMp(ownerRes,ranked,mode,L){
         var vibe=r.score>=82?"💚 神隊友等級！放心多互動、有事可以找他商量，互相加分超輕鬆。"
           :(r.score>=70?"💛 平穩舒適組！保持自然步調、偶爾互相照應，細水長流最耐相處。"
             :"🧡 高磨合提醒組！別急著硬碰硬，把期待放輕鬆、保持禮貌界線，你會發現其實完全不內耗！");
-        $("play-mp-radar-out").innerHTML='<div class="play-bubble-box"><b>🐷 對「'+esc(r.name)+'」的減壓心法（'+r.score+'分・'+esc(r.badge)+'）：</b><br>'
+        $("play-mp-radar-out").innerHTML='<div class="play-bubble-box"><b>🤝 對「'+esc(r.name)+'」的減壓心法（'+r.score+'分・'+esc(r.badge)+'）：</b><br>'
           +vibe+'<br><span class="note">實算摘要：'+esc(r.verdict)+'</span></div>';
       });
     });
@@ -16749,6 +16846,6 @@ if(typeof document!=="undefined"&&document.getElementById("form-bz")){init();pla
   });
 })();
 </script>
-<!-- standalone148 -->
+<!-- standalone149 -->
 </body>
 </html>
