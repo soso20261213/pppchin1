@@ -1540,6 +1540,70 @@ body.export-printing::after,body:has(>#export-doc)::after,body:has(#export-back:
   #panel-xianxian #mp-mode button{padding:8px 4px;font-size:.88em}
   #panel-xianxian .mp-step-box,#panel-xianxian .mp-col{padding:12px}
 }
+/* ===== v25 全站六大類別統一新版面：步驟分區、元件視覺徹底分流（輸入框 vs 軟底按鈕 vs 無框核取 vs 淡米下拉） ===== */
+.panel:not(#panel-saved) .v2-hero{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:4px 12px;border-bottom:1.5px solid var(--line);padding-bottom:10px;margin-bottom:13px}
+.panel:not(#panel-saved) .v2-hero h2{border:0!important;padding:0!important;margin:0!important;font-size:1.26rem;color:#2c2620}
+.panel:not(#panel-saved) .v2-hero-sub{margin:0;font-size:.85em;color:#6c6356;font-weight:700}
+/* 步驟區塊與選填霧面區 */
+.v2-sec{background:#ffffff;border:1px solid #dfd4c0;border-radius:14px;padding:13px 15px;margin:0 0 11px;box-shadow:0 1px 4px rgba(64,49,28,.04)}
+.v2-sec-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 0 10px;padding-bottom:6px;border-bottom:1px dashed #e6dccb}
+.v2-sec-title{display:inline-flex;align-items:center;gap:7px;font-weight:900;font-size:.96em;color:#2c2620}
+.v2-step-badge{display:inline-flex;align-items:center;justify-content:center;min-width:1.45em;height:1.45em;padding:0 5px;border-radius:999px;background:#1e4b40;color:#fff;font-size:.82em;font-weight:900}
+.v2-opt{background:#f5efe4;border:1px solid #e4d9c6;border-radius:13px;padding:11px 14px;margin:0 0 12px}
+.v2-opt-cap{font-size:.78em;font-weight:900;color:#7a6b58;letter-spacing:.04em;margin:0 0 8px;display:flex;align-items:center;gap:6px}
+.v2-opt-cap::after{content:"";flex:1;height:1px;background:#e0d4be}
+/* 雙人合盤：左右等高雙欄卡片 */
+.hp-cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:0 0 14px;align-items:stretch}
+@media(max-width:960px){.hp-cols{grid-template-columns:1fr}}
+.hp-col{margin:0!important;border-radius:16px!important;border-top:4px solid #a86c34!important;background:#faf6ee!important}
+.hp-col.hp-col-a{border-top:4px solid #1e4b40!important;background:#fbfaf6!important}
+.hp-col-head{display:flex;align-items:center;gap:8px;margin:0 0 11px;padding-bottom:8px;border-bottom:1.5px solid var(--line)}
+.hp-col-head h2{border:0!important;padding:0!important;margin:0!important;font-size:1.12rem!important}
+.hp-role-pill{display:inline-block;border-radius:6px;padding:2px 9px;font-size:.78em;font-weight:900;color:#fff;background:#a86c34;flex-shrink:0}
+.hp-col-a .hp-role-pill{background:#1e4b40}
+.hp-action-card{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 16px;background:#faf6ee;border:1.5px solid #dfd4c0;border-radius:16px;padding:14px 18px;margin:0 0 14px}
+.hp-action-left{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+.hp-action-right{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-left:auto}
+@media(max-width:640px){.hp-action-right{width:100%;margin-left:0}.hp-action-right .btn{flex:1}}
+/* 全站表單控制項外觀徹底分流（套用於八字／合盤／紫微／星座／姓名） */
+:is(#panel-bazi,#panel-hepan,#panel-ziwei,#panel-xingzuo,#panel-name) .people-bar{background:#f4efe4;border:1px solid #e2d6c1;border-radius:12px;padding:8px 12px;margin:0 0 11px}
+:is(#panel-bazi,#panel-hepan,#panel-ziwei,#panel-xingzuo,#panel-name) .v2-share-bar{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;background:#f7f2e8;border:1px dashed #d8cab3;border-radius:11px;padding:7px 12px;margin:0 0 11px}
+:is(#panel-bazi,#panel-hepan,#panel-ziwei,#panel-xingzuo,#panel-name) input[type=text],
+:is(#panel-bazi,#panel-hepan,#panel-ziwei,#panel-xingzuo,#panel-name) input[type=number]{background:#ffffff;border:1.5px solid #bfa98a;border-radius:10px;box-shadow:inset 0 1px 3px rgba(44,38,32,.07);padding:7px 10px;font-weight:800;color:#231e18}
+:is(#panel-bazi,#panel-hepan,#panel-ziwei,#panel-xingzuo,#panel-name) input[type=text]:focus,
+:is(#panel-bazi,#panel-hepan,#panel-ziwei,#panel-xingzuo,#panel-name) input[type=number]:focus{border-color:#a86c34;box-shadow:0 0 0 3px rgba(168,108,52,.18);outline:none}
+:is(#panel-bazi,#panel-hepan,#panel-ziwei,#panel-xingzuo,#panel-name) select{background:#fbf8f2;border:1.5px solid #cbb99e;border-radius:10px;padding:7px 10px;font-weight:800;color:#2c2620}
+:is(#panel-bazi,#panel-hepan,#panel-ziwei,#panel-xingzuo,#panel-name) select:focus{border-color:#a86c34;box-shadow:0 0 0 3px rgba(168,108,52,.16);outline:none}
+/* 核取方塊去厚框：不再長得像輸入框 */
+:is(#panel-bazi,#panel-hepan,#panel-ziwei,#panel-xingzuo,#panel-name) .chk{background:transparent!important;border:0!important;padding:5px 4px!important;font-size:.92em;font-weight:800;color:#4a3f33;min-height:2.2rem}
+:is(#panel-bazi,#panel-hepan,#panel-ziwei,#panel-xingzuo,#panel-name) .chk:hover{color:#1e4b40}
+/* 分段點選按鈕：軟底獨立圓角按鈕，與白色輸入框明顯區隔 */
+:is(#panel-bazi,#panel-hepan,#panel-ziwei,#panel-xingzuo,#panel-name) .seg{display:inline-flex;flex-wrap:wrap;gap:6px;border:0!important;background:transparent!important;border-radius:0!important;overflow:visible!important;padding:0!important}
+:is(#panel-bazi,#panel-hepan,#panel-ziwei,#panel-xingzuo,#panel-name) .seg button{background:#efe7d8;color:#3f362c;border:1.5px solid #e2d6c1;border-radius:10px;padding:6px 15px;min-height:2.3rem;font-size:.94em;font-weight:800;transition:background .15s,border-color .15s,color .15s}
+:is(#panel-bazi,#panel-hepan,#panel-ziwei,#panel-xingzuo,#panel-name) .seg button:hover{background:#e7dcc7;border-color:#cbb898}
+:is(#panel-bazi,#panel-hepan,#panel-ziwei,#panel-xingzuo,#panel-name) .seg button.on{background:#a86c34;color:#fff;border-color:#8d5724;box-shadow:0 2px 6px rgba(168,108,52,.24)}
+:is(#panel-bazi,#panel-hepan,#panel-ziwei,#panel-xingzuo,#panel-name) .seg[id$="-gender"] button.on,
+:is(#panel-bazi,#panel-hepan,#panel-ziwei,#panel-xingzuo,#panel-name) .seg[id$="-mode"] button.on{background:#1e4b40;border-color:#16382f;box-shadow:0 2px 6px rgba(30,75,64,.24)}
+/* 點選▾ 附屬鈕：柔和淡底，不與輸入框搶焦點；年月日時分固定比例不被單獨拉超寬 */
+:is(#panel-bazi,#panel-hepan,#panel-ziwei,#panel-xingzuo,#panel-name) .field:has(.pickwrap){flex:0 1 178px}
+:is(#panel-bazi,#panel-hepan,#panel-ziwei,#panel-xingzuo,#panel-name) .pickbtn{background:#f3ece0;border:1px solid #d5c6ae;color:#5a4f42;border-radius:8px;padding:4px 8px;font-size:.82em;font-weight:800}
+:is(#panel-bazi,#panel-hepan,#panel-ziwei,#panel-xingzuo,#panel-name) .pickbtn:hover{background:#e9decb;color:#2c2620}
+/* 清除本頁：低調淡紅外框 */
+:is(#panel-bazi,#panel-hepan,#panel-ziwei,#panel-xingzuo,#panel-name) .clear-tab-btn{background:transparent;color:#9a4430;border:1px solid #d9b8aa;border-radius:8px;padding:5px 12px;min-height:2.1rem;font-size:.88em;font-weight:800}
+:is(#panel-bazi,#panel-hepan,#panel-ziwei,#panel-xingzuo,#panel-name) .clear-tab-btn:hover{background:#fdf3ef}
+/* 姓名分析：加入比較虛線鈕、移除淡紅字、不填生日連結展開 */
+#panel-name #nm-add-compare{width:100%;border:2px dashed #bfa47c;background:#fdfaf4;color:#6b4722;border-radius:12px;padding:9px 14px;font-size:.95em;font-weight:800}
+#panel-name #nm-add-compare:hover{background:#f5ebd9;border-color:#a86c34}
+#panel-name .nm-remove{background:transparent;color:#9a4430;border:0;border-radius:8px;padding:4px 10px;font-size:.88em;font-weight:800}
+#panel-name .nm-remove:hover{background:#fdf0ec}
+#panel-name details.nm-manual-fold{border:0;background:transparent;padding:0;margin:6px 0 0}
+#panel-name details.nm-manual-fold>summary{background:transparent!important;border:0!important;padding:4px 2px!important;font-size:.88em;font-weight:800;color:#754b22;text-decoration:underline;text-decoration-style:dashed;text-underline-offset:4px}
+#panel-name .nm-manual-body{background:#ffffff;border:1px solid #dfd4c0;border-radius:11px;padding:11px 13px;margin-top:6px}
+/* 主行動按鈕區：置中飽滿陶土漸層 */
+.v2-submit-wrap{display:flex;flex-direction:column;align-items:center;gap:6px;margin:12px 0 4px}
+.v2-submit-wrap .btn,#hp-go.btn{min-width:220px;padding:12px 30px;font-size:1.12em;background:linear-gradient(180deg,#b6783d,#945a25);box-shadow:0 4px 12px rgba(148,90,37,.28)}
+.v2-submit-wrap .btn:hover,#hp-go.btn:hover{filter:brightness(1.04)}
+@media(max-width:640px){.v2-submit-wrap .btn{width:100%}}
 </style>
 <style>
 /* 密碼門兩把鑰匙：家人密碼六套共用記住鍵、分享密碼只記本套；未解鎖擋住內容、已解鎖不閃現密碼門 */
@@ -1629,7 +1693,7 @@ html.gate-open #gate-lock-btn{display:block}
 <script>
 (function(){try{if(localStorage.getItem("xian-apps-gate-v1")==="9228d90da73a7e612b0a88642a52cfcabf49f406476a3cbd0bce8132e3232ad1"||localStorage.getItem("xian-apps-share-v1:xian-xian-suan-suan")==="acad7e1b30c2f328c137fc64b438e0cb763a4f1c68685fec1c98ee4fec3ea682")document.documentElement.classList.add("gate-open");}catch(e){}})();
 </script>
-<meta name="app-version" content="v24">
+<meta name="app-version" content="v25">
 <style id="xian-editorial-polish">
 body{
   background:#f4efe5;
@@ -1865,8 +1929,8 @@ if(!document.documentElement.classList.contains("gate-open"))input.focus();
 <header class="site-head">
 <div class="site-title">
 <h1><img class="site-brand-ic" src="icons/icon-192-v4.png" alt="嫻"><span class="green">嫻嫻</span><span class="red">算算</span></h1>
-<p class="sub">輸入出生年月日時，馬上排盤。</p>
-<div class="ver-row"><span id="app-ver-pill" aria-label="版本">v24</span><button id="gate-lock-btn" type="button">鎖定</button></div>
+<p class="sub">輸入生辰，馬上排盤。</p>
+<div class="ver-row"><span id="app-ver-pill" aria-label="版本">v25</span><button id="gate-lock-btn" type="button">鎖定</button></div>
 </div>
 </header>
 <nav class="tabs" id="tabs">
@@ -1887,44 +1951,46 @@ if(!document.documentElement.classList.contains("gate-open"))input.focus();
 <div class="mobile-topbar">
 <span class="mobile-brand"><img class="site-brand-ic" src="icons/icon-192-v4.png" alt="嫻"><span class="green">嫻嫻</span><span class="red">算算</span></span>
 <span class="mobile-cur-tab" id="mobile-cur-tab">星座論述</span>
-<span class="mobile-ver">v24</span>
+<span class="mobile-ver">v25</span>
 </div>
 <span class="export-msg" id="export-bar-msg" role="status"></span>
 
 <section class="panel" id="panel-bazi">
 <div class="play-prebar export-hide" data-no-term="1" data-play-pre="bazi"></div>
-<div class="card"><h2>輸入出生資料</h2><div id="form-bz"></div></div>
+<div class="card"><div class="v2-hero"><h2>八字排盤・四柱五行與大運</h2><p class="v2-hero-sub">填寫出生年月日時 → 一鍵看日主強弱、喜用與流年</p></div><div id="form-bz"></div></div>
 <div id="out-bz"></div>
 </section>
 
 <section class="panel" id="panel-hepan">
 <div class="play-prebar export-hide" data-no-term="1" data-play-pre="hepan"></div>
-<div class="card"><h2>第一個人</h2><div id="form-hpa"></div></div>
-<div class="card"><h2>第二個人</h2><div id="form-hpb"></div>
-<div class="row" style="display:flex;flex-wrap:wrap;gap:8px;align-items:flex-end">
-<div class="field"><label for="hp-rel">兩人關係</label>
+<div class="hp-cols">
+<div class="card hp-col hp-col-a"><div class="hp-col-head"><span class="hp-role-pill">1A 第一人</span><h2>第一個人</h2></div><div id="form-hpa"></div></div>
+<div class="card hp-col hp-col-b"><div class="hp-col-head"><span class="hp-role-pill">1B 第二人</span><h2>第二個人</h2></div><div id="form-hpb"></div></div>
+</div>
+<div class="hp-action-card">
+<div class="hp-action-left"><span class="v2-step-badge">2</span><label for="hp-rel" style="font-weight:900;color:#2c2620">兩人關係</label>
 <select id="hp-rel" autocomplete="off"><option>夫妻</option><option>戀人</option><option>家庭</option><option>朋友</option><option>合夥</option></select></div>
-<button class="btn" id="hp-go" type="button">開始合盤</button>
-<button class="clear-tab-btn" id="hp-clear" type="button">清除本頁</button>
-</div><p class="err" id="hp-err"></p></div>
+<div class="hp-action-right"><button class="btn" id="hp-go" type="button">開始雙人合盤</button>
+<button class="clear-tab-btn" id="hp-clear" type="button">清除本頁</button></div>
+<p class="err" id="hp-err" style="flex:1 1 100%;margin:0"></p></div>
 <div id="out-hp"></div>
 </section>
 
 <section class="panel" id="panel-ziwei">
 <div class="play-prebar export-hide" data-no-term="1" data-play-pre="ziwei"></div>
-<div class="card"><h2>紫微斗數排盤</h2><div id="form-zw"></div></div>
+<div class="card"><div class="v2-hero"><h2>紫微斗數・十二宮與主星命盤</h2><p class="v2-hero-sub">填寫出生年月日時 → 看命宮主星、三方四正與大限</p></div><div id="form-zw"></div></div>
 <div id="out-zw"></div>
 </section>
 
 <section class="panel on" id="panel-xingzuo">
 <div class="play-prebar export-hide" data-no-term="1" data-play-pre="xingzuo"></div>
-<div class="card"><h2>星座論述（太陽・月亮・上升）</h2><div id="form-xz"></div></div>
+<div class="card"><div class="v2-hero"><h2>星座論述・太陽、月亮與上升</h2><p class="v2-hero-sub">填寫出生年月日時 → 看星盤性格、情感與流年重點</p></div><div id="form-xz"></div></div>
 <div id="out-xz"></div>
 </section>
 
 <section class="panel" id="panel-name">
 <div class="play-prebar export-hide" data-no-term="1" data-play-pre="name"></div>
-<div class="card"><h2>姓名分析（八字・熊崎・生肖・紫微）</h2>
+<div class="card"><div class="v2-hero"><h2>姓名分析（八字・熊崎・生肖・紫微）</h2><p class="v2-hero-sub">輸入姓名（可比 3 組）＋選填生辰 → 四派綜合鑑定</p></div>
 <details><summary>使用說明（點開）</summary><p class="note" id="nm-intro">結果先給簡單重點：拆字亮點與提醒（有喜用再加一條八字喜用對照）；接著是實務派綜合報告（生肖拆字與位置對應、實務綜合建議，點開看兩段；拆字只看名一、名二，不看姓氏）；再來熊崎式姓名學（五格剖象圖、五格五行生剋對照、五格短解）直接展開；下面是八字姓名學逐字五行與字義卡片（每字一張、直接顯示不用點開），名字與紫微對照直接展開；81靈數格局與性格底色兩條論述（連同81靈數與三才解析）放在整張卡片最下方、預設收合，點開一次看完。姓名和生辰一起輸入即可鑑定；原則上先填一組，需要比較再點「加入比較」展開下一組，最多比 3 組。按鑑定後輸入區會自動收合。</p><button class="btn2" type="button" data-close="details">收合</button></details>
 <div id="nm-summary" style="display:none"></div>
 <div id="form-nm"></div>
@@ -5220,30 +5286,33 @@ function formHTML(p,opts){
   var tzOpts=TZ_LIST.map(function(t,i){return '<option value="'+i+'">'+esc(t[0])+'</option>';}).join("");
   return '<form id="form-'+p+'" autocomplete="off">'
   +peopleBarHTML(p)
-  +(opts.share?'<div class="row"><label class="chk"><input type="checkbox" id="'+p+'-share">延用同一組生辰</label>'
+  +(opts.share?'<div class="v2-share-bar"><label class="chk"><input type="checkbox" id="'+p+'-share">延用同一組生辰</label>'
     +'<span class="seg" id="'+p+'-mode" style="align-self:center"><button type="button" data-v="all">全盤修正</button><button type="button" data-v="one">單項修正</button></span>'
     +'<span class="note" id="'+p+'-share-note" style="align-self:center"></span></div>':"")
-  +'<div class="row">'
-  +'<div class="field"><label for="'+p+'-name">姓名（選填）</label><input type="text" id="'+p+'-name" style="width:8em" placeholder="選填"></div>'
-  +'<div class="field"><span class="lab">性別（大運順逆要用）</span><span class="seg" id="'+p+'-gender"><button type="button" data-v="男">男</button><button type="button" data-v="女">女</button></span></div>'
+  +'<div class="v2-sec"><div class="v2-sec-head"><span class="v2-sec-title"><span class="v2-step-badge">1</span>基本資料</span></div>'
+  +'<div class="row" style="margin-bottom:0">'
+  +'<div class="field"><label for="'+p+'-name">姓名（選填）</label><input type="text" id="'+p+'-name" style="width:8.5em" placeholder="選填"></div>'
+  +'<div class="field"><span class="lab">性別（大運順逆用）</span><span class="seg" id="'+p+'-gender"><button type="button" data-v="男">男</button><button type="button" data-v="女">女</button></span></div>'
   +'<div class="field"><span class="lab">曆別</span><span class="seg" id="'+p+'-cal"><button type="button" data-v="solar" class="on">國曆</button><button type="button" data-v="lunar">農曆</button></span></div>'
-  +'</div>'
-  +'<div class="row">'
+  +'</div></div>'
+  +'<div class="v2-sec"><div class="v2-sec-head"><span class="v2-sec-title"><span class="v2-step-badge">2</span>出生日期與時間</span></div>'
+  +'<div class="row" style="margin-bottom:0">'
   +pickField(p,"y","年","yr")+pickField(p,"m","月")+pickField(p,"d","日")
   +'<label class="chk" id="'+p+'-leapwrap" style="display:none"><input type="checkbox" id="'+p+'-leap">閏月</label>'
   +pickField(p,"hh","時（0–23）")+pickField(p,"mm","分")
   +'<label class="chk"><input type="checkbox" id="'+p+'-unknown">不知道時辰</label>'
-  +'</div><div class="picker" id="'+p+'-picker"></div><p class="dst-hint" id="'+p+'-dst" role="status" hidden></p>'
+  +'</div><div class="picker" id="'+p+'-picker"></div><p class="dst-hint" id="'+p+'-dst" role="status" hidden></p></div>'
+  +'<div class="v2-opt"><div class="v2-opt-cap">進階設定（選填・預設台灣標準時）</div>'
   +(opts.lunarNewYear?'<div class="row"><div class="field"><span class="lab">生肖／年柱換年</span>'
     +'<span class="seg" id="'+p+'-lny"><button type="button" data-v="lichun" class="on">立春（傳統）</button>'
     +'<button type="button" data-v="lunar">農曆過年</button></span></div>'
     +'<span class="note" style="align-self:center">春節與立春之間出生者，若習慣照農曆生肖排盤，選「農曆過年」</span></div>':"")
-  +'<div class="row">'
+  +'<div class="row" style="margin-bottom:0">'
   +'<div class="field"><label for="'+p+'-tz">出生地時區</label><select id="'+p+'-tz">'+tzOpts+'</select></div>'
   +'<label class="chk"><input type="checkbox" id="'+p+'-ts">真太陽時校正</label>'
-  +'<div class="field"><label for="'+p+'-lon">出生地經度（東經正）</label><input type="number" step="0.1" id="'+p+'-lon" placeholder="預設" style="width:6.5em"></div>'
-  +'</div>'
-  +(opts.noSubmit?"":'<div class="row"><button class="btn" type="submit">'+esc(opts.submitText||"排盤")+'</button></div>')
+  +'<div class="field"><label for="'+p+'-lon">出生地經度（東經正）</label><input type="number" step="0.1" id="'+p+'-lon" placeholder="預設" style="width:6.8em"></div>'
+  +'</div></div>'
+  +(opts.noSubmit?"":'<div class="v2-submit-wrap"><button class="btn" type="submit">'+esc(opts.submitText||"排盤")+'</button></div>')
   +'<p class="err" id="'+p+'-err"></p>'
   +'</form>';
 }
@@ -11703,14 +11772,16 @@ function nameFormHTML(){
   }
   var zodiacBtns=SHENGXIAO.map(function(z){return '<button type="button" data-v="'+z+'">'+z+"</button>";}).join("");
   var xiBtns=WX.map(function(w){return '<button type="button" data-v="'+w+'">'+w+"</button>";}).join("");
-  return '<form id="form-nm-inner" autocomplete="off">'+peopleBarHTML("nm")+rows
-    +'<div class="flexbtns" style="margin:2px 0 10px"><button class="btn2" type="button" id="nm-add-compare">＋加入比較</button></div>'
-    +'<div class="row"><label class="chk"><input type="checkbox" id="nm-share">延用同一組生辰</label>'
+  return '<form id="form-nm-inner" autocomplete="off">'+peopleBarHTML("nm")
+    +'<div class="v2-sec"><div class="v2-sec-head"><span class="v2-sec-title"><span class="v2-step-badge">1</span>輸入姓名（必填，最多比 3 組）</span></div>'
+    +rows
+    +'<div class="flexbtns" style="margin:4px 0 0"><button class="btn2" type="button" id="nm-add-compare">＋加入比較姓名</button></div></div>'
+    +'<div class="v2-opt"><div class="v2-opt-cap">選填｜加入生辰可同看八字、生肖與紫微</div>'
+    +'<div class="v2-share-bar"><label class="chk"><input type="checkbox" id="nm-share">延用同一組生辰</label>'
     +'<span class="seg" id="nm-mode" style="align-self:center"><button type="button" data-v="all">全盤修正</button><button type="button" data-v="one">單項修正</button></span>'
     +'<span class="note" id="nm-share-note" style="align-self:center"></span></div>'
-    +'<div class="row"><div class="field"><span class="lab">性別（紫微派要用，選填）</span>'
+    +'<div class="row"><div class="field"><span class="lab">性別（紫微派用，選填）</span>'
     +'<span class="seg" id="nm-gender"><button type="button" data-v="男">男</button><button type="button" data-v="女">女</button></span></div></div>'
-    +'<h3>出生年月日時（選填，填了可看八字、生肖、紫微三派）</h3>'
     +'<div class="row">'+pickField("nm","y","年（國曆）","yr")+pickField("nm","m","月")+pickField("nm","d","日")
     +pickField("nm","hh","時（0–23）")+pickField("nm","mm","分")
     +'<label class="chk"><input type="checkbox" id="nm-unknown">不知道時辰</label></div>'
@@ -11719,13 +11790,13 @@ function nameFormHTML(){
     +'<span class="seg" id="nm-lny"><button type="button" data-v="lichun" class="on">立春（傳統）</button>'
     +'<button type="button" data-v="lunar">農曆過年</button></span></div>'
     +'<span class="note" style="align-self:center">春節與立春之間出生者，若習慣照農曆生肖排盤，選「農曆過年」；八字喜用與生肖照此基準，與八字／合盤同步</span></div>'
-    +'<details><summary>不填生日，也可以直接點選生肖與喜用五行（點開）</summary>'
-    +'<p class="note">填了生日會自動判定喜用，鑑定後也能在結果區修正；這裡的點選是不填生日時用的。</p>'
+    +'<details class="nm-manual-fold"><summary>不填生日？點此直接點選生肖與喜用五行 ▾</summary><div class="nm-manual-body">'
+    +'<p class="note" style="margin-top:0">填了生日會自動判定喜用，鑑定後也能在結果區修正；這裡的點選是不填生日時用的。</p>'
     +'<p class="lab">生肖（點一個）</p><div class="seg seg-wrap" id="nm-zodiac">'+zodiacBtns+"</div>"
-    +'<p class="lab" style="margin-top:8px">喜用五行（可多選；再點一下設為首選★，再點取消）</p><div class="seg seg-wrap" id="nm-xi">'+xiBtns+"</div>"
-    +'<button class="btn2" type="button" data-close="details">收合</button></details>'
-    +'<div class="row" style="margin-top:10px"><button class="btn" type="submit">開始鑑定</button></div>'
-    +'<p class="err" id="nm-err" role="alert"></p>'
+    +'<p class="lab" style="margin-top:10px">喜用五行（可多選；再點一下設為首選★，再點取消）</p><div class="seg seg-wrap" id="nm-xi">'+xiBtns+"</div>"
+    +'<div style="margin-top:8px"><button class="btn2" type="button" data-close="details">收合</button></div></div></details></div>'
+    +'<div class="v2-submit-wrap"><button class="btn" type="submit">開始姓名鑑定</button>'
+    +'<p class="err" id="nm-err" role="alert"></p></div>'
     +"</form>";
 }
 function submitName(saveOpts){
@@ -16846,6 +16917,6 @@ if(typeof document!=="undefined"&&document.getElementById("form-bz")){init();pla
   });
 })();
 </script>
-<!-- standalone149 -->
+<!-- standalone150 -->
 </body>
 </html>
