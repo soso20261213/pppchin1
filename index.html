@@ -1365,6 +1365,88 @@ body.export-printing::after,body:has(>#export-doc)::after,body:has(#export-back:
 .xz-transit-title{font-weight:800;color:#3f362c;font-size:.95em}
 .xz-transit-span{font-size:.82em;color:#3f362c;background:#f5efe2;border-radius:999px;padding:2px 9px}
 .xz-transit-house{display:inline-block;margin:2px 0 4px;font-size:.84em;font-weight:700;color:#3f362c}
+/* ===== v23 六大分類輕鬆互動小站（減壓互動、不影響命理準度；列印／匯出自動隱藏） ===== */
+.play-prebar{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;background:linear-gradient(135deg,#fffdf8,#f5ecdc);border:1.5px dashed #cfa873;border-radius:14px;padding:10px 14px;margin:0 0 14px;font-size:.94em;color:#3f362c}
+.play-prebar-tag{display:inline-flex;align-items:center;gap:4px;background:#a86c34;color:#fff;font-weight:800;font-size:.84em;padding:3px 11px;border-radius:999px;white-space:nowrap}
+.play-prebar-text{flex:1 1 200px;min-width:0;font-weight:700;line-height:1.55;color:#2c2620}
+.play-prebar-btn{background:#faf6ee;color:#6b4722;border:1.5px solid #c8a258;border-radius:999px;padding:5px 14px;min-height:2.1rem;font-size:.9em;font-weight:800;cursor:pointer;white-space:nowrap;transition:transform .14s ease,background .14s ease}
+.play-prebar-btn:hover{background:#f2e4cc}
+.play-prebar-btn:active{transform:scale(.96)}
+.play-zone{background:linear-gradient(155deg,#fffdf8 0%,#f7efe0 100%);border:2px solid #d9c29c;border-radius:18px;padding:16px 18px;margin:14px 0;box-shadow:0 4px 16px rgba(107,71,34,.09);position:relative;overflow:hidden}
+.play-head{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin-bottom:12px}
+.play-badge{display:inline-flex;align-items:center;gap:5px;background:linear-gradient(135deg,#a86c34,#c48647);color:#fff;font-weight:900;font-size:.86em;padding:4px 13px;border-radius:999px;letter-spacing:.03em;box-shadow:0 2px 6px rgba(168,108,52,.25)}
+.play-title{font-size:1.1em;font-weight:900;color:#2c2620;margin:0}
+.play-sub{font-size:.86em;color:#6c6356;margin-left:auto}
+.play-divider{height:1px;background:linear-gradient(90deg,transparent,#ddd2bf,transparent);margin:14px 0}
+.play-btn{background:linear-gradient(135deg,#a86c34,#bc7b3c);color:#fff;border:0;border-radius:999px;padding:8px 18px;min-height:2.35rem;font-size:.95em;font-weight:800;cursor:pointer;box-shadow:0 2px 8px rgba(168,108,52,.28);transition:transform .14s ease,filter .14s ease}
+.play-btn:hover{filter:brightness(1.06)}
+.play-btn:active{transform:scale(.96)}
+.play-btn.sec{background:#faf6ee;color:#1e4b40;border:1.5px solid #9ab4a6;box-shadow:none}
+.play-btn.sec:hover{background:#edf2ec}
+/* 八字：三張 3D 翻牌卡 + 心情調色盤 */
+.play-flip-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:10px 0}
+@media(max-width:720px){.play-flip-grid{grid-template-columns:1fr}}
+.play-flip-card{perspective:900px;background:none;border:0;padding:0;cursor:pointer;text-align:left;width:100%;min-height:138px;font:inherit}
+.play-flip-inner{position:relative;width:100%;min-height:138px;transition:transform .48s cubic-bezier(.22,.8,.32,1);transform-style:preserve-3d}
+.play-flip-card.flipped .play-flip-inner{transform:rotateY(180deg)}
+.play-flip-front,.play-flip-back{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:14px;padding:12px 13px;display:flex;flex-direction:column;justify-content:center}
+.play-flip-front{background:linear-gradient(145deg,#f5ead7,#ead9bc);border:1.5px solid #cfa873;align-items:center;text-align:center;gap:5px}
+.play-flip-front .ic{font-size:1.75em;line-height:1}
+.play-flip-front .lb{font-weight:900;color:#4a351b;font-size:.98em}
+.play-flip-front .ht{font-size:.78em;color:#7d6241;background:#fffaf0;padding:2px 10px;border-radius:999px;border:1px solid #dcc59f}
+.play-flip-back{background:#ffffff;border:1.5px solid #c2d0c3;transform:rotateY(180deg);justify-content:flex-start;gap:4px;overflow-y:auto}
+.play-flip-back .bt{font-weight:900;color:#1e4b40;font-size:.92em}
+.play-flip-back .bd{font-size:.87em;line-height:1.55;color:#2c2620}
+.play-mood-row{display:flex;flex-wrap:wrap;gap:7px;margin:8px 0}
+.play-mood-btn{background:#fff;color:#3f362c;border:1.5px solid #d5c4a7;border-radius:999px;padding:6px 14px;min-height:2.2rem;font-size:.9em;font-weight:800;cursor:pointer;transition:all .15s ease}
+.play-mood-btn:hover{border-color:#a86c34;background:#fdf7ec}
+.play-mood-btn.on{background:#1e4b40;color:#fff;border-color:#1e4b40;box-shadow:0 2px 6px rgba(30,75,64,.25)}
+.play-bubble-box{background:#ffffff;border:1.5px solid #d5c4a7;border-radius:14px;padding:11px 14px;margin-top:8px;line-height:1.65;font-size:.93em;color:#2c2620;animation:playPopIn .24s ease-out}
+@keyframes playPopIn{from{opacity:0;transform:translateY(5px) scale(.98)}to{opacity:1;transform:none}}
+@keyframes playShake{0%,100%{transform:rotate(0)}20%{transform:rotate(-7deg) scale(1.04)}40%{transform:rotate(7deg) scale(1.04)}60%{transform:rotate(-5deg)}80%{transform:rotate(4deg)}}
+.play-shaking{animation:playShake .45s ease-in-out}
+/* 雙人合盤：默契溫度計 + 泡泡特效 + 扭蛋機 */
+.play-thermo-wrap{background:#fff;border:1.5px solid #ddd2bf;border-radius:14px;padding:12px 14px;position:relative;overflow:hidden}
+.play-thermo-top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px}
+.play-thermo-score{font-size:1.35em;font-weight:900;color:#a04a36}
+.play-thermo-track{height:16px;background:#efe6d6;border-radius:999px;overflow:hidden;border:1px solid #d9c8ad}
+.play-thermo-fill{height:100%;border-radius:999px;background:linear-gradient(90deg,#e09a43,#c95d3e,#1e4b40);transition:width .7s cubic-bezier(.2,.8,.2,1)}
+.play-float-p{position:absolute;bottom:14px;pointer-events:none;font-size:1.3em;animation:playFloatUp 1.1s ease-out forwards}
+@keyframes playFloatUp{0%{opacity:1;transform:translateY(0) scale(.85)}100%{opacity:0;transform:translateY(-78px) scale(1.25)}}
+.play-gacha-row{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:10px}
+/* 紫微：主星反差萌 + 十二宮幸運轉盤 */
+.play-tabs{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.play-tab-btn{background:#faf6ee;color:#3f362c;border:1.5px solid #d5c4a7;border-radius:999px;padding:5px 14px;min-height:2.1rem;font-size:.88em;font-weight:800;cursor:pointer}
+.play-tab-btn.on{background:#a86c34;color:#fff;border-color:#a86c34}
+.play-wheel-grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:5px;margin:10px 0}
+@media(max-width:640px){.play-wheel-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.play-wheel-cell{background:#fff;border:1.5px solid #ddd2bf;border-radius:10px;padding:6px 4px;text-align:center;font-size:.82em;font-weight:800;color:#4a4035;transition:all .12s ease}
+.play-wheel-cell.lit{background:#f7e2be;border-color:#a86c34;color:#2c2620;transform:scale(1.05)}
+.play-wheel-cell.win{background:#1e4b40;border-color:#1e4b40;color:#fff;box-shadow:0 3px 10px rgba(30,75,64,.32);transform:scale(1.06)}
+/* 星座：三星特調飲 + 共鳴打卡 */
+.play-drink-wrap{display:flex;flex-wrap:wrap;align-items:center;gap:14px;background:#fff;border:1.5px solid #ddd2bf;border-radius:14px;padding:12px 14px}
+.play-glass{width:64px;height:86px;border:3px solid #6b4722;border-top:2px dashed #a86c34;border-radius:6px 6px 18px 18px;overflow:hidden;display:flex;flex-direction:column-reverse;background:#faf6ee;flex:none;box-shadow:inset 0 0 8px rgba(0,0,0,.06)}
+.play-layer{width:100%;flex:1;transition:height .4s ease,filter .3s ease}
+.play-trait-grid{display:flex;flex-wrap:wrap;gap:7px;margin:8px 0}
+.play-trait-btn{background:#fff;border:1.5px solid #d5c4a7;border-radius:999px;padding:6px 13px;min-height:2.1rem;font-size:.88em;font-weight:700;color:#3f362c;cursor:pointer;transition:all .15s ease}
+.play-trait-btn.on{background:#edf2ec;border-color:#1e4b40;color:#1e4b40;font-weight:900}
+.play-meter{height:10px;background:#efe6d6;border-radius:999px;overflow:hidden;margin:6px 0}
+.play-meter-fill{height:100%;background:linear-gradient(90deg,#c8a258,#1e4b40);transition:width .35s ease}
+/* 姓名：發光漢字方塊 + 暖心籤 */
+.play-char-row{display:flex;flex-wrap:wrap;gap:10px;margin:8px 0}
+.play-char-tile{min-width:68px;padding:10px 12px;border-radius:14px;background:#fff;border:2px solid #d5c4a7;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:2px;transition:transform .16s ease,box-shadow .2s ease}
+.play-char-tile .ch{font-size:1.75em;font-weight:900;line-height:1.15}
+.play-char-tile .wx{font-size:.76em;font-weight:800;padding:1px 8px;border-radius:999px;color:#fff}
+.play-char-tile.glow{transform:translateY(-3px) scale(1.04);box-shadow:0 6px 16px rgba(168,108,52,.28);border-color:#a86c34;background:#fffaf0}
+.play-slip-box{background:linear-gradient(180deg,#fffaf0,#f7ebd4);border:2px solid #c8a258;border-radius:14px;padding:12px 15px;margin-top:8px;line-height:1.75;color:#2c2620}
+/* 神豬鑑定：互動人際雷達氣泡 */
+.play-radar-row{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+.play-radar-pill{background:#fff;border:2px solid #d5c4a7;border-radius:999px;padding:6px 14px;min-height:2.2rem;font-size:.9em;font-weight:800;color:#2c2620;cursor:pointer;display:inline-flex;align-items:center;gap:6px;transition:all .15s ease}
+.play-radar-pill .sc{font-size:.82em;padding:1px 8px;border-radius:999px;color:#fff;font-weight:900}
+.play-radar-pill.on{background:#1e4b40;color:#fff;border-color:#1e4b40;transform:translateY(-1px);box-shadow:0 3px 10px rgba(30,75,64,.25)}
+.play-radar-pill.on .sc{background:#fff!important;color:#1e4b40!important}
+@media(prefers-reduced-motion:reduce){.play-flip-inner,.play-thermo-fill,.play-meter-fill,.play-char-tile,.play-wheel-cell{transition:none!important}.play-shaking,.play-float-p,.play-bubble-box{animation:none!important}}
+@media print{.play-zone,.play-prebar{display:none!important}}
 </style>
 <style>
 /* 密碼門兩把鑰匙：家人密碼六套共用記住鍵、分享密碼只記本套；未解鎖擋住內容、已解鎖不閃現密碼門 */
@@ -1454,7 +1536,7 @@ html.gate-open #gate-lock-btn{display:block}
 <script>
 (function(){try{if(localStorage.getItem("xian-apps-gate-v1")==="9228d90da73a7e612b0a88642a52cfcabf49f406476a3cbd0bce8132e3232ad1"||localStorage.getItem("xian-apps-share-v1:xian-xian-suan-suan")==="acad7e1b30c2f328c137fc64b438e0cb763a4f1c68685fec1c98ee4fec3ea682")document.documentElement.classList.add("gate-open");}catch(e){}})();
 </script>
-<meta name="app-version" content="v22">
+<meta name="app-version" content="v23">
 <style id="xian-editorial-polish">
 body{
   background:#f4efe5;
@@ -1691,7 +1773,7 @@ if(!document.documentElement.classList.contains("gate-open"))input.focus();
 <div class="site-title">
 <h1><img class="site-brand-ic" src="icons/icon-192-v4.png" alt="嫻"><span class="green">嫻嫻</span><span class="red">算算</span></h1>
 <p class="sub">輸入出生年月日時，馬上排盤。</p>
-<div class="ver-row"><span id="app-ver-pill" aria-label="版本">v22</span><button id="gate-lock-btn" type="button">鎖定</button></div>
+<div class="ver-row"><span id="app-ver-pill" aria-label="版本">v23</span><button id="gate-lock-btn" type="button">鎖定</button></div>
 </div>
 </header>
 <nav class="tabs" id="tabs">
@@ -1712,16 +1794,18 @@ if(!document.documentElement.classList.contains("gate-open"))input.focus();
 <div class="mobile-topbar">
 <span class="mobile-brand"><img class="site-brand-ic" src="icons/icon-192-v4.png" alt="嫻"><span class="green">嫻嫻</span><span class="red">算算</span></span>
 <span class="mobile-cur-tab" id="mobile-cur-tab">星座論述</span>
-<span class="mobile-ver">v22</span>
+<span class="mobile-ver">v23</span>
 </div>
 <span class="export-msg" id="export-bar-msg" role="status"></span>
 
 <section class="panel" id="panel-bazi">
+<div class="play-prebar export-hide" data-no-term="1" data-play-pre="bazi"></div>
 <div class="card"><h2>輸入出生資料</h2><div id="form-bz"></div></div>
 <div id="out-bz"></div>
 </section>
 
 <section class="panel" id="panel-hepan">
+<div class="play-prebar export-hide" data-no-term="1" data-play-pre="hepan"></div>
 <div class="card"><h2>第一個人</h2><div id="form-hpa"></div></div>
 <div class="card"><h2>第二個人</h2><div id="form-hpb"></div>
 <div class="row" style="display:flex;flex-wrap:wrap;gap:8px;align-items:flex-end">
@@ -1734,16 +1818,19 @@ if(!document.documentElement.classList.contains("gate-open"))input.focus();
 </section>
 
 <section class="panel" id="panel-ziwei">
+<div class="play-prebar export-hide" data-no-term="1" data-play-pre="ziwei"></div>
 <div class="card"><h2>紫微斗數排盤</h2><div id="form-zw"></div></div>
 <div id="out-zw"></div>
 </section>
 
 <section class="panel on" id="panel-xingzuo">
+<div class="play-prebar export-hide" data-no-term="1" data-play-pre="xingzuo"></div>
 <div class="card"><h2>星座論述（太陽・月亮・上升）</h2><div id="form-xz"></div></div>
 <div id="out-xz"></div>
 </section>
 
 <section class="panel" id="panel-name">
+<div class="play-prebar export-hide" data-no-term="1" data-play-pre="name"></div>
 <div class="card"><h2>姓名分析（八字・熊崎・生肖・紫微）</h2>
 <details><summary>使用說明（點開）</summary><p class="note" id="nm-intro">結果先給簡單重點：拆字亮點與提醒（有喜用再加一條八字喜用對照）；接著是實務派綜合報告（生肖拆字與位置對應、實務綜合建議，點開看兩段；拆字只看名一、名二，不看姓氏）；再來熊崎式姓名學（五格剖象圖、五格五行生剋對照、五格短解）直接展開；下面是八字姓名學逐字五行與字義卡片（每字一張、直接顯示不用點開），名字與紫微對照直接展開；81靈數格局與性格底色兩條論述（連同81靈數與三才解析）放在整張卡片最下方、預設收合，點開一次看完。姓名和生辰一起輸入即可鑑定；原則上先填一組，需要比較再點「加入比較」展開下一組，最多比 3 組。按鑑定後輸入區會自動收合。</p><button class="btn2" type="button" data-close="details">收合</button></details>
 <div id="nm-summary" style="display:none"></div>
@@ -1786,6 +1873,7 @@ if(!document.documentElement.classList.contains("gate-open"))input.focus();
 </section>
 
 <section class="panel" id="panel-xianxian">
+<div class="play-prebar export-hide" data-no-term="1" data-play-pre="xianxian"></div>
 <div class="card"><h2>嫻嫻派・多人關係與貴人雷達</h2>
 <details id="mp-saved-box-top"><summary><span>★ 已存紀錄</span><span class="saved-count mp-saved-count">0 筆</span><span class="saved-hint">點開看 ▾</span></summary>
 <details class="note-fold"><summary>說明 ▾</summary><p class="note">關掉重開是乾淨畫面，這一組不會自己跑回來；要看舊的從「★ 已存紀錄」載入。按清除本頁清目前這一組。全新一組按分析自動存成新一筆（不跳問）；載入舊紀錄後有修正，按分析會問「蓋過上一筆，還是存成新的一筆」，改字當下不會動到已存紀錄；完全沒改不重複存。點一筆看摘要，可載入重新分析或刪除；只存這台裝置，不上傳，清除瀏覽器資料會一併刪掉。下方也有同一個入口，上下是同一份紀錄。</p><button class="btn2" type="button" data-close="details">收合</button></details>
@@ -6446,6 +6534,7 @@ function renderBazi(c,inp,keepXi){
   /* 第一眼先給命主看得懂的結論與影響，專業表格收合在後 */
   html+='<p class="lunshu-conclusion">'+baziConclusion(c)+"</p>";
   html+=impactBoxHTML("影響與注意事項（先看這個）",baziImpactItems(c));
+  html+=playBaziHTML(c);
   html+='<p class="note">下面是命盤本身：四柱就是出生年、月、日、時各一組天干地支，共八個字，所以叫八字。<span class="op-hint">表格與論述都收合好了，想看再點開。</span></p>';
   html+=wxLegendHTML();
   html+='<div class="pillars">'+c.pillars.map(function(it){return pillarCard(it,c);}).join("")
@@ -6613,6 +6702,7 @@ function renderBazi(c,inp,keepXi){
   html+='<div class="card export-hide"><span class="people-msg" id="bz-auto-msg" role="status">'
     +esc(autoSaveNoteText())+'</span></div>';
   $("out-bz").innerHTML=html;
+  playWireBazi(c);
   if(c.dayun){
     var showLn=function(){
       var y=Number($("ln-year").value);bzLnYear=y;
@@ -6817,6 +6907,7 @@ function renderHepan(saveOpts){
   html+='<h3 class="hp-sec-h act">下一步建議</h3><div class="hp-steps">'
     +r.adviceItems.map(hpStepHTML).join("")+"</div>";
   html+=renderXingzuoPairHTML(calcXingzuo(A.birth),calcXingzuo(B.birth),dispA,dispB,rel);
+  html+=playHepanHTML(A.bazi,B.bazi,r,rel,dispA,dispB);
   html+='<details class="lunshu sec-blue"><summary>兩人命盤四柱 <span class="lunshu-hint">點開看表 ▾</span></summary>'
     +'<p class="note">這張表在看：兩人各自的年、月、日、時四柱，是合盤論述的依據，看不懂沒關係，論述已用白話講完。</p>'
     +wxLegendHTML()+miniPillars(A.bazi,dispA)+miniPillars(B.bazi,dispB)
@@ -6829,6 +6920,7 @@ function renderHepan(saveOpts){
   if(r.notes&&r.notes.length)html+='<p class="note">備註：'+hpText(r.notes.join(" "))+"</p>";
   html+='<div class="flexbtns export-hide"><span class="people-msg" id="hp-auto-msg" role="status"></span></div></div>';
   $("out-hp").innerHTML=html;
+  playWireHepan(A.bazi,B.bazi,r,rel,dispA,dispB);
   var hpSlots=[{slot:"hpa",raw:A.inp},{slot:"hpb",raw:B.inp}];
   var hpRes=autoSavePeople([A.inp,B.inp],[saveOpts.hpa,saveOpts.hpb]);
   updateSlotBases(hpSlots,hpRes);
@@ -8416,6 +8508,7 @@ function renderZiwei(z){
   html+=zwTopicSectionsHTML(z);
   html+='<div data-zw-part="main" id="zw-default-view">';
   html+=zwYearCardHTML(z,zwYear);
+  html+=playZiweiHTML(z);
   html+=zwImpactHTML(ziweiImpactItems(z));
   var zwTopics=zwL.items.filter(function(it){return it.kind==="topic";});
   var zwPals=zwL.items.filter(function(it){return it.kind==="palace";});
@@ -8488,6 +8581,7 @@ html+='<div class="zwcell'+(p.isMing?" ming":"")+(zhi===liunian(zwYear).z?" has-
     +esc(autoSaveNoteText())+'</span></div>';
   html+="</div>";
   $("out-zw").innerHTML=html;
+  playWireZiwei(z);
 zwShowPalace(z,z.mingZhi);
 /* 術語藍字同步標齊（五大專論含隱藏中的、全盤影響、逐宮、流年都一樣）：
    不等 MutationObserver 的 rAF 排隊，避免先點開的專論整段黑字、後點的才有藍字 */
@@ -8870,6 +8964,7 @@ function renderXingzuo(x){
     +'</div></div>';
 
   html+='<div class="xz-sec-card"><h3>✨ 三大主星綜合氣質</h3><p>'+xzBig3Summary(x)+'</p></div>';
+  html+=playXingzuoHTML(x);
 
   html+='<div class="xz-dist">'
     +'<div class="xz-dist-box"><h4>四象元素分布（火・土・風・水）</h4>'
@@ -8914,6 +9009,7 @@ function renderXingzuo(x){
     +'</ol><button class="btn2" type="button" data-close="details">收合</button></details>';
   html+='</div>';
   $("out-xz").innerHTML=html;
+  playWireXingzuo(x);
   var ab=$("xz-annual-box");
   if(ab)ab.addEventListener("click",function(e){
     var btn=e.target.closest?e.target.closest("[data-xz-year]"):null;
@@ -11456,6 +11552,7 @@ function renderNameResults(keepXq){
       +'<details><summary>比較說明（點開）</summary><p class="note">人格與總格最重要，再看地格、外格；天格只列出，三才配置在最下方「81靈數格局與性格底色」裡解說、不另外加扣。數字只是傳統數理參考。</p><button class="btn2" type="button" data-close="details">收合</button></details></div>';
   }
   var first=results[0];
+  html+=playNameHTML(results,ctx);
   if(first&&!first.missing.length){
     var surStrokes=first.infos.filter(function(x){return x.isSurname;}).map(function(x){return x.strokes;});
     var givStrokes=first.infos.filter(function(x){return !x.isSurname;}).map(function(x){return x.strokes;});
@@ -11467,6 +11564,7 @@ function renderNameResults(keepXq){
     +'<p class="note">姓名學是傳統民俗參考，不同派別的筆畫與吉凶表可能不同；本站筆畫以康熙字典為準、可逐字修正。名字好不好，自己與家裡人喜歡、叫得順口最重要。</p>'
     +collapseBtn+"</details></div>";
   $("out-nm").innerHTML=html;
+  playWireName(results,ctx);
   if(keepXq)document.querySelectorAll("#out-nm details.nm-xiongqi,#out-nm details.nm-ziwei,#out-nm details.nm-81fold").forEach(function(d,idx){d.open=!!xqOpen[idx];});
   /* 筆畫修正即時重算 */
   document.querySelectorAll(".nm-stroke").forEach(function(input){
@@ -14406,6 +14504,7 @@ html+='<p class="note">還有 '+(otherRes.length-ranked.length)+" 位筆畫沒�
 html+='<details><summary>排序說明（點開）</summary><p class="note">排序直接照每位「與命主關係」頂部的契合度總分（55～95分）由高到低排，總覽顯示的分數跟點進去看到的是同一個，不再另算合計百分比。契合度總分的五行部分照拆格兩格生剋一起算，不只看人格（朋友／同學／同事／哥哥姐姐／弟弟妹妹／公婆／岳父母是外格＋人格；其他身分照原定主格輔格：自己父母人格＋總格、親戚外格＋地格、子女與不論輩份地格＋人格、夫妻外格＋地格、合夥人與雇傭總格＋人格），再加81靈數格局與生肖合沖照方向配權重（權重小字在每位分數下方）。名字本身百分比是第一步先看清名字吉兇，不另外混進排序分數。第一步先看每位名字本身吉兇（尾數格局（人格、地格、外格、總格；天格只列出不參與、三才不算；家庭身分依選項看重主格輔格，自己父母人格＋總格、公婆外格＋人格、岳父母人格＋外格、親戚外格＋地格、子女地格＋人格、手足外格＋人格、夫妻外格＋地格）＋生肖姓名學字根，字根看他自己名字合不合他自己生肖、含在名字本身裡，不再兩邊交叉另算），第二步再看跟命主合（五格生剋只拆身分主格輔格比＋生肖關係，生肖沒填齊總分先照拆格五行與靈數算；六合、三合半合加分，<button type="button" class="term term-xing" data-term="相沖" aria-label="點開看相沖說明">相沖</button>、<button type="button" class="term term-xing" data-term="相刑" aria-label="點開看相刑說明">相刑</button>、<button type="button" class="term term-xing" data-term="相害" aria-label="點開看相害說明">相害</button>、<button type="button" class="term term-xing" data-term="相破" aria-label="點開看相破說明">相破</button>、自刑扣分；父母、公婆、岳父母、子女、雇傭有輩份身分，生肖扣分從輕；五格生剋照身份算分：我剋子女員工、父母公婆岳父母剋我是合理管教不重扣，我剋父母公婆岳父母是以下犯上、子女員工剋我是不服管才重扣，親戚夫妻朋友合夥人我剋是強勢壓人）。沒填齊生肖的契合度總分先照拆格五行與靈數算，沒選輩分或清除輩份的用不論輩份講法（沒有輩份緩和、生肖扣分不從輕），比較時請留意。有加第二身分的人，排序照主身分分數，隊友編號主或第二身分任一是隊友就標、依總覽順序編號，第二身分在同一列下方分開列判定與分數，不混成一個分數。細節在每位下方的「分析解釋」。</p>'
 +'<button class="btn2" type="button" data-close="details">收合</button></details></div>';
 }
+html+=playMpHTML(ownerRes,ranked,mpMode,L);
 html+='<div class="mp-person owner mp-owner-line" id="mp-person-owner">'+mpPersonHeadHTML(ownerRes,L.self);
 if(ownerRes.grids)
 html+=mpNameSelfHTML(ownerRes,L.self,"這裡只看"+L.self+"自己名字本身；跟對方合不合，看下面每位的「與命主關係」。",true)
@@ -14471,7 +14570,9 @@ html+=addMoreBtn;
     +"有加第二身分的人，主身分與第二身分各照該身分規則、拆格與權重分開判定，兩段都列、匯出兩段都印，不合成一個總分；總覽排序照主身分分數，隊友編號主或第二身分任一是隊友就標、依總覽順序編號。"
     +"僅供參考，人合不合還是看實際相處。</p>"
  +'<button class="btn2" type="button" data-close="details">收合</button></details>';
-  $("out-mp").innerHTML=html; document.querySelectorAll(".mp-add-more").forEach(function(btn){
+  $("out-mp").innerHTML=html;
+  playWireMp(ownerRes,ranked,mpMode,L);
+  document.querySelectorAll(".mp-add-more").forEach(function(btn){
 btn.addEventListener("click",mpShowQuickAdd);
 });
 document.querySelectorAll(".mp-restart").forEach(function(btn){
@@ -16082,7 +16183,527 @@ function init(){
     });
   });
 }
-if(typeof document!=="undefined"&&document.getElementById("form-bz"))init();
+/* ============ v23 六大類別減壓互動小站（100% 依原排盤結果衍生，不改動任何命理演算法） ============ */
+var PLAY_PRE_QUOTES={
+  bazi:[
+    "八字像一張天氣預報：下雨帶傘、出太陽曬背，沒有哪個季節不能過日子。",
+    "「忌神」不是壞人，只是提醒你別硬扛、換個姿勢省力很多！",
+    "五行缺哪一味都沒關係，人生本來就是邊走邊補、越調越順手。",
+    "看命盤是為了懂自己，不是為了嚇自己；先深呼吸一口再排盤吧！"
+  ],
+  hepan:[
+    "合盤高分是順風車，低分只是提醒哪裡有減速帶——開慢一點一樣平安到站。",
+    "世上沒有 100% 零摩擦的兩個人，懂得輪流讓一步就是最強合盤。",
+    "看到「相沖」別緊張！很多感情好到不行的搭檔，正因為互補才有火花。",
+    "合盤不是判決書，是兩人的相處使用說明書。"
+  ],
+  ziwei:[
+    "紫微斗數裡沒有「壞星」：煞星是行動力與破冰力，化忌是你的在意與深情。",
+    "命宮空宮不是沒料，而是海綿體質、學什麼像什麼，彈性超高！",
+    "每顆主星都有反差萌，排完盤記得玩玩下面的「主星反差萌翻牌」喔！",
+    "流年起伏像坐摩天輪，低處看風景、高處吹晚風，轉一圈又上去了。"
+  ],
+  xingzuo:[
+    "太陽是白天出門的你，月亮是半夜滑手機的你，上升是剛見面裝乖的你。",
+    "水逆來了別慌，剛好當作「備份檔案＋早點睡覺」的正當理由！",
+    "火土風水四象沒有高低之分，混在一起才調得出最對味的靈魂特調。",
+    "星座最迷人的地方，是幫你說出那些「原來我不孤單」的小心思。"
+  ],
+  name:[
+    "名字天天被叫，就像一首專屬背景音樂；喜歡自己名字，磁場就先加分！",
+    "筆畫凶數不是判死刑，通常代表這塊需要多一點耐心，磨順了反而更穩。",
+    "改名或取名是錦上添花，真正撐起運氣的還是每天好好吃飯的你。",
+    "排完分析可以點點看自己的名字方塊，抽一張專屬暖心小籤喔！"
+  ],
+  xianxian:[
+    "神豬鑑定幫你先看清誰是神隊友、誰要保持禮貌距離，少踩雷就少生氣！",
+    "遇到高磨合組別煩惱，知道雷點在哪，就能優雅繞道、省下大半力氣。",
+    "每個出現在名單裡的人都有他的功課，合得來當靠山，合不來當練功。",
+    "人際關係不是全壘打，挑對相處距離，大家都能舒舒服服做自己。"
+  ]
+};
+function playPick(arr,lastIdx){
+  if(!arr||!arr.length)return {idx:0,val:""};
+  if(arr.length===1)return {idx:0,val:arr[0]};
+  var idx=Math.floor(Math.random()*arr.length);
+  if(idx===lastIdx)idx=(idx+1)%arr.length;
+  return {idx:idx,val:arr[idx]};
+}
+function playInitPrebars(){
+  document.querySelectorAll(".play-prebar[data-play-pre]").forEach(function(bar){
+    var key=bar.getAttribute("data-play-pre");
+    var list=PLAY_PRE_QUOTES[key]||PLAY_PRE_QUOTES.bazi;
+    var cur=0;
+    bar.innerHTML='<span class="play-prebar-tag">🍵 輕鬆看命理</span>'
+      +'<span class="play-prebar-text">'+esc(list[0])+'</span>'
+      +'<button type="button" class="play-prebar-btn">換一句減壓語錄 🎲</button>';
+    var txt=bar.querySelector(".play-prebar-text");
+    var btn=bar.querySelector(".play-prebar-btn");
+    btn.addEventListener("click",function(){
+      var next=playPick(list,cur);cur=next.idx;
+      txt.textContent=next.val;
+      bar.classList.remove("play-shaking");void bar.offsetWidth;bar.classList.add("play-shaking");
+    });
+  });
+}
+
+/* 1. 八字排盤互動：三張 3D 翻牌卡 + 心情調色盤 */
+var PLAY_WX_CARE={
+  "木":{color:"森林綠、薄荷綠、原木色",drink:"抹茶拿鐵、青茶或花草茶",act:"去有樹的地方走 10 分鐘，或幫書桌放一盆小綠植",metaphor:"像春天發芽的樹，需要伸展空間與新奇點子"},
+  "火":{color:"暖橘、珊瑚紅、奶油黃",drink:"熱可可、薑茶或微甜紅茶",act:"曬 5 分鐘太陽、聽首節奏輕快的歌，把心裡的熱情點亮",metaphor:"像剛出爐的暖陽，天生帶點感染力與熱血"},
+  "土":{color:"燕麥米、焦糖棕、大地卡其",drink:"溫奶茶、焙茶或暖胃熱湯",act:"吃頓熱騰騰的美食、整理一下抽屜，讓節奏穩下來",metaphor:"像厚實溫柔的大地，可靠又讓人安心"},
+  "金":{color:"俐落白、香檳金、霧銀灰",drink:"氣泡水、冷泡烏龍或檸檬水",act:"刪掉 10 張模糊照片或清乾淨桌面，瞬間神清氣爽",metaphor:"像打磨過的玉石，講原則、有眼光、越磨越亮"},
+  "水":{color:"海鹽藍、深海藍、珍珠黑",drink:"溫開水、黑豆茶或蜂蜜檸檬",act:"泡個熱水澡、聽點雨聲白噪音，放空 10 分鐘充飽電",metaphor:"像流動的溪水，聰明靈活、懂得順勢轉彎"}
+};
+function playBaziHTML(c){
+  var xi=c.xiWx&&c.xiWx.length?c.xiWx[0]:c.dayWx;
+  var ji=c.jiWx&&c.jiWx.length?c.jiWx[0]:null;
+  var care=PLAY_WX_CARE[xi]||PLAY_WX_CARE["土"];
+  var dayCare=PLAY_WX_CARE[c.dayWx]||PLAY_WX_CARE["土"];
+  var strengthHug=c.strength.indexOf("強")>=0
+    ?"你天生能量足、扛得住事，但別把所有責任都往自己肩上攬——偶爾喊「我累了」完全不丟臉！"
+    :(c.strength.indexOf("弱")>=0
+      ?"你心思細膩、感受力強，不需要跟別人比硬撐！借力使力、挑對隊友與環境，就是最聰明的贏法。"
+      :"你的命盤節奏相對平衡，進可攻、退可守，照自己舒服的速度走就會很穩。");
+  var jiTip=ji
+    ?("命盤忌神偏「"+ji+"」，白話說就是碰到過多"+ji+"氣容易覺得阿雜。今天別硬碰硬，多用你的喜用「"+xi+"」（"+care.color+"）來中和一下，壓力秒減半！")
+    :"你的命盤沒有特別突出的忌神，今天跟著直覺選讓你心情最輕鬆的事做就對了！";
+  return '<div class="play-zone export-hide" id="play-bz" data-no-term="1">'
+    +'<div class="play-head"><span class="play-badge">✨ 輕鬆互動小站</span>'
+    +'<h3 class="play-title">八字減壓翻牌＆元氣補給</h3>'
+    +'<span class="play-sub">依你的真實命盤生成・點卡片翻開</span></div>'
+    +'<div class="play-flip-grid">'
+      +'<button type="button" class="play-flip-card" data-play-flip="1"><div class="play-flip-inner">'
+        +'<div class="play-flip-front"><span class="ic">🎨</span><span class="lb">今日開運色＆小確幸</span><span class="ht">點我翻牌</span></div>'
+        +'<div class="play-flip-back"><span class="bt">喜用「'+esc(xi)+'」開運補給</span><span class="bd">穿搭小物：'+esc(care.color)+'<br>療癒飲品：'+esc(care.drink)+'<br>順手做：'+esc(care.act)+'</span></div>'
+      +'</div></button>'
+      +'<button type="button" class="play-flip-card" data-play-flip="2"><div class="play-flip-inner">'
+        +'<div class="play-flip-front"><span class="ic">💌</span><span class="lb">給日主的暖心悄悄話</span><span class="ht">點我翻牌</span></div>'
+        +'<div class="play-flip-back"><span class="bt">'+esc(GAN[c.dayP.g]+c.dayWx)+'日主（'+esc(c.strength)+'）</span><span class="bd">'+esc(dayCare.metaphor)+'。'+esc(strengthHug)+'</span></div>'
+      +'</div></button>'
+      +'<button type="button" class="play-flip-card" data-play-flip="3"><div class="play-flip-inner">'
+        +'<div class="play-flip-front"><span class="ic">🛡️</span><span class="lb">忌神轉念減壓招</span><span class="ht">點我翻牌</span></div>'
+        +'<div class="play-flip-back"><span class="bt">輕鬆化解小卡關</span><span class="bd">'+esc(jiTip)+'</span></div>'
+      +'</div></button>'
+    +'</div>'
+    +'<div class="play-divider"></div>'
+    +'<div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px">'
+      +'<b>🎭 你現在的心情是？（點一個拿專屬八字微處方）</b>'
+      +'<button type="button" class="play-btn sec" id="play-bz-flipall">一次全翻開 ✨</button>'
+    +'</div>'
+    +'<div class="play-mood-row">'
+      +'<button type="button" class="play-mood-btn" data-bz-mood="tired">😴 有點累想放空</button>'
+      +'<button type="button" class="play-mood-btn" data-bz-mood="stuck">🌊 心煩有點卡關</button>'
+      +'<button type="button" class="play-mood-btn" data-bz-mood="go">🚀 想衝一波效率</button>'
+      +'<button type="button" class="play-mood-btn" data-bz-mood="money">💰 想順順聚財氣</button>'
+    +'</div>'
+    +'<div id="play-bz-mood-out"></div>'
+  +'</div>';
+}
+function playWireBazi(c){
+  var root=$("play-bz");if(!root)return;
+  var xi=c.xiWx&&c.xiWx.length?c.xiWx[0]:c.dayWx;
+  var care=PLAY_WX_CARE[xi]||PLAY_WX_CARE["土"];
+  root.querySelectorAll("[data-play-flip]").forEach(function(card){
+    card.addEventListener("click",function(){card.classList.toggle("flipped");});
+  });
+  var allBtn=$("play-bz-flipall");
+  if(allBtn)allBtn.addEventListener("click",function(){
+    var cards=root.querySelectorAll("[data-play-flip]");
+    var anyUnflipped=Array.prototype.some.call(cards,function(el){return !el.classList.contains("flipped");});
+    cards.forEach(function(el){el.classList.toggle("flipped",anyUnflipped);});
+    allBtn.textContent=anyUnflipped?"全部蓋起來 🃏":"一次全翻開 ✨";
+  });
+  var moodMap={
+    tired:"😴 <b>放空充電處方：</b>"+GAN[c.dayP.g]+c.dayWx+"日主今天不需要當超人！去買杯「"+care.drink+"」，找個安靜角落耍廢 15 分鐘，你的喜用「"+xi+"」會幫你默默把電充回來。",
+    stuck:"🌊 <b>解卡小秘方：</b>卡關時別在腦裡原地打轉，先做一件跟你喜用「"+xi+"」有關的小事（"+care.act+"），換個空氣，靈感通常在你不逼自己的時候蹦出來。",
+    go:"🚀 <b>順風衝刺處方：</b>你格局偏向「"+c.geju+"」，今天抓準最關鍵的 1 件事先做完就超有成就感！穿上或帶點「"+care.color+"」小物，專注度直接加滿。",
+    money:"💰 <b>輕鬆聚財小提醒：</b>財氣喜歡好心情！今天先把手邊一件拖延的小帳務或雜物清掉，再用喜用「"+xi+"」色系小物陪自己上班，穩穩進財不焦慮。"
+  };
+  root.querySelectorAll("[data-bz-mood]").forEach(function(btn){
+    btn.addEventListener("click",function(){
+      root.querySelectorAll("[data-bz-mood]").forEach(function(b){b.classList.toggle("on",b===btn);});
+      var key=btn.getAttribute("data-bz-mood");
+      $("play-bz-mood-out").innerHTML='<div class="play-bubble-box">'+moodMap[key]+'</div>';
+    });
+  });
+}
+
+/* 2. 雙人合盤互動：默契溫度計 + 好感泡泡 + 相處扭蛋機 */
+var PLAY_HP_GACHAS={
+  "夫妻":["今晚輪流點一道對方愛吃的菜，吃飯時先不聊家務與帳單 30 分鐘！","互相誇對方一件『這週做得超棒的小事』，越具體越有感。","一起散步 15 分鐘或喝杯熱飲，把手機放口袋裡當作迷你約會。","約好這週各自擁有 1 小時『完全不被打擾的放空時間』，充電完感情更甜！"],
+  "戀人":["找一間兩人都沒去過的小店，點一杯飲料分著喝、聊聊最近覺得好笑的事。","玩個小遊戲：限時 30 秒說出對方 3 個讓你心動的反差萌！","今天傳一則只有 10 個字以內的可愛訊息給對方，不談正事純撒糖。","如果最近有點小悶氣，先抱一下 10 秒再開口，語氣直接軟一半！"],
+  "家庭":["幫對方倒杯溫水或切盤水果，行動比長篇大道理更能瞬間降溫。","聊一件以前家裡最好笑的回憶，先把氣氛變輕鬆再談正事。","今天練習『聽完 1 分鐘不急著給建議』，對方會覺得你超懂他！","一起吃頓熱呼呼的飯，把煩惱先放到門外一小時。"],
+  "朋友":["傳個好笑的梗圖或美食照給對方，約一場不趕時間的下午茶！","互相分享最近最想吐槽的一件小事，笑完壓力直接清零。","不用刻意找話題，安靜待在一起各滑各的手機也很舒服！","感謝對方曾經幫過你的一件小事，好緣分就是這樣越聊越厚。"],
+  "合夥":["開會前先花 3 分鐘聊美食或近況，暖場完再對數字，溝通順兩倍！","把各自最擅長的事寫成兩張便條紙貼出來，欣賞彼此的強項再談分工。","遇到意見分歧時先喝口水、約好『先試跑一週看數據』，不傷和氣又有效率。","慶祝一下最近完成的小里程碑，哪怕只是請彼此喝杯咖啡！"]
+};
+function playHepanHTML(ba,bb,r,rel,dispA,dispB){
+  var sc=r.scoreRef||75;
+  var pct=Math.max(15,Math.min(100,Math.round((sc-45)/55*100)));
+  var tier=sc>=84?"🔥 默契發光組・自然同頻超省力"
+    :(sc>=74?"🌿 舒適互補組・越相處越順手"
+      :"🧩 磨合練功組・抓對節奏反而超穩");
+  var hasFric=r.friction&&r.friction.length>0;
+  return '<div class="play-zone export-hide" id="play-hp" data-no-term="1">'
+    +'<div class="play-head"><span class="play-badge">💞 輕鬆互動小站</span>'
+    +'<h3 class="play-title">默契溫度計＆相處減壓扭蛋機</h3>'
+    +'<span class="play-sub">'+esc(dispA)+' × '+esc(dispB)+'（'+esc(rel)+'）</span></div>'
+    +'<div class="play-thermo-wrap" id="play-hp-thermo">'
+      +'<div class="play-thermo-top"><span><b>'+esc(tier)+'</b></span><span class="play-thermo-score">'+sc+' 分</span></div>'
+      +'<div class="play-thermo-track"><div class="play-thermo-fill" style="width:'+pct+'%"></div></div>'
+      +'<div class="play-gacha-row">'
+        +'<button type="button" class="play-btn" id="play-hp-bubble">發射默契泡泡 ✨</button>'
+        +'<button type="button" class="play-btn sec" id="play-hp-gacha">轉一顆相處扭蛋 🎰</button>'
+      +'</div>'
+    +'</div>'
+    +'<div id="play-hp-out"><div class="play-bubble-box">點「轉一顆相處扭蛋」，抽一個專為「'+esc(rel)+'」設計的零壓力相處小任務！'+(hasFric?'（命盤有小摩擦點？別緊張，抽顆扭蛋輕鬆化解！）':'')+'</div></div>'
+  +'</div>';
+}
+function playWireHepan(ba,bb,r,rel,dispA,dispB){
+  var root=$("play-hp");if(!root)return;
+  var thermo=$("play-hp-thermo"),out=$("play-hp-out");
+  var lastG=-1,lastM=-1;
+  var pool=PLAY_HP_GACHAS[rel]||PLAY_HP_GACHAS["朋友"];
+  var mottos=[
+    dispA+" 與 "+dispB+" 的相處口訣：把「誰對誰錯」換成「怎麼樣我們都開心」！",
+    "日主「"+ba.dayWx+"」遇上「"+bb.dayWx+"」，各有各的節奏，合拍起來剛剛好！",
+    "給彼此多 5 秒鐘的緩衝時間，80% 的小摩擦都會自動蒸發 ✨",
+    "最好的關係不是完全一樣，而是不同卻願意互相接住 💛"
+  ];
+  var bubBtn=$("play-hp-bubble");
+  if(bubBtn)bubBtn.addEventListener("click",function(){
+    var icons=["✨","💛","🫧","🌿","💫","🍀"];
+    for(var i=0;i<6;i++){
+      var sp=document.createElement("span");
+      sp.className="play-float-p";
+      sp.textContent=icons[Math.floor(Math.random()*icons.length)];
+      sp.style.left=(12+Math.random()*76)+"%";
+      sp.style.animationDelay=(i*0.07)+"s";
+      thermo.appendChild(sp);
+      setTimeout((function(el){return function(){if(el.parentNode)el.parentNode.removeChild(el);};})(sp),1300);
+    }
+    var m=playPick(mottos,lastM);lastM=m.idx;
+    out.innerHTML='<div class="play-bubble-box">🫧 <b>默契加溫語錄：</b>'+esc(m.val)+'</div>';
+  });
+  var gBtn=$("play-hp-gacha");
+  if(gBtn)gBtn.addEventListener("click",function(){
+    gBtn.classList.remove("play-shaking");void gBtn.offsetWidth;gBtn.classList.add("play-shaking");
+    var g=playPick(pool,lastG);lastG=g.idx;
+    out.innerHTML='<div class="play-bubble-box">🎰 <b>【'+esc(rel)+'相處扭蛋】</b>'+esc(g.val)+'</div>';
+  });
+}
+
+/* 3. 紫微斗數互動：命宮主星反差萌翻牌 + 十二宮幸運轉盤 */
+var PLAY_ZW_PERSONA={
+  "紫微":{out:"自帶氣場、好像什麼都能扛的優雅主角",in:"「其實我也想當被照顧的小廢物，只是不好意思開口…」",chill:"偶爾把主導權交給別人，去吃頓有儀式感的下午茶最補血！"},
+  "天機":{out:"點子王、反應快到像裝了雙核 CPU",in:"「腦袋 24 小時都在開會，連睡覺都在想 Plan B 怎麼辦…」",chill:"把雜念寫在紙上、放下手機散步 15 分鐘，讓大腦休假一下！"},
+  "太陽":{out:"熱心暖陽、照亮全場的好人代表",in:"「幫完大家其實我也快沒電了，誰來誇誇我一下嘛～」",chill:"今天把 20% 的陽光留給自己，做一件純粹讓自己開心的事！"},
+  "武曲":{out:"務實俐落、說到做到的行動派鋼鐵人",in:"「不是我冷酷，我只是不擅長甜言蜜語，我都用行動挺你！」",chill:"吃頓好吃的、買個實用又漂亮的小物犒賞自己，別只顧著衝！"},
+  "天同":{out:"好相處、笑起來讓人壓力全消的療癒系",in:"「能躺著就別坐著，世界和平最好，拜託別吵架～」",chill:"你天生懂享受！泡泡澡、追劇配點心，充飽電效率反而更高！"},
+  "廉貞":{out:"有個性、聰明有原則的質感玩家",in:"「我其實很重感情，只是自尊心高，不輕易讓人看穿！」",chill:"聽首喜歡的音樂、畫畫或佈置小角落，把情緒轉成美感最舒壓！"},
+  "天府":{out:"穩重可靠、自帶安全感的大家長風範",in:"「看起來很淡定，其實心裡默默把每個人的小細節都記著。」",chill:"去吃一頓料多味美的美食，滿足味蕾就是天府最快的充電開關！"},
+  "太陰":{out:"溫柔細膩、氣質滿分的質感療癒者",in:"「別人一句無心的話我能回味三天，其實我只是很在乎啦…」",chill:"點個香氛、整理床鋪、早點鑽進被窩，安靜的夜晚最能修復你！"},
+  "貪狼":{out:"多才多藝、人緣超好的社交魅力星",in:"「我想學的東西有 100 種，只是三分鐘熱度偶爾上線哈哈！」",chill:"換條路線回家、試一家新開的店，一點點新鮮感就讓你滿血復活！"},
+  "巨門":{out:"觀察入微、一眼看穿重點的偵探系",in:"「我講話直是真的為你好，不是想潑冷水，別誤會我啊！」",chill:"找個懂你的朋友好好聊一頓，或吃頓香噴噴的美食，心情秒放晴！"},
+  "天相":{out:"斯文有禮、最懂協調的和平使者",in:"「兩邊我都想顧好，結果常常把自己夾在中間好累喔…」",chill:"今天練習對一件小事溫柔說『不』，留點時間打扮或逛逛街！"},
+  "天梁":{out:"熱心照顧人、讓人想依靠的暖心前輩",in:"「嘴上愛唸你兩句，其實心裡最怕你吃虧受委屈！」",chill:"今天暫停操心別人的事，喝杯熱茶、看看輕鬆的書或去公園曬太陽！"},
+  "七殺":{out:"果斷帥氣、敢衝敢擔的破冰戰將",in:"「看起來很兇很獨立，其實一句真心的鼓勵就能讓我開心很久！」",chill:"去快走、流點汗或大口吃頓爽快的料理，把緊繃感一口氣釋放！"},
+  "破軍":{out:"不按牌理出牌、說改就改的創意先鋒",in:"「一成不變會讓我窒息！讓我動手改造點什麼才過癮！」",chill:"幫房間換個擺設、斷捨離幾件舊物，破舊立新就是你最強的舒壓術！"}
+};
+function playZiweiHTML(z){
+  var mingP=z.palaces.filter(function(p){return p.isMing;})[0]||z.palaces[0];
+  var mains=mingP.stars.filter(function(s){return s.kind==="main";}).map(function(s){return s.name;});
+  var borrowed=false;
+  if(!mains.length){
+    var opp=z.palaces.filter(function(p){return p.zhi===(mingP.zhi+6)%12;})[0];
+    if(opp)mains=opp.stars.filter(function(s){return s.kind==="main";}).map(function(s){return s.name;});
+    borrowed=true;
+  }
+  var starName=mains[0]||"天同";
+  var info=PLAY_ZW_PERSONA[starName]||PLAY_ZW_PERSONA["天同"];
+  var label=mains.length?(mains.join("＋")+(borrowed?"（借對宮）":"")):"命宮空宮";
+  return '<div class="play-zone export-hide" id="play-zw" data-no-term="1">'
+    +'<div class="play-head"><span class="play-badge">🌟 輕鬆互動小站</span>'
+    +'<h3 class="play-title">命宮主星反差萌＆十二宮幸運轉盤</h3>'
+    +'<span class="play-sub">命宮：'+esc(label)+'</span></div>'
+    +'<div class="play-tabs" role="tablist">'
+      +'<button type="button" class="play-tab-btn on" data-zw-persona="out">👀 外人眼中的你</button>'
+      +'<button type="button" class="play-tab-btn" data-zw-persona="in">💭 內心真實 OS</button>'
+      +'<button type="button" class="play-tab-btn" data-zw-persona="chill">🛋️ 專屬舒壓絕招</button>'
+    +'</div>'
+    +'<div class="play-bubble-box" id="play-zw-persona-out"><b>'+esc(starName)+'星・外人印象：</b>'+esc(info.out)+'</div>'
+    +'<div class="play-divider"></div>'
+    +'<div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px">'
+      +'<b>🎡 十二宮今日幸運轉盤（抽一個今天的焦點宮位）</b>'
+      +'<button type="button" class="play-btn" id="play-zw-spin">轉動幸運宮位 🎡</button>'
+    +'</div>'
+    +'<div class="play-wheel-grid" id="play-zw-wheel">'
+      +z.palaces.map(function(p,idx){return '<div class="play-wheel-cell" data-pw-idx="'+idx+'" data-pw-zhi="'+p.zhi+'">'+esc(p.name.replace("宮",""))+'</div>';}).join("")
+    +'</div>'
+    +'<div id="play-zw-spin-out"></div>'
+  +'</div>';
+}
+function playWireZiwei(z){
+  var root=$("play-zw");if(!root)return;
+  var mingP=z.palaces.filter(function(p){return p.isMing;})[0]||z.palaces[0];
+  var mains=mingP.stars.filter(function(s){return s.kind==="main";}).map(function(s){return s.name;});
+  if(!mains.length){
+    var opp=z.palaces.filter(function(p){return p.zhi===(mingP.zhi+6)%12;})[0];
+    if(opp)mains=opp.stars.filter(function(s){return s.kind==="main";}).map(function(s){return s.name;});
+  }
+  var starName=mains[0]||"天同";
+  var info=PLAY_ZW_PERSONA[starName]||PLAY_ZW_PERSONA["天同"];
+  var pLabels={out:"外人印象",in:"內心 OS",chill:"專屬舒壓絕招"};
+  root.querySelectorAll("[data-zw-persona]").forEach(function(btn){
+    btn.addEventListener("click",function(){
+      root.querySelectorAll("[data-zw-persona]").forEach(function(b){b.classList.toggle("on",b===btn);});
+      var k=btn.getAttribute("data-zw-persona");
+      $("play-zw-persona-out").innerHTML='<b>'+esc(starName)+'星・'+pLabels[k]+'：</b>'+esc(info[k]);
+    });
+  });
+  var palTips={
+    "命宮":"今天把焦點放回自己身上，聽聽心裡最真實的聲音！",
+    "兄弟宮":"跟手足、閨蜜或好麻吉聊個天，容易收穫暖心支援。",
+    "夫妻宮":"對親密的人多說一句溫柔的話，感情溫度瞬間上升。",
+    "子女宮":"保持赤子之心！玩點喜歡的小興趣或跟毛孩互動超療癒。",
+    "財帛宮":"整理一下錢包或記一筆帳，好心情是最棒的招財磁場。",
+    "疾厄宮":"提醒你伸展一下肩頸、多喝兩杯溫水，身體輕鬆運氣就順！",
+    "遷移宮":"出門走走、換條沒走過的巷子，小驚喜就在外面等你。",
+    "交友宮":"發個訊息問候一位許久未見的朋友，貴人往往藏在日常閒聊裡。",
+    "官祿宮":"把今天最重要的一件小目標先收工，成就感直接爆棚！",
+    "田宅宮":"收拾桌上三樣雜物或換個燈光，家裡舒服、心就跟著安穩。",
+    "福德宮":"今天是精神享受日！放空、聽歌、吃點甜的都算正事。",
+    "父母宮":"向長輩或前輩請益一句，或回想一個讓你感激的人。"
+  };
+  var spinBtn=$("play-zw-spin"),spinning=false;
+  if(spinBtn)spinBtn.addEventListener("click",function(){
+    if(spinning)return;spinning=true;
+    var cells=root.querySelectorAll(".play-wheel-cell");
+    var target=Math.floor(Math.random()*z.palaces.length);
+    var totalSteps=18+target,step=0;
+    cells.forEach(function(c){c.classList.remove("lit","win");});
+    var tick=function(){
+      cells.forEach(function(c){c.classList.remove("lit");});
+      var cur=step%z.palaces.length;
+      if(cells[cur])cells[cur].classList.add("lit");
+      if(step>=totalSteps){
+        if(cells[cur]){cells[cur].classList.remove("lit");cells[cur].classList.add("win");}
+        var p=z.palaces[cur];
+        var ms=p.stars.filter(function(s){return s.kind==="main";}).map(function(s){return s.name;});
+        var starTxt=ms.length?("主星："+ms.join("、")):"借對宮星曜發揮彈性";
+        $("play-zw-spin-out").innerHTML='<div class="play-bubble-box">🎯 <b>今日幸運宮位：【'+esc(p.name)+'】</b>（'+esc(starTxt)+'）<br>'
+          +esc(palTips[p.name]||"放輕鬆感受今天的節奏！")
+          +' <button type="button" class="play-btn sec" style="margin-top:6px;padding:4px 12px;min-height:1.9rem;font-size:.86em" data-zw-jump="'+p.zhi+'">👀 去命盤看這宮細節</button></div>';
+        var jb=root.querySelector("[data-zw-jump]");
+        if(jb)jb.addEventListener("click",function(){
+          var gridDet=document.querySelector('#out-zw details[data-zw-part="grid"]');
+          if(gridDet)gridDet.open=true;
+          zwShowPalace(z,p.zhi);
+          var det=$("zw-detail");
+          if(det)det.scrollIntoView({behavior:"smooth",block:"center"});
+        });
+        spinning=false;return;
+      }
+      step++;
+      setTimeout(tick,45+step*6);
+    };
+    tick();
+  });
+}
+
+/* 4. 星座論述互動：三星特調飲 + 靈魂共鳴打卡 */
+var PLAY_XZ_LAYER={
+  "火":{bg:"linear-gradient(180deg,#f0985b,#d95d39)",taste:"熱血柑橘氣泡"},
+  "土":{bg:"linear-gradient(180deg,#d8b384,#a67c52)",taste:"香醇焦糖鮮奶"},
+  "風":{bg:"linear-gradient(180deg,#89c2d9,#468faf)",taste:"清爽薄荷蘇打"},
+  "水":{bg:"linear-gradient(180deg,#a68dad,#6d597a)",taste:"微醺薰衣草茶"}
+};
+function playXingzuoHTML(x){
+  var s=XZ_SIGNS[x.sun.idx],m=x.moon?XZ_SIGNS[x.moon.idx]:null,a=x.asc?XZ_SIGNS[x.asc.idx]:null;
+  var layers=[{role:"太陽",sign:s,el:s.el}];
+  if(m)layers.push({role:"月亮",sign:m,el:m.el});
+  if(a)layers.push({role:"上升",sign:a,el:a.el});
+  var drinkName=layers.map(function(L){return PLAY_XZ_LAYER[L.el].taste;}).join(" × ");
+  var traits=[];
+  s.kw.split(/[、,，\s]+/).slice(0,2).forEach(function(k){if(k)traits.push("☀ 骨子裡帶著「"+k+"」");});
+  if(m)m.kw.split(/[、,，\s]+/).slice(0,2).forEach(function(k){if(k)traits.push("☽ 私下其實很「"+k+"」");});
+  if(a)a.kw.split(/[、,，\s]+/).slice(0,1).forEach(function(k){if(k)traits.push("↑ 剛見面給人「"+k+"」的感覺");});
+  if(traits.length<4)traits.push("✨ 偶爾想耍廢但心裡還是有自己的標準");
+  return '<div class="play-zone export-hide" id="play-xz" data-no-term="1">'
+    +'<div class="play-head"><span class="play-badge">🍹 輕鬆互動小站</span>'
+    +'<h3 class="play-title">專屬星象特調飲＆靈魂共鳴打卡</h3>'
+    +'<span class="play-sub">依你的太陽／月亮／上升實算調配</span></div>'
+    +'<div class="play-drink-wrap">'
+      +'<div class="play-glass" id="play-xz-glass">'
+        +layers.map(function(L){return '<div class="play-layer" style="background:'+PLAY_XZ_LAYER[L.el].bg+'" title="'+esc(L.role+L.sign.name)+'"></div>';}).join("")
+      +'</div>'
+      +'<div style="flex:1;min-width:190px">'
+        +'<div style="font-weight:900;color:#2c2620;margin-bottom:4px">🍸 你的專屬配方：'+esc(drinkName)+'</div>'
+        +'<div class="note" id="play-xz-quote">點下面搖一搖，看看宇宙今天想對你說什麼輕鬆小語！</div>'
+        +'<button type="button" class="play-btn" id="play-xz-shake" style="margin-top:8px">搖一搖調出今日星語 🍸</button>'
+      +'</div>'
+    +'</div>'
+    +'<div class="play-divider"></div>'
+    +'<b>✅ 這些特質有準嗎？點點看測你的靈魂共鳴度：</b>'
+    +'<div class="play-trait-grid" id="play-xz-traits">'
+      +traits.map(function(t,i){return '<button type="button" class="play-trait-btn" data-xz-tr="'+i+'">'+esc(t)+'</button>';}).join("")
+    +'</div>'
+    +'<div class="play-meter"><div class="play-meter-fill" id="play-xz-mfill" style="width:0%"></div></div>'
+    +'<div class="note" id="play-xz-mtxt">點選符合你的標籤（已勾 0 / '+traits.length+'）</div>'
+  +'</div>';
+}
+function playWireXingzuo(x){
+  var root=$("play-xz");if(!root)return;
+  var s=XZ_SIGNS[x.sun.idx],m=x.moon?XZ_SIGNS[x.moon.idx]:null;
+  var quotes=[
+    "今天適合用「"+s.color+"」點綴心情，幸運數字 "+s.num+" 說不定會在發票或時間上偷偷出現！",
+    "太陽"+s.name+"的你別太逼自己完美，偶爾微醺放空也是一種高級自律 ✨",
+    (m?"月亮"+m.name+"偷偷提醒：今天先顧好自己的情緒安全感，再管別人的期待！":"跟著"+s.ruler+"的節奏走，舒服做自己就已經超有魅力！"),
+    "宇宙今天的溫柔處方：喝口喜歡的飲料、深呼吸 3 秒，煩惱先暫停營業！"
+  ];
+  var lastQ=-1,shakeBtn=$("play-xz-shake"),glass=$("play-xz-glass"),qOut=$("play-xz-quote");
+  if(shakeBtn)shakeBtn.addEventListener("click",function(){
+    glass.classList.remove("play-shaking");void glass.offsetWidth;glass.classList.add("play-shaking");
+    var q=playPick(quotes,lastQ);lastQ=q.idx;
+    qOut.innerHTML='<b style="color:#1e4b40">✨ 今日星語：</b>'+esc(q.val);
+  });
+  var btns=root.querySelectorAll("[data-xz-tr]");
+  btns.forEach(function(btn){
+    btn.addEventListener("click",function(){
+      btn.classList.toggle("on");
+      var hit=root.querySelectorAll("[data-xz-tr].on").length,tot=btns.length||1;
+      var pct=Math.round(hit/tot*100);
+      $("play-xz-mfill").style.width=pct+"%";
+      var react=pct===0?"點選符合你的標籤，測測看星座有沒有說中你！"
+        :(pct<=50?"靈魂共鳴度 "+pct+"%：有一半說中囉！另外一半是你藏起來的神秘面～"
+          :(pct<100?"靈魂共鳴度 "+pct+"%：超準對吧！宇宙根本有偷裝監視器哈哈！"
+            :"靈魂共鳴度 100% 🎉 根本就是你本人！歡迎截圖分享給懂你的人！"));
+      $("play-xz-mtxt").innerHTML="<b>"+react+"</b>（已勾 "+hit+" / "+tot+"）";
+    });
+  });
+}
+
+/* 5. 姓名分析互動：點字發光方塊 + 搖出專屬姓名暖心籤 */
+var PLAY_NM_WX_BLESS={
+  "木":"自帶生機與成長力，像春風一樣能把僵局吹活。",
+  "火":"帶著溫暖與亮點，走到哪都容易讓人記住你的熱情。",
+  "土":"給人穩重踏實的信任感，越相處越覺得你靠得住。",
+  "金":"俐落有質感、帶點貴氣與決斷力，做事乾脆漂亮。",
+  "水":"聰明靈動、懂變通又有人緣，像活水一樣處處逢源。"
+};
+function playNameHTML(results,ctx){
+  var first=results&&results[0];if(!first)return "";
+  var full=first.entry.surname+first.entry.given;
+  return '<div class="card play-zone export-hide" id="play-nm" data-no-term="1">'
+    +'<div class="play-head"><span class="play-badge">🎋 輕鬆互動小站</span>'
+    +'<h3 class="play-title">點字發光＆專屬姓名暖心籤</h3>'
+    +'<span class="play-sub">點每個字看看它的溫暖祝福</span></div>'
+    +'<div class="play-char-row" id="play-nm-tiles">'
+      +first.infos.map(function(inf,idx){
+        var wx=inf.wx||"土";
+        var col=WX_COLOR[wx]||"#a86c34";
+        return '<button type="button" class="play-char-tile" data-nm-ci="'+idx+'">'
+          +'<span class="ch" style="color:'+col+'">'+esc(inf.ch)+'</span>'
+          +'<span class="wx" style="background:'+col+'">'+esc(wx)+'・'+(inf.strokes||"?")+'畫</span>'
+        +'</button>';
+      }).join("")
+    +'</div>'
+    +'<div id="play-nm-char-out"><div class="play-bubble-box">👆 點上面「'+esc(full)+'」的任一個字，點亮它的五行祝福！</div></div>'
+    +'<div class="play-divider"></div>'
+    +'<div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px">'
+      +'<b>🎋 幫「'+esc(full)+'」搖一張專屬暖心籤</b>'
+      +'<button type="button" class="play-btn" id="play-nm-draw">搖一搖抽暖心籤 🎋</button>'
+    +'</div>'
+    +'<div id="play-nm-slip-out"></div>'
+  +'</div>';
+}
+function playWireName(results,ctx){
+  var root=$("play-nm"),first=results&&results[0];if(!root||!first)return;
+  var full=first.entry.surname+first.entry.given;
+  root.querySelectorAll("[data-nm-ci]").forEach(function(tile){
+    tile.addEventListener("click",function(){
+      root.querySelectorAll("[data-nm-ci]").forEach(function(t){t.classList.toggle("glow",t===tile);});
+      var inf=first.infos[Number(tile.getAttribute("data-nm-ci"))];
+      var wx=inf.wx||"土";
+      var role=inf.isSurname?"姓氏（家族根基）":"名字（個人磁場）";
+      $("play-nm-char-out").innerHTML='<div class="play-bubble-box">✨ <b>「'+esc(inf.ch)+'」字能量小卡</b>（'+role+'｜'+esc(wx)+'行｜'+(inf.strokes||"?")+'畫）<br>'
+        +esc(PLAY_NM_WX_BLESS[wx]||"溫潤有福氣，常被叫起就越順口越旺！")+'</div>';
+    });
+  });
+  var ren=first.grids?first.grids[1]:null,zong=first.grids?first.grids[4]:null;
+  var isJi=zong&&zong.luck&&zong.luck.label.indexOf("吉")>=0;
+  var slips=[
+    "【順風好名籤】\n"+full+"自帶好氣場，"+(ren?"人格"+ren.value+"數穩住節奏，":"")+"不急不徐最順手。\n今天記得微笑說聲早，好運喜歡找心情好的人！",
+    "【越磨越亮籤】\n"+(isJi?"總格帶吉勢，好緣分正在路上等你。":"數理雖有磨練味，但慢火燉出來的底氣最耐看！")+"\n名字是助力，每天好好吃飯、開心生活才是最大靠山！",
+    "【貴人輕敲門籤】\n「"+full+"」被多叫幾次，親切感就會幫你打開好幾扇門。\n這週多主動跟欣賞的人打招呼，驚喜就在一句問候裡！"
+  ];
+  var lastS=-1,drawBtn=$("play-nm-draw");
+  if(drawBtn)drawBtn.addEventListener("click",function(){
+    drawBtn.classList.remove("play-shaking");void drawBtn.offsetWidth;drawBtn.classList.add("play-shaking");
+    var s=playPick(slips,lastS);lastS=s.idx;
+    $("play-nm-slip-out").innerHTML='<div class="play-slip-box">'+esc(s.val).replace(/\n/g,"<br>")+'</div>';
+  });
+}
+
+/* 6. 神豬鑑定互動：人際減壓雷達氣泡 + 破冰／界線減壓抽卡 */
+var PLAY_MP_TIPS={
+  family:["家人之間最怕『刀子嘴』，把關心換成一句「你吃飽沒？」氣氛立刻柔和！","意見不同時先點頭說「我懂你在乎什麼」，再慢慢說自己的想法，少吵八成架。","有輩份的人重視面子，先給台階下，事情反而照你的意思走！"],
+  relative:["親戚聚會最高心法：微笑、點頭、端茶、聊美食，敏感話題一律幽默帶過！","保持『剛剛好有禮貌的距離』，見面親切、各自安好就是滿分親戚關係。","遇到愛問東問西的長輩，反問對方最近哪裡好玩、哪家餐廳好吃，瞬間轉移戰場！"],
+  friend:["好朋友不需要 24 小時黏在一起，各忙各的、見面照樣笑瘋最長久！","合得來的約吃飯，頻率不同的按個讚就好，把精力留給讓你舒服的人。","偶爾丟個好笑影片或甜點照給對方，輕鬆維繫零壓力！"],
+  classmate:["同學緣份貴在輕鬆自在，一起吐槽作業或分享好物，友誼馬上加溫！","分組合作先把各自負責的項目講清楚，既保住成績又保住感情。","不同個性剛好互補，有人愛衝、有人細心，組隊反而最強！"],
+  dating:["曖昧或交往別把每個小動作都想太嚴肅，直接可愛地問一句比腦補輕鬆一百倍！","吵架時記得「我們是一國的，問題才是敵人」，牽個手氣先消一半。","偶爾給對方一點獨處空間，小別勝新婚，聊起來更有火花！"],
+  colleague:["職場保命金句：對事不對人、訊息留白紙黑字、下班準時關靜音！","跟合拍的同事互相支援，跟磁場不同的保持專業禮貌，上班壓力直接砍半。","請對方幫忙前先說一句「麻煩你了，辛苦啦！」，配合度立刻上升 30%！"],
+  partner:["合夥最怕『以為對方懂』，錢與分工寫清楚，反而能開開心心一起賺錢！","定期開個輕鬆的咖啡復盤會，先誇彼此做對的地方，再聊怎麼優化。","看大方向、抓大放小，信任專業分工就能少掉九成內耗！"],
+  staff:["帶人帶心的小秘訣：公開誇獎、私下提醒，團隊氣氛好、效率自然高！","指令講清楚『目標與期限』，過程給一點彈性，雙方都不緊繃。","偶爾請喝杯飲料或說聲辛苦了，小小溫暖就能換來大大配合度！"]
+};
+function playMpHTML(ownerRes,ranked,mode,L){
+  var hasList=ranked&&ranked.length>0;
+  return '<div class="play-zone export-hide" id="play-mp" data-no-term="1">'
+    +'<div class="play-head"><span class="play-badge">🐷 輕鬆互動小站</span>'
+    +'<h3 class="play-title">人際減壓雷達＆相處破冰抽卡</h3>'
+    +'<span class="play-sub">方向：'+esc(L.modeLabel)+'・點名字看一句話保命心法</span></div>'
+    +(hasList
+      ?('<div class="play-radar-row" id="play-mp-radar">'
+        +ranked.map(function(r,idx){
+          var bg=r.score>=82?"#1e4b40":(r.score>=70?"#a86c34":"#7a5c58");
+          return '<button type="button" class="play-radar-pill" data-mp-ri="'+idx+'">'
+            +'<span>'+esc(r.name)+'</span><span class="sc" style="background:'+bg+'">'+r.score+'分</span>'
+          +'</button>';
+        }).join("")
+        +'</div><div id="play-mp-radar-out"><div class="play-bubble-box">👆 點上面任一位的名字，立刻看「零壓力相處一句話心法」！</div></div><div class="play-divider"></div>')
+      :'')
+    +'<div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px">'
+      +'<b>🃏 '+esc(L.modeLabel)+'相處減壓抽卡（少踩雷、多舒心）</b>'
+      +'<button type="button" class="play-btn" id="play-mp-tip">抽一張人際減壓卡 🐷</button>'
+    +'</div>'
+    +'<div id="play-mp-tip-out"></div>'
+  +'</div>';
+}
+function playWireMp(ownerRes,ranked,mode,L){
+  var root=$("play-mp");if(!root)return;
+  if(ranked&&ranked.length){
+    root.querySelectorAll("[data-mp-ri]").forEach(function(pill){
+      pill.addEventListener("click",function(){
+        root.querySelectorAll("[data-mp-ri]").forEach(function(p){p.classList.toggle("on",p===pill);});
+        var r=ranked[Number(pill.getAttribute("data-mp-ri"))];
+        var vibe=r.score>=82?"💚 神隊友等級！放心多互動、有事可以找他商量，互相加分超輕鬆。"
+          :(r.score>=70?"💛 平穩舒適組！保持自然步調、偶爾互相照應，細水長流最耐相處。"
+            :"🧡 高磨合提醒組！別急著硬碰硬，把期待放輕鬆、保持禮貌界線，你會發現其實完全不內耗！");
+        $("play-mp-radar-out").innerHTML='<div class="play-bubble-box"><b>🐷 對「'+esc(r.name)+'」的減壓心法（'+r.score+'分・'+esc(r.badge)+'）：</b><br>'
+          +vibe+'<br><span class="note">實算摘要：'+esc(r.verdict)+'</span></div>';
+      });
+    });
+  }
+  var pool=PLAY_MP_TIPS[mode]||PLAY_MP_TIPS.friend;
+  var lastT=-1,tipBtn=$("play-mp-tip");
+  if(tipBtn)tipBtn.addEventListener("click",function(){
+    tipBtn.classList.remove("play-shaking");void tipBtn.offsetWidth;tipBtn.classList.add("play-shaking");
+    var t=playPick(pool,lastT);lastT=t.idx;
+    $("play-mp-tip-out").innerHTML='<div class="play-bubble-box">🃏 <b>【'+esc(L.modeLabel)+'減壓卡】</b>'+esc(t.val)+'</div>';
+  });
+}
+
+if(typeof document!=="undefined"&&document.getElementById("form-bz")){init();playInitPrebars();}
 </script>
 <script>
 (function(){
@@ -16128,6 +16749,6 @@ if(typeof document!=="undefined"&&document.getElementById("form-bz"))init();
   });
 })();
 </script>
-<!-- standalone147 -->
+<!-- standalone148 -->
 </body>
 </html>
