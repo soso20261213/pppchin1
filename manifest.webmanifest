@@ -2,7 +2,7 @@
   "name": "嫻嫻算算",
   "short_name": "嫻嫻算算",
   "lang": "zh-Hant",
-  "description": "八字排盤、雙人合盤、紫微斗數、姓名分析、秤骨，免登入，資料只存在自己裝置。",
+  "description": "隊友鑑定、八字排盤、雙人合盤、紫微斗數、星座論述、姓名分析，免登入，資料只存在自己裝置。",
   "start_url": ".",
   "scope": ".",
   "display": "standalone",
@@ -22,7 +22,7 @@
       "purpose": "any"
     },
     {
-      "src": "icons/apple-touch-icon-v5.png",
+      "src": "icons/icon-512-v5.png",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "maskable"

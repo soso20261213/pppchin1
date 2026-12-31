@@ -11,7 +11,7 @@
 <meta name="color-scheme" content="light">
 <link rel="icon" type="image/png" sizes="512x512" href="icons/icon-512-v5.png">
 <link rel="manifest" href="manifest.webmanifest?v=new5">
-<link rel="apple-touch-icon" sizes="512x512" href="icons/apple-touch-icon-v5.png">
+<link rel="apple-touch-icon" sizes="512x512" href="icons/icon-512-v5.png">
 <title>嫻嫻算算</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -224,7 +224,7 @@ input.field-error{border-color:var(--red)!important}
 .nm-stroke{width:3.4em;text-align:center;padding:3px 2px}
 .nm-grids td:last-child{text-align:left}
 tr.nm-main td{background:#ece4d3}
-/* 吉凶徽章全站一致（五格剖象圖／五格卡／81數／神豬五格共用）：吉紅、凶灰綠深灰，白字 */
+/* 吉凶徽章全站一致（五格剖象圖／五格卡／81數／隊友鑑定五格共用）：吉紅、凶灰綠深灰，白字 */
 .luck{font-weight:800;border-radius:999px;padding:2px 12px;display:inline-block;white-space:nowrap;color:#fff;-webkit-print-color-adjust:exact;print-color-adjust:exact}
 .luck-daji{background:#a31621;color:#fff}
 .luck-ji{background:#c73e1d;color:#fff}
@@ -1439,7 +1439,7 @@ body.export-printing::after,body:has(>#export-doc)::after,body:has(#export-back:
 .play-char-tile .wx{font-size:.76em;font-weight:800;padding:1px 8px;border-radius:999px;color:#fff}
 .play-char-tile.glow{transform:translateY(-3px) scale(1.04);box-shadow:0 6px 16px rgba(168,108,52,.28);border-color:#a86c34;background:#fffaf0}
 .play-slip-box{background:linear-gradient(180deg,#fffaf0,#f7ebd4);border:2px solid #c8a258;border-radius:14px;padding:12px 15px;margin-top:8px;line-height:1.75;color:#2c2620}
-/* 神豬鑑定：互動人際雷達氣泡 */
+/* 隊友鑑定：互動人際雷達氣泡 */
 .play-radar-row{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
 .play-radar-pill{background:#fff;border:2px solid #d5c4a7;border-radius:999px;padding:6px 14px;min-height:2.2rem;font-size:.9em;font-weight:800;color:#2c2620;cursor:pointer;display:inline-flex;align-items:center;gap:6px;transition:all .15s ease}
 .play-radar-pill .sc{font-size:.82em;padding:1px 8px;border-radius:999px;color:#fff;font-weight:900}
@@ -1447,7 +1447,7 @@ body.export-printing::after,body:has(>#export-doc)::after,body:has(#export-back:
 .play-radar-pill.on .sc{background:#fff!important;color:#1e4b40!important}
 @media(prefers-reduced-motion:reduce){.play-flip-inner,.play-thermo-fill,.play-meter-fill,.play-char-tile,.play-wheel-cell{transition:none!important}.play-shaking,.play-float-p,.play-bubble-box{animation:none!important}}
 @media print{.play-zone,.play-prebar{display:none!important}}
-/* ===== v24 隊友鑑定（原神豬鑑定）易讀直覺版面重設：拉開方向按鈕、輸入框、下拉選單與輔助連結的視覺層次 ===== */
+/* ===== v24 隊友鑑定易讀直覺版面重設：拉開方向按鈕、輸入框、下拉選單與輔助連結的視覺層次 ===== */
 #panel-xianxian .mp-hero{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:6px 12px;border-bottom:1.5px solid var(--line);padding-bottom:10px;margin-bottom:12px}
 #panel-xianxian .mp-hero h2{border:0!important;padding:0!important;margin:0!important;font-size:1.28rem;color:#2c2620}
 #panel-xianxian .mp-hero-sub{margin:0;font-size:.86em;color:#6c6356;font-weight:700}
@@ -1693,7 +1693,7 @@ html.gate-open #gate-lock-btn{display:block}
 <script>
 (function(){try{if(localStorage.getItem("xian-apps-gate-v1")==="9228d90da73a7e612b0a88642a52cfcabf49f406476a3cbd0bce8132e3232ad1"||localStorage.getItem("xian-apps-share-v1:xian-xian-suan-suan")==="acad7e1b30c2f328c137fc64b438e0cb763a4f1c68685fec1c98ee4fec3ea682")document.documentElement.classList.add("gate-open");}catch(e){}})();
 </script>
-<meta name="app-version" content="v26">
+<meta name="app-version" content="v27">
 <style id="xian-editorial-polish">
 body{
   background:#f4efe5;
@@ -1930,7 +1930,7 @@ if(!document.documentElement.classList.contains("gate-open"))input.focus();
 <div class="site-title">
 <h1><img class="site-brand-ic" src="icons/icon-192-v5.png" alt="嫻"><span class="green">嫻嫻</span><span class="red">算算</span></h1>
 <p class="sub">輸入生辰，馬上排盤。</p>
-<div class="ver-row"><span id="app-ver-pill" aria-label="版本">v26</span><button id="gate-lock-btn" type="button">鎖定</button></div>
+<div class="ver-row"><span id="app-ver-pill" aria-label="版本">v27</span><button id="gate-lock-btn" type="button">鎖定</button></div>
 </div>
 </header>
 <nav class="tabs" id="tabs">
@@ -1951,7 +1951,7 @@ if(!document.documentElement.classList.contains("gate-open"))input.focus();
 <div class="mobile-topbar">
 <span class="mobile-brand"><img class="site-brand-ic" src="icons/icon-192-v5.png" alt="嫻"><span class="green">嫻嫻</span><span class="red">算算</span></span>
 <span class="mobile-cur-tab" id="mobile-cur-tab">星座論述</span>
-<span class="mobile-ver">v26</span>
+<span class="mobile-ver">v27</span>
 </div>
 <span class="export-msg" id="export-bar-msg" role="status"></span>
 
@@ -5712,7 +5712,7 @@ function personSig(p){
     has?"":(p.zodiac||"")]);
 }
 /* 是不是同一筆：已填的欄位全都相同才算同一筆；
-   一邊沒填的欄位（例：神豬只有姓名、八字沒填姓名）不算不同，補齊資料併同一筆。
+   一邊沒填的欄位（例：隊友鑑定只有姓名、八字沒填姓名）不算不同，補齊資料併同一筆。
    兩邊都填了卻不同（改一個字、改日期）就是不同筆，舊筆原封不動。 */
 function personSameRecord(a,b){
   a=normalizePerson(a);b=normalizePerson(b);
@@ -5748,7 +5748,7 @@ function mergePersonInto(list,incoming,opts){
   var cur=list[idx];
   if(opts.overwriteId&&cur.id===opts.overwriteId){
     /* 使用者選了蓋過上一筆：照這次填的蓋過去。
-       這次沒帶生辰（神豬／姓名比較組只有姓名）就只換姓名生肖，不清掉原本生辰性別。 */
+       這次沒帶生辰（隊友鑑定／姓名比較組只有姓名）就只換姓名生肖，不清掉原本生辰性別。 */
     if(personHasBirth(incoming)){
       ["name","surname","given","gender","cal","leap","y","m","d","hh","mm",
        "unknownTime","tzIndex","trueSolar","lon"].forEach(function(k){cur[k]=incoming[k];});
@@ -5826,7 +5826,7 @@ function autoSavePeople(raws,optsList){
    帶入或沿用後改了資料，按分析才跳問；沒基準（全新打的）直接存新一筆不跳問；
    基準相同（完全沒改）不跳問、不重複。改字當下不動已存紀錄。 */
 var slotBase={}; /* slot -> {id:已算紀錄id, sig:當時輸入簽名, label:顯示名} */
-var mpBase=null; /* 神豬整組基準 {sig,label}：載入／上次分析存的那一組 */
+var mpBase=null; /* 隊友鑑定整組基準 {sig,label}：載入／上次分析存的那一組 */
 function setSlotBase(slot,raw,id){
   if(!slot)return;
   slotBase[slot]={id:id||"",sig:personSig(raw),label:personDisplayName(normalizePerson(raw))};
@@ -5938,7 +5938,7 @@ function personTitle(p){
   return personDisplayName(p)+"｜"+parts.join("｜");
 }
 function peopleBarHTML(target){
-  /* 神豬鑑定不放這一列：它有上下兩個「★ 已存紀錄」入口挑整組分析 */
+  /* 隊友鑑定不放這一列：它有上下兩個「★ 已存紀錄」入口挑整組分析 */
   return '<div class="people-bar" data-people-bar="'+target+'">'
     +'<span class="people-lab">快速帶入</span>'
     +'<select class="people-sel" data-people-target="'+target+'" aria-label="選已算紀錄直接帶入排盤">'
@@ -12243,7 +12243,7 @@ mpApplyModeUI();
     $("mp-err").textContent="已切換成「"+L.modeLabel+"」，按開始分析重新看。";
   }
 }
-/* 神豬鑑定姓名一格填全名：預設單姓（第1字姓、其餘名），勾「複姓」前2字姓、其餘名。
+/* 隊友鑑定姓名一格填全名：預設單姓（第1字姓、其餘名），勾「複姓」前2字姓、其餘名。
    拆好的 surname/given 跟以前兩格一樣，五格等計算不變；舊存檔姓氏2字載入自動勾複姓。 */
 function mpSetNameField(nameEl,doubleEl,surname,given){
   if(nameEl)nameEl.value=(surname||"")+(given||"");
@@ -16813,7 +16813,7 @@ function playWireName(results,ctx){
   });
 }
 
-/* 6. 神豬鑑定互動：人際減壓雷達氣泡 + 破冰／界線減壓抽卡 */
+/* 6. 隊友鑑定互動：人際減壓雷達氣泡 + 破冰／界線減壓抽卡 */
 var PLAY_MP_TIPS={
   family:["家人之間最怕『刀子嘴』，把關心換成一句「你吃飽沒？」氣氛立刻柔和！","意見不同時先點頭說「我懂你在乎什麼」，再慢慢說自己的想法，少吵八成架。","有輩份的人重視面子，先給台階下，事情反而照你的意思走！"],
   relative:["親戚聚會最高心法：微笑、點頭、端茶、聊美食，敏感話題一律幽默帶過！","保持『剛剛好有禮貌的距離』，見面親切、各自安好就是滿分親戚關係。","遇到愛問東問西的長輩，反問對方最近哪裡好玩、哪家餐廳好吃，瞬間轉移戰場！"],
@@ -16917,6 +16917,6 @@ if(typeof document!=="undefined"&&document.getElementById("form-bz")){init();pla
   });
 })();
 </script>
-<!-- standalone151 -->
+<!-- standalone152 -->
 </body>
 </html>
