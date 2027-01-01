@@ -1447,6 +1447,39 @@ body.export-printing::after,body:has(>#export-doc)::after,body:has(#export-back:
 .play-radar-pill.on .sc{background:#fff!important;color:#1e4b40!important}
 @media(prefers-reduced-motion:reduce){.play-flip-inner,.play-thermo-fill,.play-meter-fill,.play-char-tile,.play-wheel-cell{transition:none!important}.play-shaking,.play-float-p,.play-bubble-box{animation:none!important}}
 @media print{.play-zone,.play-prebar{display:none!important}}
+/* ===== v28 六大類別互動視覺圖系統（純前端互動 SVG，依原排盤實算即時繪製） ===== */
+.viz-zone{background:linear-gradient(160deg,#fffdf9 0%,#f6efe2 100%);border:2px solid #cbb692;border-radius:18px;padding:16px 18px;margin:14px 0;box-shadow:0 4px 16px rgba(44,38,32,.07)}
+.viz-head{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin-bottom:10px}
+.viz-badge{display:inline-flex;align-items:center;gap:4px;background:#1e4b40;color:#fff;font-size:.78em;font-weight:900;padding:3px 10px;border-radius:999px;letter-spacing:.03em}
+.viz-title{margin:0;font-size:1.12rem;color:#2c2620;font-weight:900}
+.viz-sub{font-size:.84em;color:#6c6356;font-weight:700}
+.viz-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;align-items:stretch}
+.viz-grid.one{grid-template-columns:1fr}
+@media(max-width:780px){.viz-grid{grid-template-columns:1fr}}
+.viz-card{background:#fff;border:1.5px solid #dfd3bd;border-radius:14px;padding:12px 13px;display:flex;flex-direction:column;gap:8px}
+.viz-card-hd{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px}
+.viz-card-hd h4{margin:0;font-size:.98rem;color:#1e4b40;font-weight:900}
+.viz-hint{font-size:.78em;color:#7a6f60;font-weight:700}
+.viz-svg-box{width:100%;display:flex;align-items:center;justify-content:center;background:#fbf8f2;border:1px solid #ece3d2;border-radius:12px;padding:6px;overflow:hidden}
+.viz-svg-box svg{width:100%;max-width:440px;height:auto;display:block;user-select:none}
+.viz-node{cursor:pointer;transition:transform .16s ease,opacity .16s ease}
+.viz-node:hover{opacity:.92}
+.viz-node.active .viz-ring{stroke:#a86c34!important;stroke-width:3.5!important}
+.viz-detail{background:#f7f2e7;border-left:4px solid #1e4b40;border-radius:10px;padding:10px 13px;font-size:.9em;line-height:1.68;color:#2c2620;min-height:54px}
+.viz-detail b{color:#1e4b40}
+.viz-legend{display:flex;flex-wrap:wrap;gap:8px 12px;font-size:.8em;color:#5c5346;font-weight:700;align-items:center}
+.viz-dot{display:inline-block;width:10px;height:10px;border-radius:999px;vertical-align:middle;margin-right:4px}
+.viz-pills{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}
+.viz-pill{background:#fff;border:1.5px solid #d5c4a7;border-radius:999px;padding:4px 11px;font-size:.82em;font-weight:800;color:#2c2620;cursor:pointer;transition:all .15s ease}
+.viz-pill.on,.viz-pill:hover{background:#1e4b40;color:#fff;border-color:#1e4b40}
+.viz-bars{display:flex;flex-direction:column;gap:7px;margin-top:4px}
+.viz-bar-row{display:flex;align-items:center;gap:8px;cursor:pointer;padding:4px 7px;border-radius:10px;border:1.5px solid transparent;transition:all .15s ease;background:#fbf8f2}
+.viz-bar-row:hover,.viz-bar-row.on{border-color:#1e4b40;background:#edf3ef}
+.viz-bar-name{flex:0 0 84px;font-size:.86em;font-weight:800;color:#2c2620;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.viz-bar-track{flex:1;height:12px;background:#e9e0cf;border-radius:999px;overflow:hidden}
+.viz-bar-fill{height:100%;border-radius:999px;transition:width .35s ease}
+.viz-bar-val{flex:0 0 46px;text-align:right;font-size:.84em;font-weight:900;color:#1e4b40}
+@media print{.viz-zone{break-inside:avoid;box-shadow:none}.viz-hint{display:none}}
 /* ===== v24 隊友鑑定易讀直覺版面重設：拉開方向按鈕、輸入框、下拉選單與輔助連結的視覺層次 ===== */
 #panel-xianxian .mp-hero{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:6px 12px;border-bottom:1.5px solid var(--line);padding-bottom:10px;margin-bottom:12px}
 #panel-xianxian .mp-hero h2{border:0!important;padding:0!important;margin:0!important;font-size:1.28rem;color:#2c2620}
@@ -1693,7 +1726,7 @@ html.gate-open #gate-lock-btn{display:block}
 <script>
 (function(){try{if(localStorage.getItem("xian-apps-gate-v1")==="9228d90da73a7e612b0a88642a52cfcabf49f406476a3cbd0bce8132e3232ad1"||localStorage.getItem("xian-apps-share-v1:xian-xian-suan-suan")==="acad7e1b30c2f328c137fc64b438e0cb763a4f1c68685fec1c98ee4fec3ea682")document.documentElement.classList.add("gate-open");}catch(e){}})();
 </script>
-<meta name="app-version" content="v27">
+<meta name="app-version" content="v28">
 <style id="xian-editorial-polish">
 body{
   background:#f4efe5;
@@ -1930,7 +1963,7 @@ if(!document.documentElement.classList.contains("gate-open"))input.focus();
 <div class="site-title">
 <h1><img class="site-brand-ic" src="icons/icon-192-v5.png" alt="嫻"><span class="green">嫻嫻</span><span class="red">算算</span></h1>
 <p class="sub">輸入生辰，馬上排盤。</p>
-<div class="ver-row"><span id="app-ver-pill" aria-label="版本">v27</span><button id="gate-lock-btn" type="button">鎖定</button></div>
+<div class="ver-row"><span id="app-ver-pill" aria-label="版本">v28</span><button id="gate-lock-btn" type="button">鎖定</button></div>
 </div>
 </header>
 <nav class="tabs" id="tabs">
@@ -1951,7 +1984,7 @@ if(!document.documentElement.classList.contains("gate-open"))input.focus();
 <div class="mobile-topbar">
 <span class="mobile-brand"><img class="site-brand-ic" src="icons/icon-192-v5.png" alt="嫻"><span class="green">嫻嫻</span><span class="red">算算</span></span>
 <span class="mobile-cur-tab" id="mobile-cur-tab">星座論述</span>
-<span class="mobile-ver">v27</span>
+<span class="mobile-ver">v28</span>
 </div>
 <span class="export-msg" id="export-bar-msg" role="status"></span>
 
@@ -6696,7 +6729,8 @@ function renderBazi(c,inp,keepXi){
   /* 第一眼先給命主看得懂的結論與影響，專業表格收合在後 */
   html+='<p class="lunshu-conclusion">'+baziConclusion(c)+"</p>";
   html+=impactBoxHTML("影響與注意事項（先看這個）",baziImpactItems(c));
-  html+=playBaziHTML(c);
+  html+=vizBaziHTML(c);
+html+=playBaziHTML(c);
   html+='<p class="note">下面是命盤本身：四柱就是出生年、月、日、時各一組天干地支，共八個字，所以叫八字。<span class="op-hint">表格與論述都收合好了，想看再點開。</span></p>';
   html+=wxLegendHTML();
   html+='<div class="pillars">'+c.pillars.map(function(it){return pillarCard(it,c);}).join("")
@@ -6864,7 +6898,8 @@ function renderBazi(c,inp,keepXi){
   html+='<div class="card export-hide"><span class="people-msg" id="bz-auto-msg" role="status">'
     +esc(autoSaveNoteText())+'</span></div>';
   $("out-bz").innerHTML=html;
-  playWireBazi(c);
+  vizWireBazi(c);
+playWireBazi(c);
   if(c.dayun){
     var showLn=function(){
       var y=Number($("ln-year").value);bzLnYear=y;
@@ -7069,7 +7104,8 @@ function renderHepan(saveOpts){
   html+='<h3 class="hp-sec-h act">下一步建議</h3><div class="hp-steps">'
     +r.adviceItems.map(hpStepHTML).join("")+"</div>";
   html+=renderXingzuoPairHTML(calcXingzuo(A.birth),calcXingzuo(B.birth),dispA,dispB,rel);
-  html+=playHepanHTML(A.bazi,B.bazi,r,rel,dispA,dispB);
+  html+=vizHepanHTML(A.bazi,B.bazi,r,rel,dispA,dispB);
+html+=playHepanHTML(A.bazi,B.bazi,r,rel,dispA,dispB);
   html+='<details class="lunshu sec-blue"><summary>兩人命盤四柱 <span class="lunshu-hint">點開看表 ▾</span></summary>'
     +'<p class="note">這張表在看：兩人各自的年、月、日、時四柱，是合盤論述的依據，看不懂沒關係，論述已用白話講完。</p>'
     +wxLegendHTML()+miniPillars(A.bazi,dispA)+miniPillars(B.bazi,dispB)
@@ -7082,7 +7118,8 @@ function renderHepan(saveOpts){
   if(r.notes&&r.notes.length)html+='<p class="note">備註：'+hpText(r.notes.join(" "))+"</p>";
   html+='<div class="flexbtns export-hide"><span class="people-msg" id="hp-auto-msg" role="status"></span></div></div>';
   $("out-hp").innerHTML=html;
-  playWireHepan(A.bazi,B.bazi,r,rel,dispA,dispB);
+  vizWireHepan(A.bazi,B.bazi,r,rel,dispA,dispB);
+playWireHepan(A.bazi,B.bazi,r,rel,dispA,dispB);
   var hpSlots=[{slot:"hpa",raw:A.inp},{slot:"hpb",raw:B.inp}];
   var hpRes=autoSavePeople([A.inp,B.inp],[saveOpts.hpa,saveOpts.hpb]);
   updateSlotBases(hpSlots,hpRes);
@@ -8670,7 +8707,8 @@ function renderZiwei(z){
   html+=zwTopicSectionsHTML(z);
   html+='<div data-zw-part="main" id="zw-default-view">';
   html+=zwYearCardHTML(z,zwYear);
-  html+=playZiweiHTML(z);
+  html+=vizZiweiHTML(z);
+html+=playZiweiHTML(z);
   html+=zwImpactHTML(ziweiImpactItems(z));
   var zwTopics=zwL.items.filter(function(it){return it.kind==="topic";});
   var zwPals=zwL.items.filter(function(it){return it.kind==="palace";});
@@ -8743,7 +8781,8 @@ html+='<div class="zwcell'+(p.isMing?" ming":"")+(zhi===liunian(zwYear).z?" has-
     +esc(autoSaveNoteText())+'</span></div>';
   html+="</div>";
   $("out-zw").innerHTML=html;
-  playWireZiwei(z);
+  vizWireZiwei(z);
+playWireZiwei(z);
 zwShowPalace(z,z.mingZhi);
 /* 術語藍字同步標齊（五大專論含隱藏中的、全盤影響、逐宮、流年都一樣）：
    不等 MutationObserver 的 rAF 排隊，避免先點開的專論整段黑字、後點的才有藍字 */
@@ -9126,7 +9165,8 @@ function renderXingzuo(x){
     +'</div></div>';
 
   html+='<div class="xz-sec-card"><h3>✨ 三大主星綜合氣質</h3><p>'+xzBig3Summary(x)+'</p></div>';
-  html+=playXingzuoHTML(x);
+  html+=vizXingzuoHTML(x);
+html+=playXingzuoHTML(x);
 
   html+='<div class="xz-dist">'
     +'<div class="xz-dist-box"><h4>四象元素分布（火・土・風・水）</h4>'
@@ -9171,7 +9211,8 @@ function renderXingzuo(x){
     +'</ol><button class="btn2" type="button" data-close="details">收合</button></details>';
   html+='</div>';
   $("out-xz").innerHTML=html;
-  playWireXingzuo(x);
+  vizWireXingzuo(x);
+playWireXingzuo(x);
   var ab=$("xz-annual-box");
   if(ab)ab.addEventListener("click",function(e){
     var btn=e.target.closest?e.target.closest("[data-xz-year]"):null;
@@ -11714,7 +11755,8 @@ function renderNameResults(keepXq){
       +'<details><summary>比較說明（點開）</summary><p class="note">人格與總格最重要，再看地格、外格；天格只列出，三才配置在最下方「81靈數格局與性格底色」裡解說、不另外加扣。數字只是傳統數理參考。</p><button class="btn2" type="button" data-close="details">收合</button></details></div>';
   }
   var first=results[0];
-  html+=playNameHTML(results,ctx);
+  html+=vizNameHTML(results,ctx);
+html+=playNameHTML(results,ctx);
   if(first&&!first.missing.length){
     var surStrokes=first.infos.filter(function(x){return x.isSurname;}).map(function(x){return x.strokes;});
     var givStrokes=first.infos.filter(function(x){return !x.isSurname;}).map(function(x){return x.strokes;});
@@ -11726,7 +11768,8 @@ function renderNameResults(keepXq){
     +'<p class="note">姓名學是傳統民俗參考，不同派別的筆畫與吉凶表可能不同；本站筆畫以康熙字典為準、可逐字修正。名字好不好，自己與家裡人喜歡、叫得順口最重要。</p>'
     +collapseBtn+"</details></div>";
   $("out-nm").innerHTML=html;
-  playWireName(results,ctx);
+  vizWireName(results,ctx);
+playWireName(results,ctx);
   if(keepXq)document.querySelectorAll("#out-nm details.nm-xiongqi,#out-nm details.nm-ziwei,#out-nm details.nm-81fold").forEach(function(d,idx){d.open=!!xqOpen[idx];});
   /* 筆畫修正即時重算 */
   document.querySelectorAll(".nm-stroke").forEach(function(input){
@@ -14672,6 +14715,7 @@ html+='<p class="note">還有 '+(otherRes.length-ranked.length)+" 位筆畫沒�
 html+='<details><summary>排序說明（點開）</summary><p class="note">排序直接照每位「與命主關係」頂部的契合度總分（55～95分）由高到低排，總覽顯示的分數跟點進去看到的是同一個，不再另算合計百分比。契合度總分的五行部分照拆格兩格生剋一起算，不只看人格（朋友／同學／同事／哥哥姐姐／弟弟妹妹／公婆／岳父母是外格＋人格；其他身分照原定主格輔格：自己父母人格＋總格、親戚外格＋地格、子女與不論輩份地格＋人格、夫妻外格＋地格、合夥人與雇傭總格＋人格），再加81靈數格局與生肖合沖照方向配權重（權重小字在每位分數下方）。名字本身百分比是第一步先看清名字吉兇，不另外混進排序分數。第一步先看每位名字本身吉兇（尾數格局（人格、地格、外格、總格；天格只列出不參與、三才不算；家庭身分依選項看重主格輔格，自己父母人格＋總格、公婆外格＋人格、岳父母人格＋外格、親戚外格＋地格、子女地格＋人格、手足外格＋人格、夫妻外格＋地格）＋生肖姓名學字根，字根看他自己名字合不合他自己生肖、含在名字本身裡，不再兩邊交叉另算），第二步再看跟命主合（五格生剋只拆身分主格輔格比＋生肖關係，生肖沒填齊總分先照拆格五行與靈數算；六合、三合半合加分，<button type="button" class="term term-xing" data-term="相沖" aria-label="點開看相沖說明">相沖</button>、<button type="button" class="term term-xing" data-term="相刑" aria-label="點開看相刑說明">相刑</button>、<button type="button" class="term term-xing" data-term="相害" aria-label="點開看相害說明">相害</button>、<button type="button" class="term term-xing" data-term="相破" aria-label="點開看相破說明">相破</button>、自刑扣分；父母、公婆、岳父母、子女、雇傭有輩份身分，生肖扣分從輕；五格生剋照身份算分：我剋子女員工、父母公婆岳父母剋我是合理管教不重扣，我剋父母公婆岳父母是以下犯上、子女員工剋我是不服管才重扣，親戚夫妻朋友合夥人我剋是強勢壓人）。沒填齊生肖的契合度總分先照拆格五行與靈數算，沒選輩分或清除輩份的用不論輩份講法（沒有輩份緩和、生肖扣分不從輕），比較時請留意。有加第二身分的人，排序照主身分分數，隊友編號主或第二身分任一是隊友就標、依總覽順序編號，第二身分在同一列下方分開列判定與分數，不混成一個分數。細節在每位下方的「分析解釋」。</p>'
 +'<button class="btn2" type="button" data-close="details">收合</button></details></div>';
 }
+html+=vizMpHTML(ownerRes,ranked,mpMode,L);
 html+=playMpHTML(ownerRes,ranked,mpMode,L);
 html+='<div class="mp-person owner mp-owner-line" id="mp-person-owner">'+mpPersonHeadHTML(ownerRes,L.self);
 if(ownerRes.grids)
@@ -14739,7 +14783,8 @@ html+=addMoreBtn;
     +"僅供參考，人合不合還是看實際相處。</p>"
  +'<button class="btn2" type="button" data-close="details">收合</button></details>';
   $("out-mp").innerHTML=html;
-  playWireMp(ownerRes,ranked,mpMode,L);
+  vizWireMp(ownerRes,ranked,mpMode,L);
+playWireMp(ownerRes,ranked,mpMode,L);
   document.querySelectorAll(".mp-add-more").forEach(function(btn){
 btn.addEventListener("click",mpShowQuickAdd);
 });
@@ -16871,6 +16916,625 @@ function playWireMp(ownerRes,ranked,mode,L){
   });
 }
 
+/* ============ v28 六大類別互動視覺圖引擎（純前端 SVG 互動圖解，完全不改動原排盤計算） ============ */
+var VIZ_WX_GEN={"木":"火","火":"土","土":"金","金":"水","水":"木"};
+var VIZ_WX_KE={"木":"土","土":"水","水":"火","火":"金","金":"木"};
+var VIZ_WX_BG={"木":"#e8f4ea","火":"#fdece9","土":"#f8efe2","金":"#f1f0ec","水":"#e7f1fa"};
+var VIZ_WX_ROLE_TIP={
+  "同類":"代表自我主見、同輩助力與獨立意志",
+  "食傷":"代表表達才華、創意輸出與放鬆享樂",
+  "財":"代表務實理財、資源掌控與行動回報",
+  "官殺":"代表規則紀律、責任擔當與外界考驗",
+  "印":"代表貴人包容、學習吸收與內在安全感"
+};
+function vizPolar(cx,cy,r,deg){
+  var rad=(deg-90)*Math.PI/180;
+  return {x:+(cx+r*Math.cos(rad)).toFixed(1),y:+(cy+r*Math.sin(rad)).toFixed(1)};
+}
+function vizWxRole(dayWx,w){
+  var d=WX.indexOf(dayWx),i=WX.indexOf(w);
+  if(d<0||i<0)return "同類";
+  var diff=(i-d+5)%5;
+  return ["同類","食傷","財","官殺","印"][diff];
+}
+function vizBranchRel(z1,z2){
+  if(z1==null||z2==null)return {type:"平",cls:"flat",col:"#9a8f7e",note:"平和相處、無明顯合沖"};
+  var a=Math.min(z1,z2),b=Math.max(z1,z2);
+  var liuhe={"0-1":1,"2-11":1,"3-10":1,"4-9":1,"5-8":1,"6-7":1};
+  var sanhe=[[0,4,8],[1,5,9],[2,6,10],[3,7,11]];
+  var hai={"0-7":1,"1-6":1,"2-5":1,"3-4":1,"8-11":1,"9-10":1};
+  var xing={"0-3":1,"2-5":1,"5-8":1,"2-8":1,"1-10":1,"10-7":1,"1-7":1};
+  if(liuhe[a+"-"+b])return {type:"六合",cls:"good",col:"#1e7a4c",note:"六合相吸：默契自然、容易互相靠攏與扶持"};
+  if(Math.abs(z1-z2)===6)return {type:"相沖",cls:"bad",col:"#c9352b",note:"地支相沖：觀點與節奏易正面對撞，先留緩衝再溝通"};
+  for(var i=0;i<sanhe.length;i++){
+    if(a!==b&&sanhe[i].indexOf(a)>=0&&sanhe[i].indexOf(b)>=0)
+      return {type:"三合",cls:"good",col:"#2b8a57",note:"三合半合：目標一致時特別合拍、像同一隊分工推進"};
+  }
+  if(xing[a+"-"+b]||(a===b&&(a===4||a===6||a===9||a===11)))
+    return {type:"相刑",cls:"warn",col:"#c7771a",note:"相刑磨合：容易對小細節互相挑剔，對事不對人最省心"};
+  if(hai[a+"-"+b])return {type:"相害",cls:"warn",col:"#c7771a",note:"相害提醒：容易誤會彼此好意，把話講白就能化解"};
+  if(a===b)return {type:"同支",cls:"mid",col:"#2c6fa8",note:"地支相同：習慣與步調相近，容易互相理解"};
+  return {type:"平",cls:"flat",col:"#9a8f7e",note:"平和互動：無強烈拉扯，照日常默契相處即可"};
+}
+
+/* 1. 八字排盤互動視覺圖：五行能量雷達星環 + 日主強弱儀表＆大運走勢折線 */
+function vizBaziHTML(c){
+  var tot=c.total||1;
+  var scores=WX.map(function(w){return +(c.score&&c.score[w]||0);});
+  var maxS=Math.max.apply(null,scores.concat([1]));
+  var cx=170,cy=155,R=92;
+  var angles=[0,72,144,216,288];
+  var bgRings=[0.33,0.66,1].map(function(k){
+    var pts=angles.map(function(a){var p=vizPolar(cx,cy,R*k,a);return p.x+","+p.y;}).join(" ");
+    return '<polygon points="'+pts+'" fill="'+(k===1?"#f9f5ec":"none")+'" stroke="#dfd3be" stroke-width="1.2"/>';
+  }).join("");
+  var spokes=angles.map(function(a){
+    var p=vizPolar(cx,cy,R,a);
+    return '<line x1="'+cx+'" y1="'+cy+'" x2="'+p.x+'" y2="'+p.y+'" stroke="#e4dac8" stroke-width="1"/>';
+  }).join("");
+  var dataPts=WX.map(function(w,i){
+    var ratio=Math.max(0.14,scores[i]/maxS);
+    var p=vizPolar(cx,cy,R*ratio,angles[i]);
+    return p.x+","+p.y;
+  }).join(" ");
+  var nodes=WX.map(function(w,i){
+    var p=vizPolar(cx,cy,R+30,angles[i]);
+    var pct=Math.round(scores[i]/tot*100);
+    var isDay=(w===c.dayWx);
+    var isXi=(c.xiWx&&c.xiWx.indexOf(w)>=0);
+    var isJi=(c.jiWx&&c.jiWx.indexOf(w)>=0);
+    var badge=isDay?"日主★":(isXi?"喜用":(isJi?"忌":""));
+    var badgeCol=isDay?"#a86c34":(isXi?"#1e7a4c":"#b82428");
+    return '<g class="viz-node'+(isDay?" active":"")+'" data-vbz-wx="'+w+'" tabindex="0" role="button" aria-label="五行'+w+' '+pct+'%">'
+      +'<circle class="viz-ring" cx="'+p.x+'" cy="'+p.y+'" r="23" fill="'+VIZ_WX_BG[w]+'" stroke="'+WX_COLOR[w]+'" stroke-width="'+(isDay?3:2)+'"/>'
+      +'<text x="'+p.x+'" y="'+(p.y-2)+'" text-anchor="middle" font-size="15" font-weight="900" fill="'+WX_COLOR[w]+'">'+w+'</text>'
+      +'<text x="'+p.x+'" y="'+(p.y+13)+'" text-anchor="middle" font-size="10.5" font-weight="800" fill="#4f463a">'+pct+'%</text>'
+      +(badge?'<rect x="'+(p.x-20)+'" y="'+(p.y-35)+'" width="40" height="14" rx="7" fill="'+badgeCol+'"/><text x="'+p.x+'" y="'+(p.y-25)+'" text-anchor="middle" font-size="9" font-weight="900" fill="#fff">'+badge+'</text>':'')
+      +'</g>';
+  }).join("");
+  /* 右圖：日主強弱半圓儀表 + 大運走勢折線 */
+  var sr=Math.max(0.05,Math.min(0.95,c.supportRatio||0.5));
+  var gAng=-180+sr*180;
+  var gRad=gAng*Math.PI/180;
+  var gx=180,gy=86,gr=62;
+  var nx=+(gx+50*Math.cos(gRad)).toFixed(1),ny=+(gy+50*Math.sin(gRad)).toFixed(1);
+  var dayunSvg="";
+  var steps=(c.dayun&&c.dayun.steps)?c.dayun.steps.slice(0,8):[];
+  if(steps.length){
+    var ptsArr=steps.map(function(st,idx){
+      var gw=GAN_WX[st.g],zw=ZHI_WX[st.z];
+      var sVal=55;
+      if(c.xiWx&&c.xiWx.indexOf(gw)>=0)sVal+=18;
+      if(c.xiWx&&c.xiWx.indexOf(zw)>=0)sVal+=22;
+      if(c.jiWx&&c.jiWx.indexOf(gw)>=0)sVal-=15;
+      if(c.jiWx&&c.jiWx.indexOf(zw)>=0)sVal-=18;
+      sVal=Math.max(22,Math.min(95,sVal));
+      var x=34+idx*42,y=245-(sVal-15)*1.25;
+      return {x:x,y:+y.toFixed(1),st:st,score:sVal,gw:gw,zw:zw};
+    });
+    var poly=ptsArr.map(function(p){return p.x+","+p.y;}).join(" ");
+    var area="34,252 "+poly+" "+ptsArr[ptsArr.length-1].x+",252";
+    dayunSvg='<line x1="24" y1="195" x2="342" y2="195" stroke="#dfd3be" stroke-dasharray="4 3" stroke-width="1"/>'
+      +'<text x="26" y="138" font-size="10.5" font-weight="800" fill="#6c6356">大運喜忌走勢（點圓點看該 10 年）</text>'
+      +'<polygon points="'+area+'" fill="rgba(30,75,64,.10)"/>'
+      +'<polyline points="'+poly+'" fill="none" stroke="#1e4b40" stroke-width="2.5" stroke-linejoin="round"/>'
+      +ptsArr.map(function(p,idx){
+        var col=p.score>=68?"#1e7a4c":(p.score<=45?"#c9352b":"#a86c34");
+        return '<g class="viz-node'+(p.st.cur?" active":"")+'" data-vbz-dy="'+idx+'" tabindex="0" role="button">'
+          +'<circle class="viz-ring" cx="'+p.x+'" cy="'+p.y+'" r="'+(p.st.cur?9:7)+'" fill="'+col+'" stroke="#fff" stroke-width="2"/>'
+          +'<text x="'+p.x+'" y="268" text-anchor="middle" font-size="10" font-weight="800" fill="'+(p.st.cur?"#b82428":"#3f362c")+'">'+GAN[p.st.g]+ZHI[p.st.z]+'</text>'
+          +'<text x="'+p.x+'" y="280" text-anchor="middle" font-size="8.8" fill="#7a6f60">'+Math.round(p.st.ageFrom)+'歲</text>'
+          +'</g>';
+      }).join("");
+  }else{
+    dayunSvg='<text x="180" y="195" text-anchor="middle" font-size="12" fill="#7a6f60">選填性別後即自動繪製十年大運互動走勢圖</text>';
+  }
+  return '<div class="viz-zone" id="viz-bz" data-no-term="1">'
+    +'<div class="viz-head"><span class="viz-badge">📊 互動視覺圖</span>'
+    +'<h3 class="viz-title">八字五行能量星盤＆大運走勢互動圖</h3>'
+    +'<span class="viz-sub">點擊五行圓球或大運節點，即時連動解析</span></div>'
+    +'<div class="viz-grid">'
+      +'<div class="viz-card">'
+        +'<div class="viz-card-hd"><h4>🧭 五行能量五角雷達＋生剋連線</h4><span class="viz-hint">點任一五行看生剋</span></div>'
+        +'<div class="viz-svg-box"><svg viewBox="0 0 340 310" role="img" aria-label="五行能量雷達圖">'
+          +bgRings+spokes
+          +'<polygon points="'+dataPts+'" fill="rgba(30,75,64,.20)" stroke="#1e4b40" stroke-width="2.4" stroke-linejoin="round"/>'
+          +'<g id="viz-bz-links"></g>'
+          +nodes
+        +'</svg></div>'
+        +'<div class="viz-detail" id="viz-bz-wx-out">👆 點上方 <b>木・火・土・金・水</b> 圓球，立刻高亮它與其他五行的相生／相剋關係與對日主角色。</div>'
+      +'</div>'
+      +'<div class="viz-card">'
+        +'<div class="viz-card-hd"><h4>⚖️ 日主強弱儀表＆十年大運走勢</h4><span class="viz-hint">點大運圓點看十年重點</span></div>'
+        +'<div class="viz-svg-box"><svg viewBox="0 0 360 290" role="img" aria-label="日主強弱與大運走勢圖">'
+          +'<path d="M 118 86 A 62 62 0 0 1 242 86" fill="none" stroke="#e9e0cf" stroke-width="14" stroke-linecap="round"/>'
+          +'<path d="M 118 86 A 62 62 0 0 1 154 30" fill="none" stroke="#5b9bd5" stroke-width="14" stroke-linecap="round"/>'
+          +'<path d="M 154 30 A 62 62 0 0 1 206 30" fill="none" stroke="#4d8f3b" stroke-width="14"/>'
+          +'<path d="M 206 30 A 62 62 0 0 1 242 86" fill="none" stroke="#d95d39" stroke-width="14" stroke-linecap="round"/>'
+          +'<line x1="'+gx+'" y1="'+gy+'" x2="'+nx+'" y2="'+ny+'" stroke="#2c2620" stroke-width="3.2" stroke-linecap="round"/>'
+          +'<circle cx="'+gx+'" cy="'+gy+'" r="6" fill="#2c2620"/>'
+          +'<text x="108" y="103" text-anchor="middle" font-size="10" font-weight="800" fill="#1f6fb2">身弱</text>'
+          +'<text x="180" y="18" text-anchor="middle" font-size="10" font-weight="800" fill="#1e7a4c">中和</text>'
+          +'<text x="252" y="103" text-anchor="middle" font-size="10" font-weight="800" fill="#c62828">身強</text>'
+          +'<text x="180" y="112" text-anchor="middle" font-size="12.5" font-weight="900" fill="#1e4b40">'+esc(GAN[c.dayP.g]+c.dayWx)+'日主・'+esc(c.strength)+'（同黨 '+Math.round(sr*100)+'%）</text>'
+          +dayunSvg
+        +'</svg></div>'
+        +'<div class="viz-detail" id="viz-bz-dy-out">👆 點上方 <b>大運折線節點</b>，查看該十年大運干支五行對你喜用神的助力與提醒。</div>'
+      +'</div>'
+    +'</div>'
+  +'</div>';
+}
+function vizWireBazi(c){
+  var root=$("viz-bz");if(!root)return;
+  var cx=170,cy=155,R=92,angles=[0,72,144,216,288];
+  var pos={};WX.forEach(function(w,i){pos[w]=vizPolar(cx,cy,R+30,angles[i]);});
+  var linksG=$("viz-bz-links"),wxOut=$("viz-bz-wx-out");
+  function pickWx(w){
+    root.querySelectorAll("[data-vbz-wx]").forEach(function(n){n.classList.toggle("active",n.getAttribute("data-vbz-wx")===w);});
+    var genT=VIZ_WX_GEN[w],keT=VIZ_WX_KE[w];
+    var p0=pos[w],pG=pos[genT],pK=pos[keT];
+    if(linksG){
+      linksG.innerHTML='<line x1="'+p0.x+'" y1="'+p0.y+'" x2="'+pG.x+'" y2="'+pG.y+'" stroke="#1e7a4c" stroke-width="2.8" stroke-linecap="round"/>'
+        +'<line x1="'+p0.x+'" y1="'+p0.y+'" x2="'+pK.x+'" y2="'+pK.y+'" stroke="#c9352b" stroke-width="2.2" stroke-dasharray="5 4"/>';
+    }
+    var sc=+(c.score&&c.score[w]||0),pct=Math.round(sc/(c.total||1)*100);
+    var role=vizWxRole(c.dayWx,w);
+    var tag=(c.xiWx&&c.xiWx.indexOf(w)>=0)?"✨ 命盤喜用神（多接觸最加分）":((c.jiWx&&c.jiWx.indexOf(w)>=0)?"⚠️ 命盤忌神（過多易有壓力）":"🌿 平和輔助五行");
+    if(wxOut)wxOut.innerHTML='<b>【'+w+'行】佔比 '+pct+'%（能量 '+sc.toFixed(1)+'）｜'+tag+'</b><br>'
+      +'對日主角色：<b>'+role+'</b>（'+VIZ_WX_ROLE_TIP[role]+'）｜綠線：'+w+'生'+genT+'・紅虛線：'+w+'剋'+keT+'。';
+  }
+  root.querySelectorAll("[data-vbz-wx]").forEach(function(n){
+    n.addEventListener("click",function(){pickWx(n.getAttribute("data-vbz-wx"));});
+  });
+  pickWx(c.xiWx&&c.xiWx[0]?c.xiWx[0]:c.dayWx);
+  var steps=(c.dayun&&c.dayun.steps)?c.dayun.steps.slice(0,8):[];
+  var dyOut=$("viz-bz-dy-out");
+  function pickDy(idx){
+    var st=steps[idx];if(!st)return;
+    root.querySelectorAll("[data-vbz-dy]").forEach(function(n){n.classList.toggle("active",Number(n.getAttribute("data-vbz-dy"))===idx);});
+    var gw=GAN_WX[st.g],zw=ZHI_WX[st.z];
+    var hitXi=(c.xiWx&&c.xiWx.indexOf(gw)>=0?1:0)+(c.xiWx&&c.xiWx.indexOf(zw)>=0?1:0);
+    var hitJi=(c.jiWx&&c.jiWx.indexOf(gw)>=0?1:0)+(c.jiWx&&c.jiWx.indexOf(zw)>=0?1:0);
+    var msg=hitXi>=2?"🌟 干支皆入喜用，屬於順風開展、資源與貴人並進的黃金十年！"
+      :(hitXi>hitJi?"🌿 喜用助力較多，穩紮穩打容易看到實質成果。"
+        :(hitJi>hitXi?"🛡️ 忌神偏重，建議守成練功、控管風險，步調放穩反而平安過關。"
+          :"⚖️ 喜忌交錯平穩期，把握好年分衝刺、壓力年留緩衝。"));
+    if(dyOut)dyOut.innerHTML='<b>【'+GAN[st.g]+ZHI[st.z]+'大運】'+st.yearFrom+'–'+st.yearTo+'年（約 '+Math.round(st.ageFrom)+'–'+Math.round(st.ageTo)+' 歲'+(st.cur?'・目前正行此運':'')+'）</b><br>'
+      +'大運五行：天干<b>'+gw+'</b>＋地支<b>'+zw+'</b>。'+msg;
+  }
+  root.querySelectorAll("[data-vbz-dy]").forEach(function(n){
+    n.addEventListener("click",function(){pickDy(Number(n.getAttribute("data-vbz-dy")));});
+  });
+  var curIdx=steps.findIndex(function(s){return s.cur;});
+  if(steps.length)pickDy(curIdx>=0?curIdx:0);
+}
+
+/* 2. 雙人合盤互動視覺圖：雙人五行重疊雷達 + 四柱互動牽線圖 */
+function vizHepanHTML(ba,bb,r,rel,dispA,dispB){
+  var sA=WX.map(function(w){return +(ba.score&&ba.score[w]||0);});
+  var sB=WX.map(function(w){return +(bb.score&&bb.score[w]||0);});
+  var maxS=Math.max.apply(null,sA.concat(sB,[1]));
+  var cx=170,cy=150,R=88,angles=[0,72,144,216,288];
+  var rings=[0.33,0.66,1].map(function(k){
+    return '<polygon points="'+angles.map(function(a){var p=vizPolar(cx,cy,R*k,a);return p.x+","+p.y;}).join(" ")+'" fill="'+(k===1?"#f9f5ec":"none")+'" stroke="#dfd3be" stroke-width="1.2"/>';
+  }).join("");
+  var ptsA=WX.map(function(w,i){var p=vizPolar(cx,cy,R*Math.max(0.14,sA[i]/maxS),angles[i]);return p.x+","+p.y;}).join(" ");
+  var ptsB=WX.map(function(w,i){var p=vizPolar(cx,cy,R*Math.max(0.14,sB[i]/maxS),angles[i]);return p.x+","+p.y;}).join(" ");
+  var nodes=WX.map(function(w,i){
+    var p=vizPolar(cx,cy,R+26,angles[i]);
+    return '<g class="viz-node" data-vhp-wx="'+w+'" tabindex="0" role="button">'
+      +'<circle class="viz-ring" cx="'+p.x+'" cy="'+p.y+'" r="19" fill="'+VIZ_WX_BG[w]+'" stroke="'+WX_COLOR[w]+'" stroke-width="2"/>'
+      +'<text x="'+p.x+'" y="'+(p.y+5)+'" text-anchor="middle" font-size="14" font-weight="900" fill="'+WX_COLOR[w]+'">'+w+'</text></g>';
+  }).join("");
+  /* 右圖：雙人四柱牽線 */
+  var pLabels=["年柱(價值觀)","月柱(性格節奏)","日柱(核心相處)","時柱(晚年默契)"];
+  var pA=[ba.yearP,ba.monthP,ba.dayP,ba.hourP];
+  var pB=[bb.yearP,bb.monthP,bb.dayP,bb.hourP];
+  var rowsSvg=pLabels.map(function(lb,i){
+    var y=44+i*62,pa=pA[i],pb=pB[i];
+    var txtA=pa?(GAN[pa.g]+ZHI[pa.z]):"未知",txtB=pb?(GAN[pb.g]+ZHI[pb.z]):"未知";
+    var br=(pa&&pb)?vizBranchRel(pa.z,pb.z):{type:"缺時",cls:"flat",col:"#9a8f7e",note:"其中一方未填時辰，暫不比對時柱"};
+    var dash=(br.cls==="bad"||br.cls==="warn")?' stroke-dasharray="5 3"':'';
+    return '<g class="viz-node'+(i===2?" active":"")+'" data-vhp-p="'+i+'" tabindex="0" role="button">'
+      +'<rect class="viz-ring" x="14" y="'+(y-18)+'" width="76" height="36" rx="10" fill="#edf4ef" stroke="#1e4b40" stroke-width="1.6"/>'
+      +'<text x="52" y="'+(y+5)+'" text-anchor="middle" font-size="15" font-weight="900" fill="#1e4b40">'+txtA+'</text>'
+      +'<line x1="90" y1="'+y+'" x2="270" y2="'+y+'" stroke="'+br.col+'" stroke-width="2.6"'+dash+'/>'
+      +'<rect x="132" y="'+(y-13)+'" width="96" height="26" rx="13" fill="'+br.col+'"/>'
+      +'<text x="180" y="'+(y+4)+'" text-anchor="middle" font-size="11" font-weight="900" fill="#fff">'+lb.slice(0,2)+'・'+br.type+'</text>'
+      +'<rect class="viz-ring" x="270" y="'+(y-18)+'" width="76" height="36" rx="10" fill="#fdf1e6" stroke="#c76824" stroke-width="1.6"/>'
+      +'<text x="308" y="'+(y+5)+'" text-anchor="middle" font-size="15" font-weight="900" fill="#a85216">'+txtB+'</text>'
+      +'</g>';
+  }).join("");
+  return '<div class="viz-zone" id="viz-hp" data-no-term="1">'
+    +'<div class="viz-head"><span class="viz-badge">💞 互動視覺圖</span>'
+    +'<h3 class="viz-title">雙人五行互補雷達＆四柱合沖牽線圖</h3>'
+    +'<span class="viz-sub">'+esc(dispA)+' × '+esc(dispB)+'（'+esc(rel)+'・參考分 '+(r.scoreRef||75)+'）</span></div>'
+    +'<div class="viz-grid">'
+      +'<div class="viz-card">'
+        +'<div class="viz-card-hd"><h4>🫧 雙方五行能量重疊圖</h4><span class="viz-hint">點五行看誰補誰</span></div>'
+        +'<div class="viz-legend"><span><i class="viz-dot" style="background:#1e4b40"></i>'+esc(dispA)+'</span><span><i class="viz-dot" style="background:#d96b27"></i>'+esc(dispB)+'</span></div>'
+        +'<div class="viz-svg-box"><svg viewBox="0 0 340 295" role="img" aria-label="雙人五行重疊雷達圖">'
+          +rings
+          +'<polygon points="'+ptsA+'" fill="rgba(30,75,64,.22)" stroke="#1e4b40" stroke-width="2.4"/>'
+          +'<polygon points="'+ptsB+'" fill="rgba(217,107,39,.20)" stroke="#d96b27" stroke-width="2.4" stroke-dasharray="5 3"/>'
+          +nodes
+        +'</svg></div>'
+        +'<div class="viz-detail" id="viz-hp-wx-out">👆 點任一五行圓球，比較兩人能量強弱與是否互補喜用神。</div>'
+      +'</div>'
+      +'<div class="viz-card">'
+        +'<div class="viz-card-hd"><h4>🔗 四柱地支合沖牽線圖</h4><span class="viz-hint">點任一柱看互動化學反應</span></div>'
+        +'<div class="viz-legend"><span><i class="viz-dot" style="background:#1e7a4c"></i>六合/三合</span><span><i class="viz-dot" style="background:#c7771a"></i>刑/害</span><span><i class="viz-dot" style="background:#c9352b"></i>相沖</span></div>'
+        +'<div class="viz-svg-box"><svg viewBox="0 0 360 278" role="img" aria-label="四柱牽線圖">'
+          +'<text x="52" y="18" text-anchor="middle" font-size="11.5" font-weight="900" fill="#1e4b40">'+esc(dispA)+'</text>'
+          +'<text x="308" y="18" text-anchor="middle" font-size="11.5" font-weight="900" fill="#a85216">'+esc(dispB)+'</text>'
+          +rowsSvg
+        +'</svg></div>'
+        +'<div class="viz-detail" id="viz-hp-p-out">👆 點上方 <b>年／月／日／時柱</b>，查看兩人該層面的相處互動解析。</div>'
+      +'</div>'
+    +'</div>'
+  +'</div>';
+}
+function vizWireHepan(ba,bb,r,rel,dispA,dispB){
+  var root=$("viz-hp");if(!root)return;
+  var wxOut=$("viz-hp-wx-out"),pOut=$("viz-hp-p-out");
+  function pickWx(w){
+    root.querySelectorAll("[data-vhp-wx]").forEach(function(n){n.classList.toggle("active",n.getAttribute("data-vhp-wx")===w);});
+    var pA=Math.round((ba.score[w]||0)/(ba.total||1)*100);
+    var pB=Math.round((bb.score[w]||0)/(bb.total||1)*100);
+    var aNeed=ba.xiWx&&ba.xiWx.indexOf(w)>=0,bNeed=bb.xiWx&&bb.xiWx.indexOf(w)>=0;
+    var comp=(aNeed&&pB>=22)?(dispB+"的「"+w+"」能量剛好補到"+dispA+"的喜用神，相處有互補加分！")
+      :((bNeed&&pA>=22)?(dispA+"的「"+w+"」能量剛好補到"+dispB+"的喜用神，互相旺到！")
+        :(Math.abs(pA-pB)<=8?"兩人在「"+w+"」行能量相近，想法頻率容易對上！":"一人強一人弱，剛好一個帶頭、一個補強。"));
+    if(wxOut)wxOut.innerHTML='<b>【'+w+'行對照】'+esc(dispA)+' '+pA+'% vs '+esc(dispB)+' '+pB+'%</b><br>'+esc(comp);
+  }
+  root.querySelectorAll("[data-vhp-wx]").forEach(function(n){n.addEventListener("click",function(){pickWx(n.getAttribute("data-vhp-wx"));});});
+  pickWx(ba.dayWx);
+  var pLabels=["年柱（家庭背景與價值觀）","月柱（處事節奏與性格）","日柱（最貼身的日常相處）","時柱（長期默契與晚年）"];
+  var pA=[ba.yearP,ba.monthP,ba.dayP,ba.hourP],pB=[bb.yearP,bb.monthP,bb.dayP,bb.hourP];
+  function pickP(i){
+    root.querySelectorAll("[data-vhp-p]").forEach(function(n){n.classList.toggle("active",Number(n.getAttribute("data-vhp-p"))===i);});
+    var pa=pA[i],pb=pB[i];
+    if(!pa||!pb){if(pOut)pOut.innerHTML='<b>'+pLabels[i]+'：</b>有一方未填出生時辰，此柱略過不計。';return;}
+    var br=vizBranchRel(pa.z,pb.z);
+    if(pOut)pOut.innerHTML='<b>'+pLabels[i]+'：'+GAN[pa.g]+ZHI[pa.z]+' × '+GAN[pb.g]+ZHI[pb.z]+'（'+br.type+'）</b><br>'+br.note+'。';
+  }
+  root.querySelectorAll("[data-vhp-p]").forEach(function(n){n.addEventListener("click",function(){pickP(Number(n.getAttribute("data-vhp-p")));});});
+  pickP(2);
+}
+
+/* 3. 紫微斗數互動視覺圖：十二宮環形星盤＋三方四正動態連線 */
+function vizZiweiHTML(z){
+  var cx=180,cy=172,R=126;
+  var byZhi={};z.palaces.forEach(function(p){byZhi[p.zhi]=p;});
+  var nodes="";
+  for(var zhi=0;zhi<12;zhi++){
+    var p=byZhi[zhi];if(!p)continue;
+    var deg=zhi*30;
+    var pt=vizPolar(cx,cy,R,deg);
+    var mains=p.stars.filter(function(s){return s.kind==="main";});
+    var hasLu=p.stars.some(function(s){return z.sihuaMap&&z.sihuaMap[s.name]==="祿";});
+    var hasJi=p.stars.some(function(s){return z.sihuaMap&&z.sihuaMap[s.name]==="忌";});
+    var fill=p.isMing?"#1e4b40":(p.isShen?"#f6e7c8":(mains.length?"#fff":"#f3eee4"));
+    var stroke=p.isMing?"#a86c34":(hasJi?"#c9352b":(hasLu?"#1e7a4c":"#b5a387"));
+    var txtCol=p.isMing?"#fff":"#2c2620";
+    var shortName=p.name.replace("宮","");
+    var mainShort=mains.length?mains.map(function(s){return s.name.slice(0,2);}).join("·"):"空宮";
+    nodes+='<g class="viz-node'+(p.isMing?" active":"")+'" data-vzw-zhi="'+zhi+'" tabindex="0" role="button">'
+      +'<circle class="viz-ring" cx="'+pt.x+'" cy="'+pt.y+'" r="27" fill="'+fill+'" stroke="'+stroke+'" stroke-width="'+(p.isMing?3:2)+'"/>'
+      +'<text x="'+pt.x+'" y="'+(pt.y-4)+'" text-anchor="middle" font-size="11.5" font-weight="900" fill="'+txtCol+'">'+esc(shortName)+(p.isMing?"★":(p.isShen?"◎":""))+'</text>'
+      +'<text x="'+pt.x+'" y="'+(pt.y+10)+'" text-anchor="middle" font-size="8.6" font-weight="700" fill="'+(p.isMing?"#e9f5ee":"#6c6356")+'">'+esc(mainShort.slice(0,7))+'</text>'
+      +(hasLu?'<circle cx="'+(pt.x+19)+'" cy="'+(pt.y-19)+'" r="7.5" fill="#1e7a4c"/><text x="'+(pt.x+19)+'" y="'+(pt.y-16)+'" text-anchor="middle" font-size="8.5" font-weight="900" fill="#fff">祿</text>':'')
+      +(hasJi?'<circle cx="'+(pt.x-19)+'" cy="'+(pt.y-19)+'" r="7.5" fill="#c9352b"/><text x="'+(pt.x-19)+'" y="'+(pt.y-16)+'" text-anchor="middle" font-size="8.5" font-weight="900" fill="#fff">忌</text>':'')
+      +'</g>';
+  }
+  return '<div class="viz-zone" id="viz-zw" data-no-term="1">'
+    +'<div class="viz-head"><span class="viz-badge">🌌 互動視覺圖</span>'
+    +'<h3 class="viz-title">紫微十二宮環形星盤＆三方四正動態連線圖</h3>'
+    +'<span class="viz-sub">點擊任一宮位，自動畫出三方四正金色三角＋對宮連線</span></div>'
+    +'<div class="viz-grid one">'
+      +'<div class="viz-card">'
+        +'<div class="viz-legend"><span><i class="viz-dot" style="background:#1e4b40"></i>命宮★</span><span><i class="viz-dot" style="background:#f6e7c8;border:1px solid #a86c34"></i>身宮◎</span><span><i class="viz-dot" style="background:#1e7a4c"></i>生年化祿</span><span><i class="viz-dot" style="background:#c9352b"></i>生年化忌</span><span><i class="viz-dot" style="background:#c89233"></i>金色線＝三方四正</span></div>'
+        +'<div class="viz-svg-box"><svg viewBox="0 0 360 344" style="max-width:410px" role="img" aria-label="紫微十二宮三方四正互動星盤">'
+          +'<circle cx="'+cx+'" cy="'+cy+'" r="'+R+'" fill="none" stroke="#e4dac8" stroke-width="1.5" stroke-dasharray="4 4"/>'
+          +'<g id="viz-zw-tri"></g>'
+          +'<circle cx="'+cx+'" cy="'+cy+'" r="44" fill="#fffdf8" stroke="#cbb692" stroke-width="1.6"/>'
+          +'<text x="'+cx+'" y="'+(cy-6)+'" text-anchor="middle" font-size="12" font-weight="900" fill="#1e4b40">'+esc(z.bureau||"紫微星盤")+'</text>'
+          +'<text x="'+cx+'" y="'+(cy+12)+'" text-anchor="middle" font-size="10" font-weight="700" fill="#6c6356">命主'+esc(z.mingzhu||"")+'・身主'+esc(z.shenzhu||"")+'</text>'
+          +nodes
+        +'</svg></div>'
+        +'<div class="viz-detail" id="viz-zw-out">👆 點上方 <b>任一宮位圓球</b>，即時標出「三方四正」連動宮位與星曜組合！</div>'
+      +'</div>'
+    +'</div>'
+  +'</div>';
+}
+function vizWireZiwei(z){
+  var root=$("viz-zw");if(!root)return;
+  var cx=180,cy=172,R=126;
+  var byZhi={};z.palaces.forEach(function(p){byZhi[p.zhi]=p;});
+  var triG=$("viz-zw-tri"),out=$("viz-zw-out");
+  function pickZhi(zhi){
+    var p=byZhi[zhi];if(!p)return;
+    var opp=(zhi+6)%12,t1=(zhi+4)%12,t2=(zhi+8)%12;
+    root.querySelectorAll("[data-vzw-zhi]").forEach(function(n){
+      var k=Number(n.getAttribute("data-vzw-zhi"));
+      n.classList.toggle("active",k===zhi);
+      n.style.opacity=(k===zhi||k===opp||k===t1||k===t2)?"1":"0.46";
+    });
+    var p0=vizPolar(cx,cy,R,zhi*30),pOpp=vizPolar(cx,cy,R,opp*30),p1=vizPolar(cx,cy,R,t1*30),p2=vizPolar(cx,cy,R,t2*30);
+    if(triG){
+      triG.innerHTML='<polygon points="'+p0.x+','+p0.y+' '+p1.x+','+p1.y+' '+p2.x+','+p2.y+'" fill="rgba(200,146,51,.14)" stroke="#c89233" stroke-width="2.4"/>'
+        +'<line x1="'+p0.x+'" y1="'+p0.y+'" x2="'+pOpp.x+'" y2="'+pOpp.y+'" stroke="#1e4b40" stroke-width="2" stroke-dasharray="5 4"/>';
+    }
+    var ms=p.stars.filter(function(s){return s.kind==="main";}).map(function(s){
+      var sh=z.sihuaMap&&z.sihuaMap[s.name]?("化"+z.sihuaMap[s.name]):"";
+      return s.name+(sh?"("+sh+")":"");
+    });
+    var pOppObj=byZhi[opp],p1Obj=byZhi[t1],p2Obj=byZhi[t2];
+    var oppMs=pOppObj?pOppObj.stars.filter(function(s){return s.kind==="main";}).map(function(s){return s.name;}):[];
+    if(out){
+      out.innerHTML='<b>【'+esc(p.name)+'】（'+GAN[p.gan]+ZHI[p.zhi]+'・大限 '+(p.ageFrom||"")+'–'+(p.ageTo||"")+'歲）</b>：'
+        +(ms.length?('主星 <b>'+esc(ms.join("、"))+'</b>'):('空宮（借對宮 '+esc(pOppObj?pOppObj.name:"")+'：'+esc(oppMs.join("、")||"輔星")+'）'))
+        +'<br>🔺 <b>三方四正連動</b>：對宮「'+esc(pOppObj?pOppObj.name:"")+'」＋三合「'+esc(p1Obj?p1Obj.name:"")+'」「'+esc(p2Obj?p2Obj.name:"")+'」 '
+        +'<button type="button" class="viz-pill" id="viz-zw-jump" style="margin-left:6px">👀 開啟傳統十二宮格細看</button>';
+      var jb=$("viz-zw-jump");
+      if(jb)jb.addEventListener("click",function(){
+        var gridDet=document.querySelector('#out-zw details[data-zw-part="grid"]');
+        if(gridDet)gridDet.open=true;
+        if(typeof zwShowPalace==="function")zwShowPalace(z,zhi);
+        var det=$("zw-detail");if(det)det.scrollIntoView({behavior:"smooth",block:"center"});
+      });
+    }
+  }
+  root.querySelectorAll("[data-vzw-zhi]").forEach(function(n){
+    n.addEventListener("click",function(){pickZhi(Number(n.getAttribute("data-vzw-zhi")));});
+  });
+  pickZhi(z.mingZhi||0);
+}
+
+/* 4. 星座論述互動視覺圖：黃道十二宮本命圓輪＋四象三模式互動圖 */
+function vizXingzuoHTML(x){
+  var elCol={"火":"#d95d39","土":"#9a7446","風":"#3a86a8","水":"#6d597a"};
+  var cx=175,cy=165,rOut=134,rIn=86;
+  var slices=XZ_SIGNS.map(function(sg,i){
+    var a1=i*30,a2=(i+1)*30,am=a1+15;
+    var p1=vizPolar(cx,cy,rOut,a1),p2=vizPolar(cx,cy,rOut,a2);
+    var q2=vizPolar(cx,cy,rIn,a2),q1=vizPolar(cx,cy,rIn,a1);
+    var tm=vizPolar(cx,cy,(rOut+rIn)/2,am);
+    var hasSun=(x.sun&&x.sun.idx===i),hasMoon=(x.moon&&x.moon.idx===i),hasAsc=(x.asc&&x.asc.idx===i);
+    var active=(hasSun||hasMoon||hasAsc);
+    var d="M "+p1.x+" "+p1.y+" A "+rOut+" "+rOut+" 0 0 1 "+p2.x+" "+p2.y+" L "+q2.x+" "+q2.y+" A "+rIn+" "+rIn+" 0 0 0 "+q1.x+" "+q1.y+" Z";
+    return '<g class="viz-node'+(hasSun?" active":"")+'" data-vxz-idx="'+i+'" tabindex="0" role="button">'
+      +'<path class="viz-ring" d="'+d+'" fill="'+(active?elCol[sg.el]:"#f7f2e7")+'" fill-opacity="'+(active?"0.26":"1")+'" stroke="#d9ccb5" stroke-width="1.2"/>'
+      +'<text x="'+tm.x+'" y="'+(tm.y+5)+'" text-anchor="middle" font-size="14" font-weight="900" fill="'+elCol[sg.el]+'">'+sg.sym+'</text>'
+      +'</g>';
+  }).join("");
+  var planets=[];
+  if(x.sun)planets.push({role:"☀ 太陽",idx:x.sun.idx,deg:x.sun.idx*30+(x.sun.deg||15),col:"#d95d39",r:66});
+  if(x.moon)planets.push({role:"☽ 月亮",idx:x.moon.idx,deg:x.moon.idx*30+(x.moon.deg||15),col:"#4a6fa5",r:52});
+  if(x.asc)planets.push({role:"↑ 上升",idx:x.asc.idx,deg:x.asc.idx*30+(x.asc.deg||15),col:"#1e7a4c",r:38});
+  var aspectLines="";
+  for(var i=0;i<planets.length;i++){
+    for(var j=i+1;j<planets.length;j++){
+      var p1=vizPolar(cx,cy,planets[i].r,planets[i].deg),p2=vizPolar(cx,cy,planets[j].r,planets[j].deg);
+      aspectLines+='<line x1="'+p1.x+'" y1="'+p1.y+'" x2="'+p2.x+'" y2="'+p2.y+'" stroke="#a86c34" stroke-width="1.8" stroke-dasharray="4 3"/>';
+    }
+  }
+  var planetDots=planets.map(function(pl){
+    var pt=vizPolar(cx,cy,pl.r,pl.deg);
+    return '<g class="viz-node" data-vxz-idx="'+pl.idx+'" tabindex="0" role="button">'
+      +'<circle cx="'+pt.x+'" cy="'+pt.y+'" r="11" fill="'+pl.col+'" stroke="#fff" stroke-width="2"/>'
+      +'<text x="'+pt.x+'" y="'+(pt.y+4)+'" text-anchor="middle" font-size="11" font-weight="900" fill="#fff">'+pl.role.slice(0,1)+'</text></g>';
+  }).join("");
+  var els=["火","土","風","水"];
+  var elTot=x.countedN||1;
+  var elCards=els.map(function(e){
+    var v=(x.elCount&&x.elCount[e])||0,pct=Math.round(v/elTot*100);
+    return '<div class="viz-bar-row" data-vxz-el="'+e+'">'
+      +'<span class="viz-bar-name" style="color:'+elCol[e]+'">● '+e+'象元素</span>'
+      +'<div class="viz-bar-track"><div class="viz-bar-fill" style="width:'+Math.max(8,pct)+'%;background:'+elCol[e]+'"></div></div>'
+      +'<span class="viz-bar-val">'+v+' / '+elTot+'</span></div>';
+  }).join("");
+  return '<div class="viz-zone" id="viz-xz" data-no-term="1">'
+    +'<div class="viz-head"><span class="viz-badge">✨ 互動視覺圖</span>'
+    +'<h3 class="viz-title">黃道十二宮本命星盤圓輪＆四象能量互動圖</h3>'
+    +'<span class="viz-sub">點擊圓輪上任一星座或行星標記（☀ ☽ ↑），立即檢視特質</span></div>'
+    +'<div class="viz-grid">'
+      +'<div class="viz-card">'
+        +'<div class="viz-card-hd"><h4>🪐 黃道十二宮本命圓輪</h4><span class="viz-hint">點星座或 ☀☽↑ 互動</span></div>'
+        +'<div class="viz-svg-box"><svg viewBox="0 0 350 330" role="img" aria-label="黃道十二宮星盤">'
+          +slices
+          +'<circle cx="'+cx+'" cy="'+cy+'" r="'+rIn+'" fill="#fffdf8" stroke="#d5c4a7" stroke-width="1.5"/>'
+          +aspectLines+planetDots
+        +'</svg></div>'
+        +'<div class="viz-detail" id="viz-xz-out">👆 點黃道十二宮任一星座符號或 ☀☽↑ 行星點，看星座特質與你的落點關係。</div>'
+      +'</div>'
+      +'<div class="viz-card">'
+        +'<div class="viz-card-hd"><h4>🔥 四象元素互動能量條</h4><span class="viz-hint">點任一元素看能量解讀</span></div>'
+        +'<div class="viz-bars">'+elCards+'</div>'
+        +'<div class="viz-detail" id="viz-xz-el-out" style="margin-top:8px">👆 點上面 <b>火／土／風／水</b> 能量條，查看你的元素偏向與日常平衡建議。</div>'
+      +'</div>'
+    +'</div>'
+  +'</div>';
+}
+function vizWireXingzuo(x){
+  var root=$("viz-xz");if(!root)return;
+  var out=$("viz-xz-out"),elOut=$("viz-xz-el-out");
+  function pickSign(idx){
+    var sg=XZ_SIGNS[idx];if(!sg)return;
+    root.querySelectorAll("[data-vxz-idx]").forEach(function(n){n.classList.toggle("active",Number(n.getAttribute("data-vxz-idx"))===idx);});
+    var hits=[];
+    if(x.sun&&x.sun.idx===idx)hits.push("☀ 你的太陽星座");
+    if(x.moon&&x.moon.idx===idx)hits.push("☽ 你的月亮星座");
+    if(x.asc&&x.asc.idx===idx)hits.push("↑ 你的上升星座");
+    if(out)out.innerHTML='<b>'+sg.sym+' '+sg.name+'（'+sg.el+'象・'+sg.mode+'宮｜'+sg.dateRange+'）</b>'
+      +(hits.length?' <span style="color:#b82428;font-weight:900">【'+hits.join("＋")+'】</span>':'')
+      +'<br>關鍵詞：<b>'+esc(sg.kw)+'</b>｜守護星：'+esc(sg.ruler)+'｜幸運色：'+esc(sg.color);
+  }
+  root.querySelectorAll("[data-vxz-idx]").forEach(function(n){n.addEventListener("click",function(){pickSign(Number(n.getAttribute("data-vxz-idx")));});});
+  if(x.sun)pickSign(x.sun.idx);
+  var elDesc={
+    "火":"火象代表熱情、直覺與行動衝勁；偏旺時敢衝敢闖，偏少時多曬太陽、運動或先動手做第一步就能點燃動力。",
+    "土":"土象代表務實、穩定與累積能力；偏旺時可靠耐操，偏少時靠清單、固定作息與小額定期累積最能補穩。",
+    "風":"風象代表思考、溝通與靈活變通；偏旺時點子多又健談，偏少時多與不同領域的人聊天交流能打開視野。",
+    "水":"水象代表同理、直覺與情感深度；偏旺時感受細膩療癒，偏少時記得多傾聽自己與身邊人的真實情緒需求。"
+  };
+  function pickEl(e){
+    root.querySelectorAll("[data-vxz-el]").forEach(function(r){r.classList.toggle("on",r.getAttribute("data-vxz-el")===e);});
+    var v=(x.elCount&&x.elCount[e])||0;
+    if(elOut)elOut.innerHTML='<b>【'+e+'象元素】目前佔 '+v+' / '+(x.countedN||1)+' 顆主星</b><br>'+elDesc[e];
+  }
+  root.querySelectorAll("[data-vxz-el]").forEach(function(r){r.addEventListener("click",function(){pickEl(r.getAttribute("data-vxz-el"));});});
+  if(x.sun)pickEl(XZ_SIGNS[x.sun.idx].el);
+}
+
+/* 5. 姓名分析互動視覺圖：五格五行生剋星圖＋逐字能量互動條 */
+function vizNameHTML(results,ctx){
+  var first=results&&results[0];
+  if(!first||!first.grids||first.grids.length<5)return "";
+  var g=first.grids; // 0天 1人 2地 3外 4總
+  var coords=[{x:180,y:44},{x:180,y:134},{x:180,y:224},{x:66,y:134},{x:294,y:134}];
+  var pairs=[[0,1,"天→人"],[1,2,"人→地"],[3,1,"外→人"],[4,1,"總→人"]];
+  var linesSvg=pairs.map(function(pr){
+    var a=g[pr[0]],b=g[pr[1]],p1=coords[pr[0]],p2=coords[pr[1]];
+    var col="#2c6fa8",dash="",relTxt="比和";
+    if(VIZ_WX_GEN[a.wx]===b.wx||VIZ_WX_GEN[b.wx]===a.wx){col="#1e7a4c";relTxt="相生";}
+    else if(VIZ_WX_KE[a.wx]===b.wx||VIZ_WX_KE[b.wx]===a.wx){col="#c9352b";dash=' stroke-dasharray="5 3"';relTxt="相剋";}
+    var mx=(p1.x+p2.x)/2,my=(p1.y+p2.y)/2;
+    return '<line x1="'+p1.x+'" y1="'+p1.y+'" x2="'+p2.x+'" y2="'+p2.y+'" stroke="'+col+'" stroke-width="2.6"'+dash+'/>'
+      +'<rect x="'+(mx-18)+'" y="'+(my-9)+'" width="36" height="17" rx="8" fill="'+col+'"/>'
+      +'<text x="'+mx+'" y="'+(my+3)+'" text-anchor="middle" font-size="9.5" font-weight="900" fill="#fff">'+relTxt+'</text>';
+  }).join("");
+  var nodesSvg=g.map(function(item,idx){
+    var pt=coords[idx],col=WX_COLOR[item.wx]||"#a86c34";
+    var isJi=item.luck&&item.luck.label&&item.luck.label.indexOf("吉")>=0;
+    var badgeCol=isJi?"#1e7a4c":"#b84c24";
+    return '<g class="viz-node'+(idx===1?" active":"")+'" data-vnm-g="'+idx+'" tabindex="0" role="button">'
+      +'<circle class="viz-ring" cx="'+pt.x+'" cy="'+pt.y+'" r="'+(idx===1?32:27)+'" fill="'+VIZ_WX_BG[item.wx]+'" stroke="'+col+'" stroke-width="'+(idx===1?3.2:2.2)+'"/>'
+      +'<text x="'+pt.x+'" y="'+(pt.y-6)+'" text-anchor="middle" font-size="11.5" font-weight="900" fill="#2c2620">'+esc(item.name)+'</text>'
+      +'<text x="'+pt.x+'" y="'+(pt.y+10)+'" text-anchor="middle" font-size="12" font-weight="900" fill="'+col+'">'+item.value+'・'+esc(item.wx)+'</text>'
+      +(item.luck?'<rect x="'+(pt.x-19)+'" y="'+(pt.y+16)+'" width="38" height="14" rx="7" fill="'+badgeCol+'"/><text x="'+pt.x+'" y="'+(pt.y+26)+'" text-anchor="middle" font-size="8.5" font-weight="900" fill="#fff">'+esc(item.luck.label.slice(0,3))+'</text>':'')
+      +'</g>';
+  }).join("");
+  var charBars=first.infos.map(function(inf,idx){
+    var wx=inf.wx||"土",col=WX_COLOR[wx]||"#a86c34",st=inf.strokes||0;
+    return '<div class="viz-bar-row" data-vnm-c="'+idx+'">'
+      +'<span class="viz-bar-name" style="color:'+col+'">「'+esc(inf.ch)+'」'+esc(wx)+'行</span>'
+      +'<div class="viz-bar-track"><div class="viz-bar-fill" style="width:'+Math.min(100,Math.max(15,st*4))+'%;background:'+col+'"></div></div>'
+      +'<span class="viz-bar-val">'+st+' 畫</span></div>';
+  }).join("");
+  return '<div class="card viz-zone" id="viz-nm" data-no-term="1">'
+    +'<div class="viz-head"><span class="viz-badge">✍️ 互動視覺圖</span>'
+    +'<h3 class="viz-title">五格五行生剋星圖＆逐字能量互動圖</h3>'
+    +'<span class="viz-sub">'+esc(first.entry.surname+first.entry.given)+'・點任一格或漢字看生剋與吉凶</span></div>'
+    +'<div class="viz-grid">'
+      +'<div class="viz-card">'
+        +'<div class="viz-card-hd"><h4>⭐ 五格核心生剋星圖</h4><span class="viz-hint">綠＝相生・藍＝比和・紅＝相剋</span></div>'
+        +'<div class="viz-svg-box"><svg viewBox="0 0 360 272" role="img" aria-label="姓名五格生剋星圖">'
+          +linesSvg+nodesSvg
+        +'</svg></div>'
+        +'<div class="viz-detail" id="viz-nm-g-out">👆 點上方 <b>天格・人格・地格・外格・總格</b> 圓球，查看該格靈數吉凶與對人格的生剋關係。</div>'
+      +'</div>'
+      +'<div class="viz-card">'
+        +'<div class="viz-card-hd"><h4>🔤 逐字康熙筆畫與五行能量</h4><span class="viz-hint">點任一字對照喜用神</span></div>'
+        +'<div class="viz-bars">'+charBars+'</div>'
+        +'<div class="viz-detail" id="viz-nm-c-out" style="margin-top:8px">👆 點上面任一個字，檢視它的五行屬性與是否補到你的喜用五行。</div>'
+      +'</div>'
+    +'</div>'
+  +'</div>';
+}
+function vizWireName(results,ctx){
+  var root=$("viz-nm"),first=results&&results[0];if(!root||!first||!first.grids)return;
+  var g=first.grids,gOut=$("viz-nm-g-out"),cOut=$("viz-nm-c-out");
+  var gRole=["家族根基與早年環境（僅列出不計分）","主運核心：代表自我性格與一生主軸","前運根基：代表早年、家庭與內在情感","副運人際：代表社交人緣與外部貴人","後運總結：代表中晚年整體福澤與收成"];
+  function pickG(idx){
+    var item=g[idx];if(!item)return;
+    root.querySelectorAll("[data-vnm-g]").forEach(function(n){n.classList.toggle("active",Number(n.getAttribute("data-vnm-g"))===idx);});
+    var relTxt=idx===1?"本格即為主運核心":getElementRelation(item.wx,g[1].wx,item.name,"人格");
+    if(gOut)gOut.innerHTML='<b>【'+esc(item.name)+'】'+item.value+' 數（'+esc(item.wx)+'行'+(item.luck?'・'+esc(item.luck.label):'')+'）</b><br>'
+      +gRole[idx]+'。<br>與人格關係：<b>'+esc(relTxt)+'</b>。';
+  }
+  root.querySelectorAll("[data-vnm-g]").forEach(function(n){n.addEventListener("click",function(){pickG(Number(n.getAttribute("data-vnm-g")));});});
+  pickG(1);
+  var xiList=(ctx&&ctx.eff&&ctx.eff.xiWx)||[];
+  function pickC(idx){
+    var inf=first.infos[idx];if(!inf)return;
+    root.querySelectorAll("[data-vnm-c]").forEach(function(r){r.classList.toggle("on",Number(r.getAttribute("data-vnm-c"))===idx);});
+    var hit=xiList.length?(xiList.indexOf(inf.wx)>=0?"✨ 剛好補到喜用五行「"+inf.wx+"」！":"未直接落在喜用（"+xiList.join("、")+"），可看字義與生肖搭配。"):"未設喜用五行，可看本身五行平衡。";
+    if(cOut)cOut.innerHTML='<b>「'+esc(inf.ch)+'」</b>（'+(inf.isSurname?"姓氏":"名字")+'｜康熙 '+(inf.strokes||"?")+' 畫｜'+esc(inf.wx||"未知")+'行）<br>'+esc(hit);
+  }
+  root.querySelectorAll("[data-vnm-c]").forEach(function(r){r.addEventListener("click",function(){pickC(Number(r.getAttribute("data-vnm-c")));});});
+  if(first.infos.length)pickC(first.infos.length-1);
+}
+
+/* 6. 隊友鑑定互動視覺圖：人際契合度星系雷達圖＋互動排行比較條 */
+function vizMpHTML(ownerRes,ranked,mode,L){
+  if(!ranked||!ranked.length)return "";
+  var cx=180,cy=165;
+  var ownerName=ownerRes&&ownerRes.entry?(ownerRes.entry.surname+ownerRes.entry.given):L.self;
+  var dots=ranked.map(function(r,idx){
+    var rDist=r.score>=82?62:(r.score>=70?98:132);
+    var deg=(idx*(360/ranked.length))%360;
+    var pt=vizPolar(cx,cy,rDist,deg);
+    var col=r.score>=82?"#1e7a4c":(r.score>=70?"#c57b24":"#b83b3b");
+    var shortNm=r.name.length>4?r.name.slice(0,4):r.name;
+    return '<g class="viz-node'+(idx===0?" active":"")+'" data-vmp-i="'+idx+'" tabindex="0" role="button">'
+      +'<line x1="'+cx+'" y1="'+cy+'" x2="'+pt.x+'" y2="'+pt.y+'" stroke="'+col+'" stroke-width="1.6" stroke-opacity="0.45"/>'
+      +'<circle class="viz-ring" cx="'+pt.x+'" cy="'+pt.y+'" r="21" fill="'+col+'" stroke="#fff" stroke-width="2.2"/>'
+      +'<text x="'+pt.x+'" y="'+(pt.y-1)+'" text-anchor="middle" font-size="9.5" font-weight="900" fill="#fff">'+esc(shortNm)+'</text>'
+      +'<text x="'+pt.x+'" y="'+(pt.y+11)+'" text-anchor="middle" font-size="8.8" font-weight="800" fill="#fff9e8">'+r.score+'分</text>'
+      +'</g>';
+  }).join("");
+  var bars=ranked.map(function(r,idx){
+    var col=r.score>=82?"#1e7a4c":(r.score>=70?"#c57b24":"#b83b3b");
+    return '<div class="viz-bar-row'+(idx===0?" on":"")+'" data-vmp-i="'+idx+'">'
+      +'<span class="viz-bar-name">'+esc(r.name)+'</span>'
+      +'<div class="viz-bar-track"><div class="viz-bar-fill" style="width:'+Math.max(18,r.score)+'%;background:'+col+'"></div></div>'
+      +'<span class="viz-bar-val">'+r.score+'分</span></div>';
+  }).join("");
+  return '<div class="viz-zone" id="viz-mp" data-no-term="1">'
+    +'<div class="viz-head"><span class="viz-badge">🛰️ 互動視覺圖</span>'
+    +'<h3 class="viz-title">隊友契合度星系雷達圖＆分數視覺排行</h3>'
+    +'<span class="viz-sub">越靠近中心代表越神隊友・點擊任一點或長條看相處建議</span></div>'
+    +'<div class="viz-grid">'
+      +'<div class="viz-card">'
+        +'<div class="viz-card-hd"><h4>🪐 人際契合度同心星系圖</h4><span class="viz-hint">內圈神隊友・中圈舒適・外圈磨合</span></div>'
+        +'<div class="viz-svg-box"><svg viewBox="0 0 360 330" role="img" aria-label="隊友契合度星系圖">'
+          +'<circle cx="'+cx+'" cy="'+cy+'" r="136" fill="#fdf4f2" stroke="#e5c5be" stroke-dasharray="4 3"/>'
+          +'<circle cx="'+cx+'" cy="'+cy+'" r="102" fill="#fcf7eb" stroke="#e6d3a7" stroke-dasharray="4 3"/>'
+          +'<circle cx="'+cx+'" cy="'+cy+'" r="66" fill="#edf6ef" stroke="#b6d7bf"/>'
+          +dots
+          +'<circle cx="'+cx+'" cy="'+cy+'" r="25" fill="#1e4b40" stroke="#a86c34" stroke-width="2.5"/>'
+          +'<text x="'+cx+'" y="'+(cy+4)+'" text-anchor="middle" font-size="11" font-weight="900" fill="#fff">'+esc(ownerName.slice(0,4))+'</text>'
+        +'</svg></div>'
+      +'</div>'
+      +'<div class="viz-card">'
+        +'<div class="viz-card-hd"><h4>📊 契合度總分視覺比較（雙向連動）</h4><span class="viz-hint">點名字高亮星系位置</span></div>'
+        +'<div class="viz-bars" style="max-height:220px;overflow:auto">'+bars+'</div>'
+        +'<div class="viz-detail" id="viz-mp-out" style="margin-top:8px">👆 點星系圓球或右側長條，立即查看該對象的契合度與相處重點。</div>'
+      +'</div>'
+    +'</div>'
+  +'</div>';
+}
+function vizWireMp(ownerRes,ranked,mode,L){
+  var root=$("viz-mp");if(!root||!ranked||!ranked.length)return;
+  var out=$("viz-mp-out");
+  function pick(idx){
+    var r=ranked[idx];if(!r)return;
+    root.querySelectorAll("[data-vmp-i]").forEach(function(el){
+      var hit=Number(el.getAttribute("data-vmp-i"))===idx;
+      el.classList.toggle("active",hit);
+      el.classList.toggle("on",hit);
+    });
+    var tier=r.score>=82?"💚 內圈神隊友（82分以上）":(r.score>=70?"💛 中圈舒適組（70–81分）":"🧡 外圈磨合提醒組（70分以下）");
+    if(out)out.innerHTML='<b>【'+esc(r.name)+'】'+r.score+' 分・'+esc(r.badge)+'（'+tier+'）</b><br>'
+      +esc(r.verdict)+(r.zodNote?'｜'+esc(r.zodNote):'');
+  }
+  root.querySelectorAll("[data-vmp-i]").forEach(function(el){
+    el.addEventListener("click",function(){pick(Number(el.getAttribute("data-vmp-i")));});
+  });
+  pick(0);
+}
+
 if(typeof document!=="undefined"&&document.getElementById("form-bz")){init();playInitPrebars();}
 </script>
 <script>
@@ -16917,6 +17581,6 @@ if(typeof document!=="undefined"&&document.getElementById("form-bz")){init();pla
   });
 })();
 </script>
-<!-- standalone152 -->
+<!-- standalone153 -->
 </body>
 </html>
