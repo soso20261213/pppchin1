@@ -1737,7 +1737,7 @@ html.gate-open #gate-lock-btn{display:block}
 <script>
 (function(){try{if(localStorage.getItem("xian-apps-gate-v1")==="9228d90da73a7e612b0a88642a52cfcabf49f406476a3cbd0bce8132e3232ad1"||localStorage.getItem("xian-apps-share-v1:xian-xian-suan-suan")==="acad7e1b30c2f328c137fc64b438e0cb763a4f1c68685fec1c98ee4fec3ea682")document.documentElement.classList.add("gate-open");}catch(e){}})();
 </script>
-<meta name="app-version" content="v30">
+<meta name="app-version" content="v31">
 <style id="xian-editorial-polish">
 body{
   background:#f4efe5;
@@ -1974,7 +1974,7 @@ if(!document.documentElement.classList.contains("gate-open"))input.focus();
 <div class="site-title">
 <h1><img class="site-brand-ic" src="icons/icon-192-v5.png" alt="嫻"><span class="green">嫻嫻</span><span class="red">算算</span></h1>
 <p class="sub">輸入生辰，馬上排盤。</p>
-<div class="ver-row"><span id="app-ver-pill" aria-label="版本">v30</span><button id="gate-lock-btn" type="button">鎖定</button></div>
+<div class="ver-row"><span id="app-ver-pill" aria-label="版本">v31</span><button id="gate-lock-btn" type="button">鎖定</button></div>
 </div>
 </header>
 <nav class="tabs" id="tabs">
@@ -1995,7 +1995,7 @@ if(!document.documentElement.classList.contains("gate-open"))input.focus();
 <div class="mobile-topbar">
 <span class="mobile-brand"><img class="site-brand-ic" src="icons/icon-192-v5.png" alt="嫻"><span class="green">嫻嫻</span><span class="red">算算</span></span>
 <span class="mobile-cur-tab" id="mobile-cur-tab">星座論述</span>
-<span class="mobile-ver">v30</span>
+<span class="mobile-ver">v31</span>
 </div>
 <span class="export-msg" id="export-bar-msg" role="status"></span>
 
@@ -8319,16 +8319,27 @@ return s.label+s.star+"落"+s.palace.name+(s.clash?"（沖"+s.clash.name+"）":"
 +"</div></details>";
 return html;
 }
+function zwFmtLunarDate(l){
+if(!l)return "";
+var mNames=["","正月","二月","三月","四月","五月","六月","七月","八月","九月","十月","冬月","臘月"];
+var dNames=["","初一","初二","初三","初四","初五","初六","初七","初八","初九","初十","十一","十二","十三","十四","十五","十六","十七","十八","十九","二十","廿一","廿二","廿三","廿四","廿五","廿六","廿七","廿八","廿九","三十"];
+var gz=liunian(l.y);
+return l.y+" "+GAN[gz.g]+ZHI[gz.z]+"年 "+(l.leap?"閏":"")+(mNames[l.m]||l.m+"月")+(dNames[l.d]||l.d+"日");
+}
 function zwYearCardHTML(z,year){
-var cur=currentLunarYear(),solarY=new Date().getFullYear(),isPreLunar=solarY>cur;
+var now=new Date(),todayL=solarToLunar(now.getFullYear(),now.getMonth()+1,now.getDate());
+var cur=currentLunarYear(),solarY=now.getFullYear(),isPreLunar=solarY>cur;
 var years=[cur-1,cur,cur+1,cur+2];
 var curGz=liunian(cur),solGz=liunian(solarY);
+var todayLunarTxt=zwFmtLunarDate(todayL);
+var cny=isPreLunar?lunarToSolar(solarY,1,1,false):null;
+var cnyTxt=cny?(cny.y+"/"+cny.m+"/"+cny.d):(solarY+" 年農曆正月初一");
 var preNote=isPreLunar
-  ?('<div class="zw-prelunar-note export-hide">🏮 目前已進入國曆 '+solarY+' 年，但尚未過農曆新年（紫微流年以農曆正月初一換年），預設顯示 <b>'+cur+' '+GAN[curGz.g]+ZHI[curGz.z]+'</b>；點下方「<b>'+solarY+' '+GAN[solGz.g]+ZHI[solGz.z]+' 搶先看✨</b>」即可先看新一年流年！</div>')
+  ?('<div class="zw-prelunar-note export-hide">🏮 今日國曆 '+solarY+'/'+(now.getMonth()+1)+'/'+now.getDate()+'（<b>農曆 '+todayLunarTxt+'</b>），要到國曆 <b>'+cnyTxt+' 農曆正月初一</b>才正式換 '+solarY+' '+GAN[solGz.g]+ZHI[solGz.z]+'流年；目前預設顯示 <b>'+cur+' '+GAN[curGz.g]+ZHI[curGz.z]+'</b>，點下方「<b>'+solarY+' '+GAN[solGz.g]+ZHI[solGz.z]+' 搶先看✨</b>」即可立即查看！</div>')
   :"";
 return '<section class="zw-year-card" aria-label="流年運勢"><div class="zw-year-head">'
 +'<p class="zw-year-title">流年運勢（當年重點）</p>'
-+'<span class="zw-year-sub export-hide">點年份切換，十二宮方格紅標跟著移動</span></div>'
++'<span class="zw-year-sub export-hide">'+(todayLunarTxt?('📅 今日農曆：'+todayLunarTxt+'｜'):'')+'點年份切換，十二宮方格紅標跟著移動</span></div>'
 +preNote
 +'<div class="zw-year-pills export-hide" role="group" aria-label="選擇流年年份">'
 +years.map(function(y){
@@ -17265,10 +17276,11 @@ function vizZiweiHTML(z){
       +(hasJi?'<circle cx="'+(pt.x-19)+'" cy="'+(pt.y-19)+'" r="7.5" fill="#c9352b"/><text x="'+(pt.x-19)+'" y="'+(pt.y-16)+'" text-anchor="middle" font-size="8.5" font-weight="900" fill="#fff">忌</text>':'')
       +'</g>';
   }
+  var birthLunarTxt=z.lunar?("農曆 "+z.lunar.y+"年"+(z.lunar.leap?"閏":"")+z.lunar.m+"月"+z.lunar.d+"日 "+ZHI[z.hourZhi]+"時｜"):"";
   return '<div class="viz-zone" id="viz-zw" data-no-term="1">'
     +'<div class="viz-head"><span class="viz-badge">🌌 互動視覺圖</span>'
     +'<h3 class="viz-title">紫微十二宮環形星盤＆三方四正動態連線圖</h3>'
-    +'<span class="viz-sub">點擊任一宮位，自動畫出三方四正金色三角＋對宮連線</span></div>'
+    +'<span class="viz-sub">'+esc(birthLunarTxt)+'點擊任一宮位，自動畫出三方四正金色三角＋對宮連線</span></div>'
     +'<div class="viz-grid one">'
       +'<div class="viz-card">'
         +'<div class="viz-legend"><span><i class="viz-dot" style="background:#1e4b40"></i>命宮★</span><span><i class="viz-dot" style="background:#f6e7c8;border:1px solid #a86c34"></i>身宮◎</span><span><i class="viz-dot" style="background:#1e7a4c"></i>生年化祿</span><span><i class="viz-dot" style="background:#c9352b"></i>生年化忌</span><span><i class="viz-dot" style="background:#c89233"></i>金色線＝三方四正</span></div>'
@@ -17651,6 +17663,6 @@ if(typeof document!=="undefined"&&document.getElementById("form-bz")){init();pla
   });
 })();
 </script>
-<!-- standalone155 -->
+<!-- standalone156 -->
 </body>
 </html>
