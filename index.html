@@ -1770,7 +1770,7 @@ html.gate-open #gate-lock-btn{display:block}
 <script>
 (function(){try{if(localStorage.getItem("xian-apps-gate-v1")==="9228d90da73a7e612b0a88642a52cfcabf49f406476a3cbd0bce8132e3232ad1"||localStorage.getItem("xian-apps-share-v1:xian-xian-suan-suan")==="acad7e1b30c2f328c137fc64b438e0cb763a4f1c68685fec1c98ee4fec3ea682")document.documentElement.classList.add("gate-open");}catch(e){}})();
 </script>
-<meta name="app-version" content="v35">
+<meta name="app-version" content="v36">
 <style id="xian-editorial-polish">
 body{
   background:#f4efe5;
@@ -2007,7 +2007,7 @@ if(!document.documentElement.classList.contains("gate-open"))input.focus();
 <div class="site-title">
 <h1><img class="site-brand-ic" src="icons/icon-192-v6.png" alt="丸"><span class="green">丸</span><span class="red">好命</span></h1>
 <p class="sub">輸入生辰，馬上排盤。</p>
-<div class="ver-row"><span id="app-ver-pill" aria-label="版本">v35</span><button id="gate-lock-btn" type="button">鎖定</button></div>
+<div class="ver-row"><span id="app-ver-pill" aria-label="版本">v36</span><button id="gate-lock-btn" type="button">鎖定</button></div>
 </div>
 </header>
 <nav class="tabs" id="tabs">
@@ -2028,7 +2028,7 @@ if(!document.documentElement.classList.contains("gate-open"))input.focus();
 <div class="mobile-topbar">
 <span class="mobile-brand"><img class="site-brand-ic" src="icons/icon-192-v6.png" alt="丸"><span class="green">丸</span><span class="red">好命</span></span>
 <span class="mobile-cur-tab" id="mobile-cur-tab">星座論述</span>
-<span class="mobile-ver">v35</span>
+<span class="mobile-ver">v36</span>
 </div>
 <span class="export-msg" id="export-bar-msg" role="status"></span>
 
@@ -5176,6 +5176,14 @@ document.addEventListener("click",function(e){
   var t=e.target.closest?e.target.closest("[data-term]"):null;
   if(!t)return;
   e.preventDefault();
+  var customTitle=t.getAttribute("data-custom-title");
+  var customBody=t.getAttribute("data-custom-body");
+  if(customTitle&&customBody){
+    openModalHTML('<div class="modal-box"><h3 class="modal-title">'+esc(customTitle)+'</h3>'
+      +'<p class="modal-text" data-no-term="1" style="white-space:pre-line">'+esc(customBody)+'</p>'
+      +'<button class="btn2 modal-close-btn" type="button" data-modal-close="1">關閉，回原文</button></div>',t,customTitle);
+    return;
+  }
   var name=t.getAttribute("data-term");
   var pair=t.getAttribute("data-xing-pair");
   var title=pair?pair+name:name;
@@ -9904,11 +9912,42 @@ if(r==="被生")return {key:"wosheng",label:"我生",cls:"rel-wosheng",tier:1};
 if(r==="相剋")return {key:"kewo",label:"剋我",cls:"rel-ke",tier:0};
 return {key:"woke",label:"我剋",cls:"rel-beike",tier:0};
 }
+/* 依名字實際五格生剋相，產生該格專屬的白話解釋（不顯示隊友鑑定全盤身份表） */
+function nmRelCustomInfo(g,ren,role){
+if(!g||!ren)return null;
+var rel=nmRenRel(g,ren),k=rel.key;
+var pairTxt=(k==="shengwo"||k==="kewo")
+  ?(g.name+g.value+"（"+g.wx+"）"+(k==="shengwo"?"生":"剋")+" 人格"+ren.value+"（"+ren.wx+"）")
+  :(k==="wosheng"||k==="woke")
+    ?("人格"+ren.value+"（"+ren.wx+"）"+(k==="wosheng"?"生":"剋")+" "+g.name+g.value+"（"+g.wx+"）")
+    :(g.name+g.value+"（"+g.wx+"）與 人格"+ren.value+"（"+ren.wx+"）同屬"+ren.wx+"比和");
+var wxFormula=(k==="shengwo")?(g.wx+"生"+ren.wx)
+  :(k==="kewo")?(g.wx+"剋"+ren.wx)
+  :(k==="wosheng")?(ren.wx+"生"+g.wx)
+  :(k==="woke")?(ren.wx+"剋"+g.wx)
+  :("同屬"+ren.wx);
+var gridRole=role||({"天格":"長輩與大環境","地格":"家庭、感情與大眾緣","外格":"人際與貴人助力","總格":"中晚年與整體結果"}[g.name]||"生活面向");
+var specific=(NM_RENREL_TEXT[g.name]&&NM_RENREL_TEXT[g.name][k])||"";
+var advice=(k==="kewo")
+  ?"調和建議：屬於「"+wxFormula+"（剋我）」，代表"+gridRole+"容易帶來外在壓力或節奏催促，遇到分歧先設好界線、穩住自己步調，不硬碰硬就不會內耗。"
+  :(k==="woke"
+    ?"調和建議：屬於「"+wxFormula+"（我剋）」，代表你在"+gridRole+"上主見與掌控感較強，容易變成單向操心或壓過對方；多留一點彈性與台階，關係會順很多。"
+    :(k==="wosheng"
+      ?"調和建議：屬於「"+wxFormula+"（我生）」，代表你在"+gridRole+"上習慣主動付出照顧，記得量力而為、留一份心力給自己。"
+      :(k==="shengwo"
+        ?"助力重點：屬於「"+wxFormula+"（生我）」，代表"+gridRole+"天然站在挺你的位置，善用這股順風助力最省力！"
+        :"助力重點：屬於「"+wxFormula+"（比和）」，代表"+gridRole+"與你的核心步調同頻，互動自然不費力。")));
+return {
+  title:g.name+g.value+" vs 人格"+ren.value+"｜"+rel.label+"（"+wxFormula+"）",
+  body:"【本名五格關係】"+pairTxt+"\n【對應面向】"+g.name+"看「"+gridRole+"」、人格代表自己。\n【本名"+rel.label+"解讀】"+specific+"。\n"+advice
+};
+}
 /* 生剋關係膠囊按鈕：點了跳全站說明對話框（.zw-modal-back）看白話解釋，關閉回原位 */
-function nmRelBtn(label,cls){
+function nmRelBtn(label,cls,customInfo){
 if(!label)return '<span class="nm-zw-rel rel-none">五行未定</span>';
-return '<button type="button" class="nm-zw-rel '+(cls||"rel-none")+'" data-term="'+esc(label)
-+'" aria-label="點開看'+esc(label)+'說明" title="點開看說明">'+esc(label)
+var extra=customInfo?(' data-custom-title="'+esc(customInfo.title)+'" data-custom-body="'+esc(customInfo.body)+'"'):"";
+return '<button type="button" class="nm-zw-rel '+(cls||"rel-none")+'" data-term="'+esc(label)+'"'+extra
++' aria-label="點開看'+esc(label)+'說明" title="點開看本名專屬說明">'+esc(label)
 +'<span class="nm-rel-info" aria-hidden="true">ⓘ</span></button>';
 }
 function nmRenRelShort(x,ren,role){
@@ -10298,7 +10337,7 @@ var rel=nmRenRel(d.g,ren),dd=dir[rel.key];
 var wxOf={other:d.g.wx,me:ren.wx};
 return '<div class="nm-renrel-card"><div class="nm-renrel-head"><span class="t">'+d.g.name+d.g.value+"</span>"
 +'<span class="role">'+d.role+"</span>"
-+nmRelBtn(rel.label,rel.cls)+"</div>"
++nmRelBtn(rel.label,rel.cls,nmRelCustomInfo(d.g,ren,d.role))+"</div>"
 +'<div class="nm-renrel-wx" role="img" aria-label="'+d.g.name+d.g.wx+"，"+rel.label+"（人格"+ren.wx+'）">'
 +circle(wxOf[dd[0]])+'<span class="arrow" style="color:'+dd[3]+'">'+dd[2]+"</span>"+circle(wxOf[dd[1]])+"</div>"
 +'<div class="s">'+esc(NM_RENREL_TEXT[d.g.name][rel.key])+"</div></div>";
@@ -10728,8 +10767,8 @@ function nmReportPartsHTML(res,ctx){
       +"：天對人是"+sc.tianToRen+"；人對地是"+sc.renToDi+"。"+sc.plain+"。（三才在這裡解說，算分照舊看四格。）"});
   var waiRel=nmRenRel(wai,ren),zongRel=nmRenRel(zong,ren);
   bars.push({cls:"b-blue",lab:"外總格互動（以人格為核心）",
-    relRow:"外格 ↔ 人格 "+nmRelBtn(waiRel.label,waiRel.cls)
-      +"　總格 ↔ 人格 "+nmRelBtn(zongRel.label,zongRel.cls),
+    relRow:"外格 ↔ 人格 "+nmRelBtn(waiRel.label,waiRel.cls,nmRelCustomInfo(wai,ren,"人際與貴人助力"))
+      +"　總格 ↔ 人格 "+nmRelBtn(zongRel.label,zongRel.cls,nmRelCustomInfo(zong,ren,"中晚年與整體結果")),
     text:nmRenRelLong(wai,ren,"wai")+"；"+nmRenRelLong(zong,ren,"zong")+"。"});
   if(repeats.length)repeats.forEach(function(r){
     bars.push({cls:r.anyXiong?"b-warn":"b-blue",lab:"重複尾數提醒",
@@ -17742,6 +17781,6 @@ if(typeof document!=="undefined"&&document.getElementById("form-bz")){init();pla
   });
 })();
 </script>
-<!-- standalone160 -->
+<!-- standalone161 -->
 </body>
 </html>
