@@ -1002,19 +1002,34 @@ details.nm-report.sec-green>summary{color:#1e4b40}
 .bz-read-card li{margin:.32em 0}
 .bz-caution{margin-top:auto;background:#f5efe2;border:1.5px solid #ddd2bf;border-left:4px solid #c8a258;border-radius:10px;padding:9px 12px;font-weight:700;color:#222222;line-height:1.7;-webkit-print-color-adjust:exact;print-color-adjust:exact}
 .bz-caution-title{color:#2c2620;font-weight:900}
-/* ===== 紫微斗數卡片化（比照雙人合盤／八字）：全盤總覽主卡、影響分類標籤、總論主題卡、十二宮卡 ===== */
-.zw-overview{border:2.5px solid #ddd2bf;background:linear-gradient(180deg,#f5efe2,#faf6ee);border-radius:16px;padding:12px 15px;margin:10px 0 14px}
-.zw-ov-title{font-size:1.18rem;font-weight:900;color:#4a4035;margin:0 0 8px;line-height:1.4}
-.zw-ov-row{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:7px 0;line-height:1.6}
-.zw-ov-lab{font-weight:900;white-space:nowrap;margin-right:2px;color:#3f362c}
-.zw-chip{display:inline-block;border-radius:999px;padding:2px 13px;font-weight:800;line-height:1.55;-webkit-print-color-adjust:exact;print-color-adjust:exact}
-.zw-chip.good{background:#edf2ec;border:1.5px solid #c2d0c3;color:#1e4b40}
-.zw-chip.bad{background:#f5efe2;border:1.5px solid #ddd2bf;color:#2c2620}
-.zw-chip.ji{background:#f5efe2;border:1.5px solid #d2c2a7;color:#2c2620}
-.zw-chip.blue{background:#6c6356;border:1.5px solid #cbbba0;color:#fff}
+/* ===== 紫微斗數卡片化（v34 易讀分格版）：全盤總覽主卡、影響分類標籤、總論主題卡、十二宮卡 ===== */
+.zw-overview{border:2px solid #d9cbb3;background:linear-gradient(180deg,#f9f4ea,#f4ecde);border-radius:18px;padding:15px 16px;margin:12px 0 16px;display:flex;flex-direction:column;gap:10px}
+.zw-ov-title{font-size:1.15rem;font-weight:900;color:#2c2620;margin:0 0 2px;line-height:1.4;display:flex;flex-wrap:wrap;align-items:baseline;gap:6px}
+.zw-ov-title small{font-size:.76em;font-weight:700;color:#6c6356}
+.zw-ov-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+@media(max-width:700px){.zw-ov-grid{grid-template-columns:1fr}}
+.zw-ov-card{background:#fffdf9;border:1.5px solid #e2d7c3;border-left:5px solid #1e4b40;border-radius:13px;padding:11px 14px;display:flex;flex-direction:column;gap:7px;box-shadow:0 2px 6px rgba(44,38,32,.04)}
+.zw-ov-card.good{border-left-color:#1e7a4c}
+.zw-ov-card.warn{border-left-color:#c97a24}
+.zw-ov-card.sihua{border-left-color:#2c6fa8}
+.zw-ov-card.void{border-left-color:#788596}
+.zw-ov-card.now{border-left-color:#a86c34;background:linear-gradient(135deg,#fffdf8 0%,#fbf3e2 100%)}
+.zw-ov-hd{display:flex;flex-wrap:wrap;align-items:center;gap:7px}
+.zw-ov-lab{font-weight:900;font-size:.96em;white-space:nowrap;color:#2c2620}
+.zw-ov-chips{display:flex;flex-wrap:wrap;gap:6px}
+.zw-ov-txt{margin:0;color:#3a3228;font-size:.95em;line-height:1.78;font-weight:500}
+.zw-ov-subrow{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 10px;padding:6px 10px;border-radius:10px;background:#f8f4eb;line-height:1.68}
+.zw-ov-subrow.lu{background:#eef6f0;border:1px solid #cce2d2}
+.zw-ov-subrow.ji{background:#fdf2ee;border:1px solid #eccbc0}
+.zw-chip{display:inline-flex;align-items:center;border-radius:999px;padding:2px 12px;font-size:.88em;font-weight:800;line-height:1.55;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.zw-chip.good{background:#e7f4ec;border:1.5px solid #96c7a8;color:#145936}
+.zw-chip.bad{background:#fdf1e3;border:1.5px solid #e2b57e;color:#8a4a0c}
+.zw-chip.ji{background:#fceae5;border:1.5px solid #dfa393;color:#8f2418}
+.zw-chip.blue{background:#1e4b40;border:1.5px solid #1e4b40;color:#fff}
 .zw-chip.blue .term-auto{border-bottom:none;color:#fff}
-.zw-chip.void{background:#f5efe2;border:1.5px solid #ddd2bf;color:#4a4035}
-.zw-ov-note{color:#555555;font-weight:700}
+.zw-chip.now{background:#a86c34;border:1.5px solid #8c5522;color:#fff}
+.zw-chip.void{background:#f0f3f7;border:1.5px solid #c3cedb;color:#3c4d60}
+.zw-ov-note{color:#5a5044;font-size:.92em;line-height:1.68;font-weight:600}
 .zw-impact-list{display:grid;gap:7px;margin-top:8px}
 .zw-impact-item{background:#faf6ee;border:1.5px solid #ddd2bf;border-radius:13px;padding:10px 15px;line-height:1.8;overflow-wrap:anywhere}
 .zw-impact-item.alt{background:#f5efe2}
@@ -1755,7 +1770,7 @@ html.gate-open #gate-lock-btn{display:block}
 <script>
 (function(){try{if(localStorage.getItem("xian-apps-gate-v1")==="9228d90da73a7e612b0a88642a52cfcabf49f406476a3cbd0bce8132e3232ad1"||localStorage.getItem("xian-apps-share-v1:xian-xian-suan-suan")==="acad7e1b30c2f328c137fc64b438e0cb763a4f1c68685fec1c98ee4fec3ea682")document.documentElement.classList.add("gate-open");}catch(e){}})();
 </script>
-<meta name="app-version" content="v33">
+<meta name="app-version" content="v34">
 <style id="xian-editorial-polish">
 body{
   background:#f4efe5;
@@ -1992,7 +2007,7 @@ if(!document.documentElement.classList.contains("gate-open"))input.focus();
 <div class="site-title">
 <h1><img class="site-brand-ic" src="icons/icon-192-v5.png" alt="嫻"><span class="green">嫻嫻</span><span class="red">算算</span></h1>
 <p class="sub">輸入生辰，馬上排盤。</p>
-<div class="ver-row"><span id="app-ver-pill" aria-label="版本">v33</span><button id="gate-lock-btn" type="button">鎖定</button></div>
+<div class="ver-row"><span id="app-ver-pill" aria-label="版本">v34</span><button id="gate-lock-btn" type="button">鎖定</button></div>
 </div>
 </header>
 <nav class="tabs" id="tabs">
@@ -2013,7 +2028,7 @@ if(!document.documentElement.classList.contains("gate-open"))input.focus();
 <div class="mobile-topbar">
 <span class="mobile-brand"><img class="site-brand-ic" src="icons/icon-192-v5.png" alt="嫻"><span class="green">嫻嫻</span><span class="red">算算</span></span>
 <span class="mobile-cur-tab" id="mobile-cur-tab">星座論述</span>
-<span class="mobile-ver">v33</span>
+<span class="mobile-ver">v34</span>
 </div>
 <span class="export-msg" id="export-bar-msg" role="status"></span>
 
@@ -7988,34 +8003,48 @@ var natal=an.sihua.natal.list,luEntry=natal[0],jiEntry=natal[3];
 var curDecOv=zwDecadeAtYear(z),curPal=curDecOv.palace;
 var voidPals=an.voidPalaces;
 function palChip(n,cls){return '<span class="zw-chip '+cls+'">'+esc(n.p.name)+"（"+esc(n.level)+"）</span>";}
-var rows="";
-rows+='<div class="zw-ov-row"><span class="zw-ov-lab">🧭 命宮主軸</span>'
-+'<span class="zw-chip blue">命宮（'+esc(mingNet.level)+'）</span>'
-+'<span class="zw-ov-note">'+zwMarkHTML(zwPalacePlain(z,ming))+"</span></div>";
-rows+='<div class="zw-ov-row"><span class="zw-ov-lab">💪 最強本錢</span>'
-+palChip(sorted[0],"good")+palChip(sorted[1],"good")
-+'<span class="zw-ov-note">最順手的優勢面向，善用最省力</span></div>';
-rows+='<div class="zw-ov-row"><span class="zw-ov-lab">🌱 需要經營</span>'
-+palChip(sorted[sorted.length-1],"bad")+palChip(sorted[sorted.length-2],"bad")
-+'<span class="zw-ov-note">'+esc(ZW_SNIPPET.weakGuide)+'</span></div>';
-rows+='<div class="zw-ov-row"><span class="zw-ov-lab">✨ 好處與投入</span>'
-+(luEntry?'<span class="zw-chip good">化祿・'+esc(luEntry.star)+"在"+esc(luEntry.palace.name)+'</span>'
-+'<span class="zw-ov-note">資源緣分集中在'+esc(ZW_PALACE_TOPIC[luEntry.palace.name])+"</span>":"")
-+(jiEntry?'<span class="zw-chip ji">化忌・'+esc(jiEntry.star)+"在"+esc(jiEntry.palace.name)+"</span>"
-+'<span class="zw-ov-note">投入最深在'+esc(ZW_PALACE_TOPIC[jiEntry.palace.name])
-+"（沖對宮"+esc(jiEntry.clash.name)+"），兩端一起看</span>":"")
-+"</div>";
-if(voidPals.length)rows+='<div class="zw-ov-row"><span class="zw-ov-lab">🌫️ 落實提醒</span>'
-+voidPals.map(function(x){return '<span class="zw-chip void">'+esc(x.p.name)
-+"（"+esc(x.voids.join("、"))+"）</span>";}).join("")
-+'<span class="zw-ov-note">'+esc(ZW_SNIPPET.voidShort)+'</span></div>';
-if(curPal)rows+='<div class="zw-ov-row"><span class="zw-ov-lab">⏳ 目前大限</span>'
-+'<span class="zw-chip blue">第'+curPal.decadeOrder+'限・'+esc(curPal.name)+"（"+esc(ziweiPalaceYears(z,curPal))
-+"・虛歲"+curPal.ageFrom+"–"+curPal.ageTo+"歲）</span>"
-+'<span class="zw-ov-note">這十年主題為'+esc(ZW_PALACE_TOPIC[curPal.name])
-+"（"+esc(z.timeModel.directionLabel)+"）</span></div>";
-return '<div class="zw-overview"><p class="zw-ov-title">全盤總覽（先看白話結論，星曜依據收在下面卡片裡）</p>'
-+rows+"</div>";
+var html='<div class="zw-overview">'
+  +'<p class="zw-ov-title">📌 全盤總覽 <small>先看白話結論，星曜依據收在下面卡片裡</small></p>';
+/* 1. 命宮主軸（滿版主角卡） */
+html+='<div class="zw-ov-card">'
+  +'<div class="zw-ov-hd"><span class="zw-ov-lab">🧭 命宮主軸</span><span class="zw-chip blue" data-no-term="1">命宮（'+esc(mingNet.level)+'）</span></div>'
+  +'<p class="zw-ov-txt">'+zwMarkHTML(zwPalacePlain(z,ming))+'</p></div>';
+/* 2. 最強本錢 ＋ 需要經營（左右並排對照卡） */
+html+='<div class="zw-ov-grid">'
+  +'<div class="zw-ov-card good">'
+    +'<div class="zw-ov-hd"><span class="zw-ov-lab">💪 最強本錢</span></div>'
+    +'<div class="zw-ov-chips">'+palChip(sorted[0],"good")+palChip(sorted[1],"good")+'</div>'
+    +'<div class="zw-ov-note">最順手的優勢面向，善用最省力</div>'
+  +'</div>'
+  +'<div class="zw-ov-card warn">'
+    +'<div class="zw-ov-hd"><span class="zw-ov-lab">🌱 需要經營</span></div>'
+    +'<div class="zw-ov-chips">'+palChip(sorted[sorted.length-1],"bad")+palChip(sorted[sorted.length-2],"bad")+'</div>'
+    +'<div class="zw-ov-note">'+esc(ZW_SNIPPET.weakGuide)+'</div>'
+  +'</div></div>';
+/* 3. 好處與投入（化祿／化忌分兩列獨立呈現，不擠同一行） */
+if(luEntry||jiEntry){
+  html+='<div class="zw-ov-card sihua">'
+    +'<div class="zw-ov-hd"><span class="zw-ov-lab">✨ 好處與投入</span></div>'
+    +(luEntry?'<div class="zw-ov-subrow lu"><span class="zw-chip good" data-no-term="1">化祿・'+esc(luEntry.star)+'在'+esc(luEntry.palace.name)+'</span><span class="zw-ov-note">資源與好緣分集中在<b>'+esc(ZW_PALACE_TOPIC[luEntry.palace.name])+'</b></span></div>':'')
+    +(jiEntry?'<div class="zw-ov-subrow ji"><span class="zw-chip ji" data-no-term="1">化忌・'+esc(jiEntry.star)+'在'+esc(jiEntry.palace.name)+'</span><span class="zw-ov-note">投入與掛心最深在<b>'+esc(ZW_PALACE_TOPIC[jiEntry.palace.name])+'</b>（沖對宮'+esc(jiEntry.clash.name)+'），兩端一起看</span></div>':'')
+    +'</div>';
+}
+/* 4. 落實提醒（空亡分格卡） */
+if(voidPals.length){
+  html+='<div class="zw-ov-card void">'
+    +'<div class="zw-ov-hd"><span class="zw-ov-lab">🌫️ 落實提醒</span><span class="zw-ov-note">'+esc(ZW_SNIPPET.voidShort)+'</span></div>'
+    +'<div class="zw-ov-chips">'+voidPals.map(function(x){return '<span class="zw-chip void" data-no-term="1">'+esc(x.p.name)+'（'+esc(x.voids.join("、"))+'）</span>';}).join("")+'</div>'
+    +'</div>';
+}
+/* 5. 目前大限（焦點暖金卡） */
+if(curPal){
+  html+='<div class="zw-ov-card now">'
+    +'<div class="zw-ov-hd"><span class="zw-ov-lab">⏳ 目前大限</span>'
+    +'<span class="zw-chip now" data-no-term="1">第'+curPal.decadeOrder+'限・'+esc(curPal.name)+'（'+esc(ziweiPalaceYears(z,curPal))+'・虛歲'+curPal.ageFrom+'–'+curPal.ageTo+'歲）</span></div>'
+    +'<div class="zw-ov-note">這十年主線主題為 <b>'+esc(ZW_PALACE_TOPIC[curPal.name])+'</b>（'+esc(z.timeModel.directionLabel)+'）</div>'
+    +'</div>';
+}
+return html+"</div>";
 }
 /* 核心論述重點標示（五大專論四張卡＋連動說明行、全盤影響、逐宮論述、流年重點）：
    宮名（含「官祿、福德、田宅」這類簡稱）、星名、四化、關鍵判斷詞，一律用全站既有的
@@ -17713,6 +17742,6 @@ if(typeof document!=="undefined"&&document.getElementById("form-bz")){init();pla
   });
 })();
 </script>
-<!-- standalone158 -->
+<!-- standalone159 -->
 </body>
 </html>
