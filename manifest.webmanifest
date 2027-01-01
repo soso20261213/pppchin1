@@ -1,28 +1,28 @@
 {
-  "name": "嫻嫻算算",
-  "short_name": "嫻嫻算算",
+  "name": "丸好命",
+  "short_name": "丸好命",
   "lang": "zh-Hant",
   "description": "隊友鑑定、八字排盤、雙人合盤、紫微斗數、星座論述、姓名分析，免登入，資料只存在自己裝置。",
   "start_url": ".",
   "scope": ".",
   "display": "standalone",
-  "background_color": "#587747",
-  "theme_color": "#587747",
+  "background_color": "#1e4b40",
+  "theme_color": "#1e4b40",
   "icons": [
     {
-      "src": "icons/icon-192-v5.png",
+      "src": "icons/icon-192-v6.png",
       "sizes": "192x192",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "icons/icon-512-v5.png",
+      "src": "icons/icon-512-v6.png",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "icons/icon-512-v5.png",
+      "src": "icons/icon-512-v6.png",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "maskable"

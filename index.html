@@ -9,10 +9,10 @@
 
 
 <meta name="color-scheme" content="light">
-<link rel="icon" type="image/png" sizes="512x512" href="icons/icon-512-v5.png">
-<link rel="manifest" href="manifest.webmanifest?v=new5">
-<link rel="apple-touch-icon" sizes="512x512" href="icons/icon-512-v5.png">
-<title>嫻嫻算算</title>
+<link rel="icon" type="image/png" sizes="512x512" href="icons/icon-512-v6.png">
+<link rel="manifest" href="manifest.webmanifest?v=new6">
+<link rel="apple-touch-icon" sizes="512x512" href="icons/icon-512-v6.png">
+<title>丸好命</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;700;900&family=Noto+Sans+TC:wght@400;700;900&family=Noto+Serif+TC:wght@700;900&display=swap" rel="stylesheet">
@@ -1770,7 +1770,7 @@ html.gate-open #gate-lock-btn{display:block}
 <script>
 (function(){try{if(localStorage.getItem("xian-apps-gate-v1")==="9228d90da73a7e612b0a88642a52cfcabf49f406476a3cbd0bce8132e3232ad1"||localStorage.getItem("xian-apps-share-v1:xian-xian-suan-suan")==="acad7e1b30c2f328c137fc64b438e0cb763a4f1c68685fec1c98ee4fec3ea682")document.documentElement.classList.add("gate-open");}catch(e){}})();
 </script>
-<meta name="app-version" content="v34">
+<meta name="app-version" content="v35">
 <style id="xian-editorial-polish">
 body{
   background:#f4efe5;
@@ -1952,7 +1952,7 @@ input:focus,select:focus,textarea:focus{
 <body>
 <div id="gate" role="dialog" aria-modal="true" aria-label="密碼門">
 <form class="gate-card" id="gate-form">
-<h1><span class="green">嫻嫻</span><span class="red">算算</span></h1>
+<h1><span class="green">丸</span><span class="red">好命</span></h1>
 <p>請輸入密碼</p>
 <input id="gate-input" type="password" inputmode="numeric" autocomplete="current-password" aria-label="密碼" autofocus>
 <button type="submit">進入</button>
@@ -2005,9 +2005,9 @@ if(!document.documentElement.classList.contains("gate-open"))input.focus();
 <aside class="side-nav" id="sideNav" aria-label="主要導覽">
 <header class="site-head">
 <div class="site-title">
-<h1><img class="site-brand-ic" src="icons/icon-192-v5.png" alt="嫻"><span class="green">嫻嫻</span><span class="red">算算</span></h1>
+<h1><img class="site-brand-ic" src="icons/icon-192-v6.png" alt="丸"><span class="green">丸</span><span class="red">好命</span></h1>
 <p class="sub">輸入生辰，馬上排盤。</p>
-<div class="ver-row"><span id="app-ver-pill" aria-label="版本">v34</span><button id="gate-lock-btn" type="button">鎖定</button></div>
+<div class="ver-row"><span id="app-ver-pill" aria-label="版本">v35</span><button id="gate-lock-btn" type="button">鎖定</button></div>
 </div>
 </header>
 <nav class="tabs" id="tabs">
@@ -2026,9 +2026,9 @@ if(!document.documentElement.classList.contains("gate-open"))input.focus();
 </aside>
 <div class="main-col">
 <div class="mobile-topbar">
-<span class="mobile-brand"><img class="site-brand-ic" src="icons/icon-192-v5.png" alt="嫻"><span class="green">嫻嫻</span><span class="red">算算</span></span>
+<span class="mobile-brand"><img class="site-brand-ic" src="icons/icon-192-v6.png" alt="丸"><span class="green">丸</span><span class="red">好命</span></span>
 <span class="mobile-cur-tab" id="mobile-cur-tab">星座論述</span>
-<span class="mobile-ver">v34</span>
+<span class="mobile-ver">v35</span>
 </div>
 <span class="export-msg" id="export-bar-msg" role="status"></span>
 
@@ -6530,7 +6530,7 @@ function wirePeopleList(box){
       var blob=new Blob([payload],{type:"application/json;charset=utf-8"});
       var url=URL.createObjectURL(blob);
       var a=document.createElement("a");
-      a.href=url;a.download="嫻嫻算算備份-"+ymd+".json";
+      a.href=url;a.download="丸好命備份-"+ymd+".json";
       document.body.appendChild(a);a.click();document.body.removeChild(a);
       setTimeout(function(){URL.revokeObjectURL(url);},1000);
       if(jm)jm.textContent="✓ 已匯出 "+people.length+" 筆已算紀錄"+(mpSaved.length?"＋"+mpSaved.length+" 筆隊友鑑定紀錄":"")+"！";
@@ -6545,7 +6545,7 @@ function wirePeopleList(box){
       try{bk=parseBackup(String(reader.result||""));}catch(ex){readable=false;}
       e.target.value="";
       var old=$("people-import-choice");if(old)old.innerHTML="";
-      if(!bk){peopleJsonMsg(readable?"✗ 這不是有效的嫻嫻算算 JSON 備份檔，或裡面沒有紀錄。":"✗ 讀取 JSON 檔失敗，請確認檔案格式。",true);return;}
+      if(!bk){peopleJsonMsg(readable?"✗ 這不是有效的丸好命 JSON 備份檔，或裡面沒有紀錄。":"✗ 讀取 JSON 檔失敗，請確認檔案格式。",true);return;}
       peopleJsonMsg("");askImport(bk);
     };
     reader.readAsText(file,"utf-8");
@@ -15934,7 +15934,7 @@ function exportOpenPreview(onlySecId){
   var doc=$("export-doc");
   doc.innerHTML="";
   var head=document.createElement("div");head.className="export-head";
-  head.innerHTML='<div class="t"><span class="green">嫻嫻</span><span class="red">算算</span> 分析匯出</div>'+
+  head.innerHTML='<div class="t"><span class="green">丸</span><span class="red">好命</span> 分析匯出</div>'+
     '<div class="d" id="export-head-d"></div>';
   head.querySelector("#export-head-d").setAttribute("data-date",dateText);
   doc.appendChild(head);
@@ -16101,7 +16101,7 @@ function exportBaseName(secIds){
   for(var i=0;i<secs.length&&!person;i++)
     if(secs[i].id!=="out-hp")person=exportPersonId(secs[i].id);
   if(!person)for(var j=0;j<secs.length&&!person;j++)person=exportPersonId(secs[j].id);
-  person=String(person||"嫻嫻算算").replace(/[\s\/\\:*?"<>|]+/g,"").replace(/^\.+/,"")||"嫻嫻算算";
+  person=String(person||"丸好命").replace(/[\s\/\\:*?"<>|]+/g,"").replace(/^\.+/,"")||"丸好命";
   return person+"_"+item+"_"+exportDateStamp();
 }
 function exportCheckedIds(){
@@ -17742,6 +17742,6 @@ if(typeof document!=="undefined"&&document.getElementById("form-bz")){init();pla
   });
 })();
 </script>
-<!-- standalone159 -->
+<!-- standalone160 -->
 </body>
 </html>
