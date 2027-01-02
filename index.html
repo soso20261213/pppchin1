@@ -1784,7 +1784,7 @@ html.gate-open #gate-lock-btn{display:block}
 <script>
 (function(){try{if(localStorage.getItem("xian-apps-gate-v1")==="9228d90da73a7e612b0a88642a52cfcabf49f406476a3cbd0bce8132e3232ad1"||localStorage.getItem("xian-apps-share-v1:xian-xian-suan-suan")==="acad7e1b30c2f328c137fc64b438e0cb763a4f1c68685fec1c98ee4fec3ea682")document.documentElement.classList.add("gate-open");}catch(e){}})();
 </script>
-<meta name="app-version" content="v40">
+<meta name="app-version" content="v41">
 <style id="xian-editorial-polish">
 body{
   background:#f4efe5;
@@ -2021,7 +2021,7 @@ if(!document.documentElement.classList.contains("gate-open"))input.focus();
 <div class="site-title">
 <h1><img class="site-brand-ic" src="icons/icon-192-v7.png" alt="丸"><span class="green">丸</span><span class="red">好命</span></h1>
 <p class="sub">輸入生辰，馬上排盤。</p>
-<div class="ver-row"><span id="app-ver-pill" aria-label="版本">v40</span><button id="gate-lock-btn" type="button">鎖定</button></div>
+<div class="ver-row"><span id="app-ver-pill" aria-label="版本">v41</span><button id="gate-lock-btn" type="button">鎖定</button></div>
 </div>
 </header>
 <nav class="tabs" id="tabs">
@@ -2042,7 +2042,7 @@ if(!document.documentElement.classList.contains("gate-open"))input.focus();
 <div class="mobile-topbar">
 <span class="mobile-brand"><img class="site-brand-ic" src="icons/icon-192-v7.png" alt="丸"><span class="green">丸</span><span class="red">好命</span></span>
 <span class="mobile-cur-tab" id="mobile-cur-tab">星座論述</span>
-<span class="mobile-ver">v40</span>
+<span class="mobile-ver">v41</span>
 </div>
 <span class="export-msg" id="export-bar-msg" role="status"></span>
 
@@ -8891,7 +8891,7 @@ html+='<div class="flexbtns export-hide zw-chart-export"><span class="zw-chart-e
   html+='<div class="zwgrid" id="zw-grid">';
   layout.forEach(function(zhi,i){
     if(zhi<0){
-      if(i===5)html+='<div class="zwcenter"><div class="big gold">'+(b.name?'<span class="pname">'+esc(b.name)+'</span>':"紫微命盤")+'</div>'
+      if(i===5)html+='<div class="zwcenter"><div class="big gold">'+(b.name?'<span class="pname">'+esc(b.name)+'</span>':"紫微命盤")+(b.gender?"（"+esc(b.gender)+"）":"")+'</div>'
         +"<div>農曆 "+z.lunar.y+"年"+(z.lunar.leap?"閏":"")+z.lunar.m+"月"+z.lunar.d+"日 "+ZHI[z.hourZhi]+"時</div>"
 +"<div>"+z.bureauWx+z.bureau+"局｜命主"+z.mingzhu+"｜身主"+z.shenzhu+"</div>"
 +"<div>生年 "+GAN[z.yearGan]+ZHI[z.yearZhi]+"｜四化 "+z.sihuaTable.natal.list.map(function(e){return e.star+e.type;}).join("、")+"</div>"
@@ -9162,7 +9162,7 @@ function zwChartExportPNG(z){
       ctx.beginPath();ctx.roundRect(x+4,y+4,cell*2-8,cellH*2-8,22);ctx.fill();ctx.stroke();
       ctx.textAlign="center";ctx.fillStyle="#2c2620";
       ctx.font="900 64px "+F;
-      ctx.fillText(z.birth.name?zwMaskName(z.birth.name):"紫微命盤",x+cell,y+cellH-70);
+      ctx.fillText((z.birth.name?zwMaskName(z.birth.name):"紫微命盤")+(z.birth.gender?"（"+z.birth.gender+"）":""),x+cell,y+cellH-70);
       ctx.font="400 38px "+F;ctx.fillStyle="#6c6356";
       ctx.fillText("農曆 "+z.lunar.y+"年"+(z.lunar.leap?"閏":"")+z.lunar.m+"月"+z.lunar.d+"日 "+ZHI[z.hourZhi]+"時",x+cell,y+cellH);
       ctx.fillText(z.bureauWx+z.bureau+"局｜命主"+z.mingzhu+"｜身主"+z.shenzhu,x+cell,y+cellH+62);
@@ -18126,6 +18126,6 @@ if(typeof document!=="undefined"&&document.getElementById("form-bz")){init();pla
   });
 })();
 </script>
-<!-- standalone165 -->
+<!-- standalone166 -->
 </body>
 </html>
